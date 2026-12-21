@@ -1,0 +1,348 @@
+---
+// UI debug (injected by @inbold/ui-debug at /__ui-debug): one page at the popular widths of a device, side by side.
+// On the dev server it reads the project live (/__ui-debug/api). In an export build (pnpm ship <name>) the project's pages are
+// written into the page, so it works as static files.
+import { basename } from 'node:path'
+import { icon } from './icons.js'
+import { DEVICES } from './lib/devices.mjs'
+import { pagesOf } from './lib/project.mjs'
+
+const root = import.meta.env.DEV ? '' : process.env.INBOLD_ROOT
+const data = root ? { project: basename(root), pages: await pagesOf(root) } : null
+// Inside <script>: < escaped, so no page name can close it
+const json = data && JSON.stringify(data).replace(/</g, '\\u003c')
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>UI debug</title>
+	</head>
+	<body>
+		<div class="tb">
+			<header class="tb-bar">
+				<div class="tb-start">
+					<strong id="tb-project" translate="no">UI debug</strong>
+					<div class="tb-tools">
+						<div class="tb-seg tb-devices" id="tb-device" role="group" aria-label="Device">
+							{
+								Object.entries(DEVICES).map(([key, d]) => (
+									<button type="button" data-device={key} aria-pressed="false" aria-label={d.label} title={d.label}>
+										<Fragment set:html={icon(d.icon, 16)} />
+									</button>
+								))
+							}
+						</div>
+						<label class="tb-pick">
+							<span class="tb-sr">Page</span>
+							<select id="tb-page" name="page"></select>
+							<Fragment set:html={icon('chevron', 14)} />
+						</label>
+						<span class="tb-note" id="tb-widths"></span>
+					</div>
+				</div>
+				<div class="tb-end">
+					<div class="tb-seg" id="tb-zoom" role="group" aria-label="Zoom">
+						<button type="button" data-zoom="fit" aria-pressed="true">Fit</button>
+						<button type="button" data-zoom="0.5">50%</button>
+						<button type="button" data-zoom="0.75">75%</button>
+						<button type="button" data-zoom="1">100%</button>
+					</div>
+					<label class="tb-check" title="Scrolling one frame scrolls the others to the same section">
+						<input type="checkbox" id="tb-sync" checked />
+						<span>Sync scroll</span>
+					</label>
+				</div>
+			</header>
+			<main class="tb-main">
+				<div class="tb-board" id="tb-board"></div>
+			</main>
+		</div>
+
+		<style is:global>
+			:root {
+				color-scheme: light;
+				--ink: #171717;
+				--muted: #666;
+				--line: #ececec;
+				--fill: #f3f3f3;
+				--fill-hover: #e9e9e9;
+				--accent: #2563eb;
+				--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+				--ring:
+					0 0 0 1px oklch(0 0 0 / 0.06), 0 1px 2px -1px oklch(0 0 0 / 0.06), 0 2px 4px 0 oklch(0 0 0 / 0.04);
+				font:
+					12px/1.4 ui-sans-serif,
+					system-ui,
+					-apple-system,
+					sans-serif;
+				color: var(--ink);
+				-webkit-font-smoothing: antialiased;
+				-webkit-text-size-adjust: 100%;
+			}
+			[data-range='mobile'] {
+				--rc: #0d9488;
+			}
+			[data-range='desktop'] {
+				--rc: #2563eb;
+			}
+			[data-range='tablet'] {
+				--rc: #d97706;
+			}
+			[data-range='tablet-wide'] {
+				--rc: #7c3aed;
+			}
+			*,
+			*::before,
+			*::after {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+			}
+			astro-dev-toolbar {
+				display: none !important;
+			}
+			svg * {
+				vector-effect: non-scaling-stroke;
+			}
+			.tb-sr {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+				clip-path: inset(50%);
+				white-space: nowrap;
+			}
+			button,
+			select {
+				font: inherit;
+				color: inherit;
+			}
+			button {
+				background: none;
+				border: 1px solid transparent;
+				padding: 0;
+				cursor: pointer;
+				touch-action: manipulation;
+				-webkit-tap-highlight-color: transparent;
+				transition: transform 160ms var(--ease-out);
+			}
+			button:active {
+				transform: scale(0.97);
+			}
+			:focus-visible {
+				outline: 2px solid var(--accent);
+				outline-offset: 2px;
+			}
+			.tb {
+				display: grid;
+				grid-template-rows: 48px minmax(0, 1fr);
+				height: 100svh;
+				overflow: hidden;
+			}
+			.tb-bar {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 12px;
+				padding-inline: 12px;
+				border-bottom: 1px solid var(--line);
+				background: #fff;
+			}
+			.tb-start,
+			.tb-end {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				min-width: 0;
+			}
+			.tb-start strong {
+				font-size: 13px;
+				white-space: nowrap;
+			}
+			.tb-note {
+				color: var(--muted);
+				white-space: nowrap;
+			}
+			.tb-pick {
+				position: relative;
+				display: inline-flex;
+				align-items: center;
+				height: 28px;
+				border-radius: 6px;
+				background: var(--fill);
+			}
+			.tb-pick select {
+				appearance: none;
+				height: 100%;
+				border: 0;
+				background: none;
+				padding: 0 26px 0 8px;
+				cursor: pointer;
+			}
+			.tb-pick svg {
+				position: absolute;
+				inset-inline-end: 7px;
+				pointer-events: none;
+				color: var(--muted);
+			}
+			.tb-pick:has(select:focus-visible) {
+				outline: 2px solid var(--accent);
+				outline-offset: 2px;
+			}
+			.tb-pick select:focus-visible {
+				outline: none;
+			}
+			.tb-seg {
+				display: inline-flex;
+				gap: 2px;
+				padding: 2px;
+				border-radius: 7px;
+				background: var(--fill);
+			}
+			.tb-seg button {
+				height: 24px;
+				padding-inline: 8px;
+				border-radius: 5px;
+				color: var(--muted);
+				font-variant-numeric: tabular-nums;
+			}
+			.tb-seg button[aria-pressed='true'] {
+				background: #fff;
+				color: var(--ink);
+				box-shadow: var(--ring);
+			}
+			.tb-devices button {
+				display: inline-grid;
+				place-items: center;
+				width: 28px;
+				padding: 0;
+			}
+			.tb-check {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				min-height: 28px;
+				cursor: pointer;
+				white-space: nowrap;
+			}
+			@media (hover: hover) and (pointer: fine) {
+				.tb-seg button:hover:not([aria-pressed='true']) {
+					color: var(--ink);
+					background: var(--fill-hover);
+				}
+			}
+
+			.tb-main {
+				display: grid;
+				min-height: 0;
+			}
+			.tb-tools {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				min-width: 0;
+			}
+			.tb-board {
+				display: grid;
+				align-items: start;
+				align-content: start;
+				justify-content: start;
+				min-height: 0;
+				gap: 24px;
+				overflow: auto;
+				overscroll-behavior: contain;
+				padding: 16px 24px 24px;
+				background:
+					radial-gradient(circle, oklch(0 0 0 / 0.09) 1px, transparent 1px) 0 0 / 16px 16px,
+					#f5f5f5;
+			}
+			.tb-col {
+				display: grid;
+				grid-template-rows: auto auto;
+				align-content: start;
+				gap: 8px;
+				flex-shrink: 0;
+			}
+			.tb-label {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				min-width: 0;
+				height: 20px;
+				margin: 0;
+				overflow: hidden;
+				white-space: nowrap;
+				font-variant-numeric: tabular-nums;
+			}
+			.tb-label b {
+				font-weight: 600;
+			}
+			.tb-chip {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				height: 20px;
+				padding-inline: 8px;
+				border-radius: 999px;
+				background: color-mix(in oklab, var(--rc) 10%, white);
+				color: color-mix(in oklab, var(--rc) 75%, black);
+				font-weight: 500;
+			}
+			.tb-chip i {
+				width: 6px;
+				height: 6px;
+				border-radius: 50%;
+				background: var(--rc);
+			}
+			.tb-label b,
+			.tb-chip {
+				flex-shrink: 0;
+			}
+			/* the device's name gives way first: the width and the range always show */
+			.tb-label span:last-child {
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				color: var(--muted);
+			}
+			.tb-sizer {
+				position: relative;
+				overflow: hidden;
+			}
+			.tb-frame {
+				position: absolute;
+				inset: 0 auto auto 0;
+				transform-origin: 0 0;
+				background: #fff;
+				box-shadow:
+					0 0 0 1px oklch(0 0 0 / 0.06),
+					0 2px 4px oklch(0 0 0 / 0.04),
+					0 12px 32px -8px oklch(0 0 0 / 0.12);
+			}
+			.tb-frame iframe {
+				display: block;
+				width: 100%;
+				height: 100%;
+				border: 0;
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				button {
+					transition: none;
+				}
+				button:active {
+					transform: none;
+				}
+			}
+		</style>
+
+		{json && <script type="application/json" id="tb-data" set:html={json} />}
+		<script>
+			import './board.js'
+		</script>
+	</body>
+</html>

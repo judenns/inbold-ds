@@ -1,6 +1,6 @@
-/* Layer order: base (reset, global) < system (Foreman) < patterns (layouts decided here, waiting for foreman-ds) < overrides (the
-   layout canvas). Unlayered CSS (wireframe.css) wins. */
-@layer base, system, patterns, overrides;
+/* Layer order: base (reset, global) < system (Foreman) < patterns (layouts decided here, waiting for foreman-ds). Unlayered CSS
+   (wireframe.css) wins. */
+@layer base, system, patterns;
 
 @import './tokens.css';
 @import './fonts.css';
@@ -8,5 +8,4 @@
 @import './global.css' layer(base);
 @import './foreman.css' layer(system);
 @import './patterns.css' layer(patterns);
-@import './overrides.css' layer(overrides);
 @import './wireframe.css';

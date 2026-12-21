@@ -1,4 +1,4 @@
-/* Foreman's tablet layouts decided in the layout canvas (21 Dec 2026), folded from canvas/overrides.json.
+/* Foreman's tablet layouts, decided in review (21 Dec 2026; DESIGN.md Decisions).
    DESIGN.md (Responsive, Decisions) says the same in words. They sit in the patterns layer, over foreman.css, until foreman-ds
    takes them into its parts. A pattern whose root has no class of its own is named by its data-pattern. */
 

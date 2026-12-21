@@ -24,9 +24,9 @@ importers:
       '@astrojs/compiler-rs':
         specifier: ^0.6.0
         version: 0.6.0
-      '@inbold/canvas':
+      '@inbold/ui-debug':
         specifier: workspace:*
-        version: link:../../tools/canvas
+        version: link:../../tools/ui-debug
       oxfmt:
         specifier: ^0.83.0
         version: 0.83.0(@astrojs/compiler-rs@0.6.0)
@@ -49,9 +49,9 @@ importers:
       '@astrojs/compiler-rs':
         specifier: ^0.6.0
         version: 0.6.0
-      '@inbold/canvas':
+      '@inbold/ui-debug':
         specifier: workspace:*
-        version: link:../../tools/canvas
+        version: link:../../tools/ui-debug
       oxfmt:
         specifier: ^0.83.0
         version: 0.83.0(@astrojs/compiler-rs@0.6.0)
@@ -62,7 +62,7 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
 
-  tools/canvas: {}
+  tools/ui-debug: {}
 
 packages:
 

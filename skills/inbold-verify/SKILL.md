@@ -11,6 +11,8 @@ This skill proves a page works, with screenshots and numbers, and reports in the
 
 - It hands back: a fidelity gap to `inbold-build-page`, a narrow-width problem to `inbold-derive-responsive`, a missing pattern to a person.
 
+- It never stands in for the person's review in UI debug: a layout nobody reviewed stays `Derived` in `DESIGN.md`, and the report says so.
+
 - Read first: `AGENTS.md` > Verify and report, Responsive > Awkward results, Text overflow and worst-case content.
 
 - Headless only: never open a visible browser window.
@@ -32,7 +34,7 @@ This skill proves a page works, with screenshots and numbers, and reports in the
 
 ## 3. Look at the screenshots
 
-- The sweep finds overflow only. Read every screenshot for the rest:
+- The sweep finds overflow only. Read every screenshot for the rest (UI debug, `pnpm ui-debug <name>`, shows the same page at a device's popular viewports side by side, scrolled together: a quick way to see one block at every width):
   - `AGENTS.md` > Responsive > Awkward results, one by one
   - clipped text, overlapping parts, a line over ~70 characters, an orphan word
   - Vietnamese diacritics cut at the top of a heading (when the site has Vietnamese)

@@ -128,21 +128,22 @@ Contrast, every pair the pages use: {{`--txt-default` on `--bg-default`: x:1}}, 
 
 ## Layout behavior
 
-How a layout responds, and what may be adjusted per range (by an agent, or by a person in the layout canvas at `/__canvas`).
+How a layout responds, and what may be adjusted per range (by an agent, or at a person's request in review).
 
 - Ranges: mobile up to 767 · tablet 768–1023 · tablet wide 1024–1279 · desktop 1280 and up. {{Project-specific: e.g. two blocks side by side from tablet wide}}
 
-- Every pattern's root carries `data-pattern="P-NAME"`: the canvas and the agents find patterns by it.
+- Every pattern's root carries `data-pattern="P-NAME"`: the agents, and UI debug's sync scroll, find patterns by it.
 
 - Per range, a pattern may change: its row count (dividing the range's columns), the column span of its parts, gaps, padding and section spacing (tokens and steps only), alignment, a part's size (a share of its container, a `ch` measure, a minimum or maximum, a ratio from the project's set).
 
-- A fixed width or height is checked before it stays: never on a box of text (`max-width` and `min-height` instead). The canvas flags it.
+- A fixed width or height is checked before it stays: never on a box of text (`max-width` and `min-height` instead).
 
-- Never per range without a designer: reading order, hiding content. The canvas flags both.
+- Never per range without a designer: reading order, hiding content.
 
-- Each pattern's Responsive line says where each range's layout comes from: `Designed` (a frame draws it), `Derived` (an agent worked it out), `Canvas` (a person set it in the canvas), `Approved` (a designer checked a derived line).
-
-- Canvas changes live in `canvas/overrides.json` until an agent folds them into the pattern's CSS and its Responsive line (skill `inbold-layout-canvas`).
+- Each pattern's Responsive line says where each range's layout comes from:
+  - `Designed`: a frame draws it
+  - `Derived`: an agent worked it out, nobody has reviewed it yet
+  - `Approved`: a person reviewed it in UI debug (`pnpm ui-debug <name>`), as built or with the changes they asked for; with who and the date
 
 ## Shape and imagery
 
@@ -162,7 +163,7 @@ Added as the core pages are built, one entry per pattern:
 - P-NAME (the page it comes from)
   - What: its columns, its parts
   - Use for: … / Not for: …
-  - Responsive: tablet …, tablet wide …, mobile … (Designed / Derived / Canvas / Approved)
+  - Responsive: tablet …, tablet wide …, mobile … (Designed / Derived / Approved, who, date)
   - Markup: the classes, in one line of HTML
 -->
 

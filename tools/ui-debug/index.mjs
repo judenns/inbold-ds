@@ -1,0 +1,81 @@
+// UI debug: an Astro integration, active on the dev server, and in an export build (pnpm ship <name>).
+// - /__ui-debug: the board (board.astro): one page at the popular widths of a device (mobile, tablet, desktop), side by side,
+//   scrolled together section by section
+// - /__ui-debug/api/state: the project's name and pages, read only
+// An export build (INBOLD_EXPORT=ui-debug, from pnpm ship <name>) keeps /__ui-debug, with its pages written into it.
+import { basename } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { DEVICES } from './lib/devices.mjs'
+import { pagesOf } from './lib/project.mjs'
+
+const ROUTE = '/__ui-debug'
+
+const send = (res, status, data) => {
+	res.statusCode = status
+	res.setHeader('Content-Type', 'application/json')
+	res.end(JSON.stringify(data))
+}
+
+/** Only the board itself may call the API: no other site open in the browser. */
+function sameOrigin(req) {
+	const site = req.headers['sec-fetch-site']
+	if (site && site !== 'same-origin' && site !== 'none') return false
+	const origin = req.headers.origin
+	if (!origin) return true
+	try {
+		return new URL(origin).host === req.headers.host
+	} catch {
+		return false
+	}
+}
+
+function api(getRoot) {
+	return {
+		name: 'inbold-ui-debug-api',
+		configureServer(server) {
+			server.middlewares.use(`${ROUTE}/api`, async (req, res) => {
+				const root = getRoot()
+				try {
+					if (!sameOrigin(req)) return send(res, 403, { error: 'Cross-site request refused' })
+					if (req.method !== 'GET') return send(res, 405, { error: 'Read only' })
+					if (req.url.startsWith('/state')) return send(res, 200, { project: basename(root), pages: await pagesOf(root) })
+					send(res, 404, { error: 'Not found' })
+				} catch (e) {
+					send(res, 500, { error: e.message })
+				}
+			})
+		},
+	}
+}
+
+/** @returns {import('astro').AstroIntegration} */
+export default function uiDebug() {
+	let root = ''
+	return {
+		name: '@inbold/ui-debug',
+		hooks: {
+			'astro:config:setup': ({ command, config, injectRoute, updateConfig, addWatchFile }) => {
+				// pnpm ship <name>: the board, built with the site; board.astro reads the project from INBOLD_ROOT
+				if (command === 'build' && process.env.INBOLD_EXPORT === 'ui-debug') {
+					process.env.INBOLD_ROOT = fileURLToPath(config.root)
+					injectRoute({ pattern: ROUTE, entrypoint: '@inbold/ui-debug/board.astro', prerender: true })
+					return
+				}
+				if (command !== 'dev') return
+				root = fileURLToPath(config.root)
+				// The dev server restarts when the board's own server code changes
+				addWatchFile(new URL('./index.mjs', import.meta.url))
+				addWatchFile(new URL('./lib/project.mjs', import.meta.url))
+				injectRoute({ pattern: ROUTE, entrypoint: '@inbold/ui-debug/board.astro' })
+				updateConfig({ vite: { plugins: [api(() => root)] } })
+			},
+			'astro:server:start': ({ address, logger }) => {
+				if (!root) return
+				// pnpm ui-debug <name> [mobile|tablet|desktop]: the board opens on that device
+				const device = Object.hasOwn(DEVICES, process.env.INBOLD_DEVICE ?? '') ? process.env.INBOLD_DEVICE : ''
+				const url = `http://localhost:${address.port}${ROUTE}${device ? `#device=${device}` : ''}`
+				logger.info(`UI debug (mobile, tablet, desktop): ${url}`)
+			},
+		},
+	}
+}

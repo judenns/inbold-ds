@@ -1,16 +1,13 @@
-// pnpm ship <name>: build a project with its tablet board and deploy it to Cloudflare Workers.
-// - the build: the site, plus /__tablet with the project's pages and handoff prompts written in (INBOLD_EXPORT=tablet), into
-//   projects/<name>/dist-tablet
-// - /handoff/: each handoff prompt as .md and as a standalone .html
+// pnpm ship <name>: build a project with its UI debug board and deploy it to Cloudflare Workers.
+// - the build: the site, plus /__ui-debug with the project's pages written in (INBOLD_EXPORT=ui-debug), into
+//   projects/<name>/dist-ui-debug
 // - _headers: noindex on every file
 // - then wrangler deploy, with projects/<name>/wrangler.jsonc. Arguments after the name go to wrangler (--dry-run).
 import { spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { handoffPage } from '../tools/canvas/lib/handoff-html.mjs'
-import { handoffOf } from '../tools/canvas/lib/project.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const [name, ...args] = process.argv.slice(2)
@@ -29,16 +26,10 @@ const run = (cmd, argv, env = process.env) => {
 	if (r.status !== 0) process.exit(r.status ?? 1)
 }
 
-const out = join(dir, 'dist-tablet')
-run('pnpm', ['exec', 'astro', 'build', '--outDir', 'dist-tablet'], { ...process.env, INBOLD_EXPORT: 'tablet' })
+const out = join(dir, 'dist-ui-debug')
+run('pnpm', ['exec', 'astro', 'build', '--outDir', 'dist-ui-debug'], { ...process.env, INBOLD_EXPORT: 'ui-debug' })
 
-const prompts = await handoffOf(dir)
-if (prompts.length) await mkdir(join(out, 'handoff'), { recursive: true })
-for (const p of prompts) {
-	await writeFile(join(out, 'handoff', p.name), p.text)
-	await writeFile(join(out, 'handoff', p.name.replace(/\.md$/, '.html')), handoffPage({ name: p.name, markdown: p.text }))
-}
 await writeFile(join(out, '_headers'), '/*\n  X-Robots-Tag: noindex\n')
-console.log(`Built ${name} with its tablet board (${prompts.length} handoff prompt${prompts.length === 1 ? '' : 's'})`)
+console.log(`Built ${name} with its UI debug board`)
 
 run('npx', ['--yes', 'wrangler@4', 'deploy', ...args])

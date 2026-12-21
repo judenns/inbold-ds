@@ -12,8 +12,8 @@
 
 - Every pattern's root carries `data-pattern="P-NAME"`.
 
-- The layout canvas: `/__canvas` on the dev server. What it saves (`canvas/overrides.json`, `src/styles/overrides.css`) is folded into the patterns by the skill `inbold-layout-canvas`.
+- UI debug: `pnpm ui-debug {{name}}` from the repo root, then `/__ui-debug`: every page at the popular viewports of mobile, tablet and desktop, side by side. A person reviews there; their changes go into the patterns and `DESIGN.md` (skill `inbold-derive-responsive`).
 
 - A fix goes into the tokens, `system.css` or a pattern, never into one page.
 
-- Commands (from the repo root): `pnpm dev {{name}}`, `pnpm build {{name}}`. In this folder: `pnpm dev`, `pnpm build`, `pnpm check`.
+- Commands (from the repo root): `pnpm dev {{name}}`, `pnpm ui-debug {{name}}`, `pnpm build {{name}}`. In this folder: `pnpm dev`, `pnpm build`, `pnpm check`.

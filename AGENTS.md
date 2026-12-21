@@ -59,9 +59,11 @@ Guideline for building websites at inbold. Load it before building a page from a
 
 5. Responsive: build mobile first; follow the drawn frames, derive the rest.
 
-6. Verify at every width (see Verify and report), fix, verify again.
+6. Review: a person looks at the page in UI debug (`pnpm ui-debug <name>`, every device at its popular viewports) and says what to change. Each change goes into the pattern, never the page.
 
-7. Report in the format below. Anything not looked at is reported as `unverified`.
+7. Verify at every width (see Verify and report), fix, verify again.
+
+8. Report in the format below. Anything not looked at is reported as `unverified`.
 
 - MUST: A fix goes into the system (a token, a pattern's code, `DESIGN.md`), never into one page.
 
@@ -73,17 +75,13 @@ The workflow above, step by step, in `skills/<name>/SKILL.md` (also linked in `.
 
 - `inbold-extract-system`: core pages (Figma) → the project's `DESIGN.md`, `tokens.css` and patterns. Run first on a new site.
 
-- `inbold-build-page`: a designed page → code, faithful to the design (modes A and B).
+- `inbold-build-page`: a page → code. From its design (Figma, modes A and B), faithful to it; or from a wireframe, content doc or brief (mode C), on the approved patterns.
 
-- `inbold-derive-responsive`: the breakpoints the design does not draw, recorded in `DESIGN.md` as `Derived` or `Needs decision`.
-
-- `inbold-new-page`: a wireframe, content doc or brief → a page from the approved patterns (mode C).
+- `inbold-derive-responsive`: the breakpoints the design does not draw, recorded in `DESIGN.md` as `Derived` or `Needs decision`; then the changes a person asks for in review, recorded as `Approved`.
 
 - `inbold-verify`: sweep (`pnpm sweep <url>`), design comparison, worst-case content, keyboard, Lighthouse, the report. Run before calling any page done.
 
-- `inbold-layout-canvas`: folds the layout changes a person made in the layout canvas into the pattern's CSS and `DESIGN.md`, then clears them.
-
-- Order for a new site: extract-system → build-page (each core page) → derive-responsive → verify. Then new-page → verify for every other page. Layout changes made in the canvas → layout-canvas → verify.
+- Order for a new site: extract-system → build-page (each core page) → derive-responsive → review in UI debug → verify. Then build-page → review → verify for every other page.
 
 ## Design fidelity
 
@@ -127,7 +125,7 @@ The workflow above, step by step, in `skills/<name>/SKILL.md` (also linked in `.
 
 - MUST: Every section's content sits in one container class (margins, max content width); columns in one grid class. Values in `DESIGN.md`.
 
-- MUST: Every pattern's root carries `data-pattern="P-NAME"`, the name `DESIGN.md` gives it. The layout canvas and the agents find patterns by it.
+- MUST: Every pattern's root carries `data-pattern="P-NAME"`, the name `DESIGN.md` gives it. UI debug's sync scroll and the agents find patterns by it.
 
 - MUST: Every part starts on a column and ends on one, at every breakpoint.
 

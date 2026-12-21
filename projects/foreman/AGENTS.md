@@ -8,7 +8,7 @@
 
 - Code:
   - Foreman's tokens and parts: `src/styles/foreman.css`, a copy of foreman-ds's `base.css`. Its classes are the ones `DESIGN.md` names. A change to the system goes to foreman-ds first, then is copied here.
-  - layouts decided in this project (the layout canvas, `DESIGN.md` Decisions): `src/styles/patterns.css`, in the `patterns` layer over `foreman.css`, until foreman-ds takes them
+  - layouts decided in this project (review, `DESIGN.md` Decisions): `src/styles/patterns.css`, in the `patterns` layer over `foreman.css`, until foreman-ds takes them
   - the wireframe layer: `src/styles/wireframe.css` (greys, placeholders, no motion). Remove its import in `src/styles/index.css` to see Foreman's colours.
   - breakpoints as custom media and token aliases: `src/styles/tokens.css`
   - nav and footer: `src/components/Nav.astro`, `src/components/Footer.astro`
@@ -19,10 +19,10 @@
 
 - Every pattern's root carries `data-pattern="P-NAME"` (Foreman's names, from `DESIGN.md`).
 
-- The layout canvas: `/__canvas` on the dev server (`pnpm canvas foreman`). What it saves (`canvas/overrides.json`, `src/styles/overrides.css`, in the `overrides` layer) is folded into `src/styles/patterns.css` and `DESIGN.md` by the skill `inbold-layout-canvas` (foreman-ds takes them later, by hand).
+- UI debug: `pnpm ui-debug foreman [mobile|tablet|desktop]`, then `/__ui-debug`: every page at the popular viewports of each device, side by side. A layout change asked for in review goes into `src/styles/patterns.css` and `DESIGN.md` (skill `inbold-derive-responsive`); foreman-ds takes it later, by hand.
 
-- Handoff prompts: `handoff/*.md`, one per change to carry to the real site, written for another person's agent to paste (where the code goes on that site, the CSS, the widths to check). `handoff/tablet-staging.md` brings `patterns.css`'s tablet layouts to the staging site (https://inbold-a-s.github.io/foreman-staging/), whose markup differs from this demo's: its selectors are the staging site's, measured there. Shown with a Copy prompt button in the tablet board's Handoff prompt tab (`pnpm dev foreman tablet`). A change to the tablet layouts here updates that file too.
+- Handoff prompts: `handoff/*.md`, written for another person's agent to paste (where the code goes on that site, the CSS, the widths to check). `handoff/tablet-staging.md` brings `patterns.css`'s tablet layouts to the staging site (https://inbold-a-s.github.io/foreman-staging/), whose markup differs from this demo's: its selectors are the staging site's, measured there. Kept as a file only for now: UI debug and `pnpm ship` no longer show or publish it. A change to the tablet layouts here updates that file too.
 
-- Shipped for review: https://foreman-inbold.ludenstran.workers.dev, the tablet board with every page and the Handoff prompt tab (Cloudflare Worker `foreman-inbold`, `wrangler.jsonc`). After a layout or a prompt changes, ship again: `pnpm ship foreman`. The canvas is never shipped.
+- Shipped for review: https://foreman-inbold.ludenstran.workers.dev, UI debug with every page (Cloudflare Worker `foreman-inbold`, `wrangler.jsonc`). After a layout or a prompt changes, ship again: `pnpm ship foreman`.
 
-- Commands (from the repo root): `pnpm dev foreman`, `pnpm build foreman`, `pnpm sweep <url>`. In this folder: `pnpm dev`, `pnpm build`, `pnpm check`.
+- Commands (from the repo root): `pnpm dev foreman`, `pnpm ui-debug foreman`, `pnpm build foreman`, `pnpm ship foreman`, `pnpm sweep <url>`. In this folder: `pnpm dev`, `pnpm build`, `pnpm check`.

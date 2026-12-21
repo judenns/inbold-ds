@@ -1,0 +1,10 @@
+{
+	"name": "@inbold/ui-debug",
+	"private": true,
+	"type": "module",
+	"version": "0.0.1",
+	"exports": {
+		".": "./index.mjs",
+		"./board.astro": "./board.astro"
+	}
+}
