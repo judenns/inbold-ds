@@ -1,0 +1,13 @@
+{
+	"name": "inbold-ds",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"new": "node scripts/new-project.mjs",
+		"dev": "node scripts/run.mjs dev",
+		"build": "node scripts/run.mjs build",
+		"preview": "node scripts/run.mjs preview",
+		"check": "pnpm --recursive --parallel run check",
+		"format": "pnpm --recursive --parallel run format"
+	}
+}

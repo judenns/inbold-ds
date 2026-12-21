@@ -1,0 +1,49 @@
+---
+import '@/styles/index.css'
+
+interface Props {
+	title: string
+	description: string
+	lang?: string
+	themeColor?: string
+}
+
+const { title, description, lang = 'en', themeColor = '#ffffff' } = Astro.props
+---
+
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="theme-color" content={themeColor} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<slot name="head" />
+	</head>
+	<body>
+		<a class="skip-link" href="#main">Skip to content</a>
+		<slot name="header" />
+		<main id="main">
+			<slot />
+		</main>
+		<slot name="footer" />
+		<script is:inline>
+			{
+				// A pointer press hides the focus ring; a key that moves focus shows it again (AGENTS.md: Keyboard and focus)
+				const root = document.documentElement
+				addEventListener('pointerdown', () => root.setAttribute('data-pointer', ''), true)
+				addEventListener(
+					'keydown',
+					(e) => {
+						if (e.key === 'Tab' || !e.target.matches?.('input, textarea, select'))
+							root.removeAttribute('data-pointer')
+					},
+					true,
+				)
+			}
+		</script>
+	</body>
+</html>

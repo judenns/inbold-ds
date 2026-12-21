@@ -1,0 +1,7 @@
+/* Layer order: base (reset, global) < system (roles, grid, sections) < patterns. Page CSS outside a layer wins. */
+@layer base, system, patterns;
+
+@import './tokens.css';
+@import './reset.css' layer(base);
+@import './global.css' layer(base);
+@import './system.css' layer(system);

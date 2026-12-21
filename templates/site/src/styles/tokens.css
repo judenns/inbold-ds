@@ -1,0 +1,94 @@
+/*
+ * Tokens: the project's values, from its DESIGN.md (front matter and tables).
+ * These are neutral placeholders so the template renders; replace them per project.
+ * Components use the semantic variables only, never a ramp step or a hex.
+ */
+
+/* Breakpoints (AGENTS.md: Responsive). Lightning CSS resolves these at build time. */
+@custom-media --tablet (min-width: 48rem);
+@custom-media --tablet-wide (min-width: 64rem);
+@custom-media --desktop (min-width: 80rem);
+@custom-media --hover (hover: hover) and (pointer: fine);
+@custom-media --motion (prefers-reduced-motion: no-preference);
+
+:root {
+	/* Primitives: 11-step ramps, 50–950 (placeholder: neutral only) */
+	--neutral-50: #fafafa;
+	--neutral-100: #f4f4f5;
+	--neutral-200: #e4e4e7;
+	--neutral-300: #d4d4d8;
+	--neutral-400: #9f9fa9;
+	--neutral-500: #71717b;
+	--neutral-600: #52525c;
+	--neutral-700: #3f3f46;
+	--neutral-800: #27272a;
+	--neutral-900: #18181b;
+	--neutral-950: #09090b;
+
+	/* Semantic colours (AGENTS.md: Color and tokens) */
+	--txt-default: var(--neutral-700);
+	--txt-strong: var(--neutral-900);
+	--txt-muted: var(--neutral-600);
+	--txt-brand: var(--neutral-900);
+	--txt-on-brand: #fff;
+	--bg-default: #fff;
+	--bg-white: #fff;
+	--bg-muted: var(--neutral-100);
+	--bg-brand: var(--neutral-900);
+	--bg-brand-strong: var(--neutral-950);
+	--bg-brand-muted: var(--neutral-100);
+	--bg-brand-hover: var(--neutral-700);
+	--bd-default: var(--neutral-200);
+	--bd-strong: var(--neutral-500);
+	--bd-brand: var(--neutral-900);
+
+	/* Type: family and roles, fluid from the mobile design width (390) to desktop (1440) */
+	--font-sans: ui-sans-serif, system-ui, sans-serif;
+	--font-heading: var(--font-sans);
+	--fs-display: clamp(3rem, 2.0714rem + 3.8095vw, 5.5rem);
+	--fs-h1: clamp(2.5rem, 1.7571rem + 3.0476vw, 4.5rem);
+	--fs-h2: clamp(2rem, 1.5357rem + 1.9048vw, 3.25rem);
+	--fs-h3: clamp(1.625rem, 1.3rem + 1.3333vw, 2.5rem);
+	--fs-h4: clamp(1.375rem, 1.2357rem + 0.5714vw, 1.75rem);
+	--fs-h5: clamp(1.25rem, 1.1571rem + 0.381vw, 1.5rem);
+	--fs-h6: clamp(1.125rem, 1.0786rem + 0.1905vw, 1.25rem);
+	--fs-lg: clamp(1.125rem, 1.0321rem + 0.381vw, 1.375rem);
+	--fs-base: clamp(1rem, 0.9536rem + 0.1905vw, 1.125rem);
+	--fs-sm: clamp(0.875rem, 0.8286rem + 0.1905vw, 1rem);
+	--fs-label: 0.875rem;
+
+	/* Grid (AGENTS.md: Layout and grid) */
+	--grid-cols: 4;
+	--gutter: 1rem;
+	--margin: clamp(1.25rem, -0.1429rem + 5.7143vw, 5rem);
+	--container-max: 90rem;
+
+	/* Section spacing (AGENTS.md: Spacing), fluid 390 → 1440 */
+	--section-gap: clamp(5rem, 3.1429rem + 7.619vw, 10rem);
+	--band-y: clamp(4rem, 2.7rem + 5.3333vw, 7.5rem);
+	--head-gap: clamp(3rem, 2.2571rem + 3.0476vw, 5rem);
+	--subsection-gap: clamp(3rem, 1.8857rem + 4.5714vw, 6rem);
+
+	/* Shape */
+	--radius-none: 0;
+
+	/* Motion (AGENTS.md: Motion) */
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+	--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+	--dur-press: 150ms;
+	--dur-hover: 150ms;
+	--dur-open: 250ms;
+
+	/* The sticky header's height, for anchors and focus (scroll-padding) */
+	--header-h: 0px;
+
+	@media (--tablet) {
+		--grid-cols: 8;
+		--gutter: 1.5rem;
+	}
+
+	@media (--desktop) {
+		--grid-cols: 12;
+	}
+}

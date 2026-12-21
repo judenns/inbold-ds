@@ -1,0 +1,140 @@
+/*
+ * The system's base classes: type roles, container, grid, sections.
+ * Patterns (P-NAME in DESIGN.md) go in their own files under src/styles/patterns/,
+ * imported in index.css. A fix goes here or in a pattern, never in one page.
+ */
+
+/* Type roles (AGENTS.md: Typography). Tags and .text-<role> share one rule. */
+h1,
+.text-h1,
+h2,
+.text-h2,
+h3,
+.text-h3,
+h4,
+.text-h4,
+h5,
+.text-h5,
+h6,
+.text-h6,
+.text-display {
+	font-family: var(--font-heading);
+	font-weight: 500;
+	color: var(--txt-strong);
+}
+
+.text-display {
+	font-size: var(--fs-display);
+	line-height: 1.05;
+	letter-spacing: -0.04em;
+	font-weight: 400;
+}
+
+h1,
+.text-h1 {
+	font-size: var(--fs-h1);
+	line-height: 1.1;
+	letter-spacing: -0.03em;
+}
+
+h2,
+.text-h2 {
+	font-size: var(--fs-h2);
+	line-height: 1.1;
+	letter-spacing: -0.03em;
+}
+
+h3,
+.text-h3 {
+	font-size: var(--fs-h3);
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+}
+
+h4,
+.text-h4 {
+	font-size: var(--fs-h4);
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+
+h5,
+.text-h5 {
+	font-size: var(--fs-h5);
+	line-height: 1.3;
+}
+
+h6,
+.text-h6 {
+	font-size: var(--fs-h6);
+	line-height: 1.4;
+}
+
+.text-lg {
+	font-size: var(--fs-lg);
+	line-height: 1.4;
+}
+
+.text-base {
+	font-size: var(--fs-base);
+	line-height: 1.5;
+}
+
+.text-sm {
+	font-size: var(--fs-sm);
+	line-height: 1.4;
+}
+
+.text-label {
+	font-size: var(--fs-label);
+	line-height: 1;
+	font-weight: 500;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+.prose {
+	max-width: 65ch;
+}
+
+/* Container and grid (AGENTS.md: Layout and grid) */
+.site-container {
+	width: 100%;
+	max-width: calc(var(--container-max) + 2 * var(--margin));
+	margin-inline: auto;
+	padding-inline-start: max(var(--margin), env(safe-area-inset-left, 0px));
+	padding-inline-end: max(var(--margin), env(safe-area-inset-right, 0px));
+}
+
+/* A child spans the row by default; a pattern places its parts on whole columns */
+.site-grid {
+	display: grid;
+	grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+	column-gap: var(--gutter);
+
+	& > * {
+		grid-column: 1 / -1;
+	}
+}
+
+/* Sections (AGENTS.md: Spacing). Two page sections in a row share one gap. */
+.section {
+	padding-block: var(--section-gap);
+}
+
+.section:not(.band) + .section:not(.band) {
+	padding-block-start: 0;
+}
+
+.band {
+	padding-block: var(--band-y);
+	background: var(--bg-muted);
+}
+
+.after-head {
+	margin-block-start: var(--head-gap);
+}
+
+.sub {
+	margin-block-start: var(--subsection-gap);
+}
