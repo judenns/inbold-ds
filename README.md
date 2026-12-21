@@ -45,7 +45,15 @@ Order for a new site: extract-system → build-page (each core page) → derive-
 
 ## Tablet board
 
-The derived tablet layouts, 768 to 1279, side by side: `pnpm dev <name> tablet`, then open the printed `/__tablet` URL. One page at 768, 834, 1024 and 1279 (both ends of tablet and tablet wide), scrolled together section by section; Fit or a fixed zoom; a link followed in one frame takes every frame there. Change a layout from it in the canvas (Open in canvas).
+The derived tablet layouts, 768 to 1279, side by side: `pnpm dev <name> tablet`, then open the printed `/__tablet` URL. One page at 768, 834, 1024 and 1279 (both ends of tablet and tablet wide), scrolled together section by section; Fit or a fixed zoom; a link followed in one frame takes every frame there. To change a layout, open the canvas (`/__canvas`).
+
+The Handoff prompt tab shows the project's `handoff/*.md` files as they are, with Copy prompt (the Markdown itself) and Download .html (the prompt as one standalone page to send, made by `tools/canvas/lib/handoff-html.mjs`): a prompt for another person's agent to carry the layouts to a real site (for Foreman, `handoff/tablet-staging.md` brings the tablet layouts to the staging site). The files are read again each time the tab opens.
+
+### Ship the board
+
+`pnpm ship <name>` builds the project with its tablet board and deploys it to Cloudflare Workers (`wrangler deploy`, logged in with `wrangler login`), from the project's `wrangler.jsonc`: copy `projects/foreman/wrangler.jsonc` and set its `name`. What goes out: the pages, the board at `/__tablet/` with the pages and handoff prompts written into it, and `/handoff/` (each prompt as `.md` and `.html`). Not the layout canvas: no `/__canvas`, no API, no save. Opening the Worker's address goes to the board; every file is `noindex`. `pnpm ship <name> --dry-run` builds and stops before uploading.
+
+Foreman: https://foreman-inbold.ludenstran.workers.dev (`pnpm ship foreman`).
 
 ## Layout canvas
 

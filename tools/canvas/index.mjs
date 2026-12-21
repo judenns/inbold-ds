@@ -1,28 +1,20 @@
-// The layout canvas: an Astro integration, active on the dev server only.
+// The layout canvas: an Astro integration, active on the dev server only, except for the tablet board in an export build.
 // - /__canvas: the canvas page (canvas.astro)
 // - /__tablet: the tablet board (tablet.astro): one page at 768, 834, 1024 and 1279 side by side
 // - /__canvas/api/state: the project's pages and its overrides
 // - /__canvas/api/save: writes canvas/overrides.json and src/styles/overrides.css
+// - /__canvas/api/handoff: the project's handoff prompts (handoff/*.md), read only
+// An export build (INBOLD_EXPORT=tablet, from pnpm ship <name>) keeps /__tablet, with its pages and prompts written into it.
 import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
-import { mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises'
-import { basename, dirname, join, relative, sep } from 'node:path'
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { basename, dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { normalize, toCss } from './lib/overrides.mjs'
+import { HANDOFF, handoffOf, pagesOf } from './lib/project.mjs'
 
 const MODEL = 'canvas/overrides.json'
 const CSS = 'src/styles/overrides.css'
-
-async function pagesOf(root) {
-	const dir = join(root, 'src', 'pages')
-	if (!existsSync(dir)) return []
-	const files = await readdir(dir, { recursive: true })
-	return files
-		.filter((f) => f.endsWith('.astro') && !f.includes('['))
-		.map((f) => '/' + f.replace(/\.astro$/, '').split(sep).join('/'))
-		.map((r) => (r === '/index' ? '/' : r.replace(/\/index$/, '')))
-		.sort((a, b) => (a === '/' ? -1 : b === '/' ? 1 : a.localeCompare(b)))
-}
 
 const revOf = (text) => createHash('sha1').update(text).digest('hex')
 
@@ -113,6 +105,9 @@ function api(getRoot) {
 							files: { model: MODEL, css: CSS },
 						})
 					}
+					if (req.method === 'GET' && req.url.startsWith('/handoff')) {
+						return send(res, 200, { dir: HANDOFF, files: await handoffOf(root) })
+					}
 					if (req.method === 'POST' && req.url.startsWith('/save')) {
 						if (!/^application\/json\b/.test(req.headers['content-type'] ?? '')) return send(res, 415, { error: 'JSON only' })
 						const { status, data } = await save(root, await readBody(req))
@@ -134,11 +129,18 @@ export default function canvas() {
 		name: '@inbold/canvas',
 		hooks: {
 			'astro:config:setup': ({ command, config, injectRoute, updateConfig, addWatchFile }) => {
+				// pnpm ship <name>: the tablet board, built with the site; tablet.astro reads the project from INBOLD_ROOT
+				if (command === 'build' && process.env.INBOLD_EXPORT === 'tablet') {
+					process.env.INBOLD_ROOT = fileURLToPath(config.root)
+					injectRoute({ pattern: '/__tablet', entrypoint: '@inbold/canvas/tablet.astro', prerender: true })
+					return
+				}
 				if (command !== 'dev') return
 				root = fileURLToPath(config.root)
 				// The dev server restarts when the canvas's own server code changes
 				addWatchFile(new URL('./index.mjs', import.meta.url))
 				addWatchFile(new URL('./lib/overrides.mjs', import.meta.url))
+				addWatchFile(new URL('./lib/project.mjs', import.meta.url))
 				injectRoute({ pattern: '/__canvas', entrypoint: '@inbold/canvas/canvas.astro' })
 				injectRoute({ pattern: '/__tablet', entrypoint: '@inbold/canvas/tablet.astro' })
 				updateConfig({ vite: { plugins: [api(() => root)] } })

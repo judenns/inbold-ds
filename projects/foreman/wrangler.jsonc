@@ -1,0 +1,12 @@
+// pnpm ship foreman (from the repo root): this site with its tablet board, on Cloudflare Workers as foreman-inbold.
+// The board opens at "/"; the pages, the handoff prompts (/handoff/) and the board itself are static files.
+{
+	"name": "foreman-inbold",
+	"main": "../../tools/canvas/worker.mjs",
+	"compatibility_date": "2026-12-21",
+	"assets": {
+		"directory": "./dist-tablet",
+		"binding": "ASSETS",
+		"run_worker_first": ["/"],
+	},
+}

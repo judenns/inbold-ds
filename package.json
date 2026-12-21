@@ -7,6 +7,7 @@
 		"dev": "node scripts/run.mjs dev",
 		"build": "node scripts/run.mjs build",
 		"preview": "node scripts/run.mjs preview",
+		"ship": "node scripts/ship.mjs",
 		"check": "pnpm --recursive --parallel run check",
 		"format": "pnpm --recursive --parallel run format",
 		"sweep": "node skills/inbold-verify/sweep.mjs",

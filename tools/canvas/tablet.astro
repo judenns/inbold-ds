@@ -1,6 +1,17 @@
 ---
-// The tablet board (dev only, injected by @inbold/canvas at /__tablet): one page at both ends of each tablet range, side by side.
+// The tablet board (injected by @inbold/canvas at /__tablet): one page at both ends of each tablet range, side by side.
+// On the dev server it reads the project live (/__canvas/api). In an export build (pnpm ship <name>) the project's pages and
+// handoff prompts are written into the page, so it works as static files.
+import { basename } from 'node:path'
 import { icon } from './icons.js'
+import { handoffOf, pagesOf } from './lib/project.mjs'
+
+const root = import.meta.env.DEV ? '' : process.env.INBOLD_ROOT
+const data = root
+	? { project: basename(root), pages: await pagesOf(root), handoff: await handoffOf(root) }
+	: null
+// Inside <script>: < escaped, so no text in a prompt can close it
+const json = data && JSON.stringify(data).replace(/</g, '\\u003c')
 ---
 
 <html lang="en">
@@ -15,14 +26,20 @@ import { icon } from './icons.js'
 			<header class="tb-bar">
 				<div class="tb-start">
 					<strong id="tb-project" translate="no">Tablet board</strong>
-					<label class="tb-pick">
-						<span class="tb-sr">Page</span>
-						<select id="tb-page" name="page"></select>
-						<Fragment set:html={icon('chevron', 14)} />
-					</label>
-					<span class="tb-note">768–1279, both ends of each range</span>
+					<div class="tb-seg" id="tb-tabs" role="tablist" aria-label="View">
+						<button type="button" role="tab" id="tb-tab-board" data-view="board" aria-controls="tb-board" aria-selected="true">Board</button>
+						<button type="button" role="tab" id="tb-tab-handoff" data-view="handoff" aria-controls="tb-handoff" aria-selected="false" tabindex="-1">Handoff prompt</button>
+					</div>
+					<div class="tb-tools" data-view="board">
+						<label class="tb-pick">
+							<span class="tb-sr">Page</span>
+							<select id="tb-page" name="page"></select>
+							<Fragment set:html={icon('chevron', 14)} />
+						</label>
+						<span class="tb-note">768–1279, both ends of each range</span>
+					</div>
 				</div>
-				<div class="tb-end">
+				<div class="tb-end tb-tools" data-view="board">
 					<div class="tb-seg" id="tb-zoom" role="group" aria-label="Zoom">
 						<button type="button" data-zoom="fit" aria-pressed="true">Fit</button>
 						<button type="button" data-zoom="0.5">50%</button>
@@ -33,10 +50,40 @@ import { icon } from './icons.js'
 						<input type="checkbox" id="tb-sync" checked />
 						<span>Sync scroll</span>
 					</label>
-					<a class="tb-link" id="tb-canvas" href="/__canvas">Open in canvas</a>
 				</div>
 			</header>
-			<main class="tb-board" id="tb-board"></main>
+			<main class="tb-main">
+				<div class="tb-board" id="tb-board" role="tabpanel" aria-labelledby="tb-tab-board"></div>
+				<div class="tb-handoff" id="tb-handoff" role="tabpanel" aria-labelledby="tb-tab-handoff" hidden>
+					<article class="tb-doc" id="tb-doc" hidden>
+						<div class="tb-doc-bar">
+							<div class="tb-doc-start">
+								<label class="tb-pick" id="tb-file-pick" hidden>
+									<span class="tb-sr">Prompt</span>
+									<select id="tb-file" name="file"></select>
+									<Fragment set:html={icon('chevron', 14)} />
+								</label>
+								<span class="tb-path" id="tb-path" translate="no"></span>
+								<span class="tb-note" id="tb-meta"></span>
+							</div>
+							<div class="tb-actions">
+							<a class="tb-download" id="tb-download" href="#" download>
+								<Fragment set:html={icon('download', 14)} />Download .html
+							</a>
+							<button type="button" class="tb-copy" id="tb-copy" data-state="idle">
+								<span class="tb-swap">
+									<span data-when="idle"><Fragment set:html={icon('copy', 14)} />Copy prompt</span>
+									<span data-when="copied" aria-hidden="true"><Fragment set:html={icon('check', 14)} />Copied</span>
+								</span>
+							</button>
+							</div>
+						</div>
+						<pre class="tb-text" id="tb-text"></pre>
+					</article>
+					<p class="tb-empty" id="tb-empty" hidden></p>
+					<p class="tb-sr" id="tb-status" role="status"></p>
+				</div>
+			</main>
 		</div>
 
 		<style is:global>
@@ -182,7 +229,8 @@ import { icon } from './icons.js'
 				color: var(--muted);
 				font-variant-numeric: tabular-nums;
 			}
-			.tb-seg button[aria-pressed='true'] {
+			.tb-seg button[aria-pressed='true'],
+			.tb-seg button[aria-selected='true'] {
 				background: #fff;
 				color: var(--ink);
 				box-shadow: var(--ring);
@@ -195,29 +243,36 @@ import { icon } from './icons.js'
 				cursor: pointer;
 				white-space: nowrap;
 			}
-			.tb-link {
-				display: inline-flex;
-				align-items: center;
-				height: 28px;
-				padding-inline: 10px;
-				border-radius: 6px;
-				background: var(--fill);
-				color: var(--ink);
-				text-decoration: none;
-				white-space: nowrap;
-			}
 			@media (hover: hover) and (pointer: fine) {
-				.tb-seg button:hover:not([aria-pressed='true']) {
+				.tb-seg button:hover:not([aria-pressed='true'], [aria-selected='true']) {
 					color: var(--ink);
 					background: var(--fill-hover);
 				}
-				.tb-link:hover {
+				.tb-copy:hover {
+					background: #000;
+				}
+				.tb-download:hover {
 					background: var(--fill-hover);
 				}
 			}
 
+			.tb-main {
+				display: grid;
+				min-height: 0;
+			}
+			.tb-tools {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				min-width: 0;
+			}
+			.tb-tools[hidden],
+			.tb-end[hidden] {
+				display: none;
+			}
 			.tb-board {
 				display: flex;
+				min-height: 0;
 				gap: 24px;
 				overflow: auto;
 				overscroll-behavior: contain;
@@ -283,9 +338,153 @@ import { icon } from './icons.js'
 				height: 100%;
 				border: 0;
 			}
+
+			/* ---------- the handoff prompt: the Markdown as it is, to copy into another agent ---------- */
+			.tb-handoff {
+				min-height: 0;
+				overflow: auto;
+				overscroll-behavior: contain;
+				padding: 16px 24px 24px;
+				background:
+					radial-gradient(circle, oklch(0 0 0 / 0.09) 1px, transparent 1px) 0 0 / 16px 16px,
+					#f5f5f5;
+			}
+			.tb-handoff[hidden],
+			.tb-board[hidden],
+			.tb-doc[hidden],
+			.tb-pick[hidden],
+			.tb-empty[hidden] {
+				display: none;
+			}
+			.tb-doc {
+				max-width: 880px;
+				margin-inline: auto;
+				border: 1px solid transparent;
+				border-radius: 10px;
+				background: #fff;
+				box-shadow:
+					0 0 0 1px oklch(0 0 0 / 0.06),
+					0 2px 4px oklch(0 0 0 / 0.04),
+					0 12px 32px -8px oklch(0 0 0 / 0.12);
+			}
+			.tb-doc-bar {
+				position: sticky;
+				top: -16px;
+				z-index: 1;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 12px;
+				min-height: 48px;
+				padding: 8px 8px 8px 12px;
+				border-bottom: 1px solid var(--line);
+				border-radius: 9px 9px 0 0;
+				background: #fff;
+			}
+			.tb-doc-start {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				min-width: 0;
+			}
+			.tb-path {
+				min-width: 0;
+				overflow-wrap: anywhere;
+				font: 500 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+			}
+			.tb-actions {
+				display: flex;
+				flex-shrink: 0;
+				gap: 8px;
+			}
+			.tb-download {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				height: 32px;
+				padding-inline: 10px 12px;
+				border-radius: 6px;
+				background: var(--fill);
+				color: var(--ink);
+				font-weight: 500;
+				text-decoration: none;
+				white-space: nowrap;
+				touch-action: manipulation;
+				-webkit-tap-highlight-color: transparent;
+				transition:
+					transform 160ms var(--ease-out),
+					background-color 150ms ease;
+			}
+			.tb-download:active {
+				transform: scale(0.97);
+			}
+			.tb-copy {
+				display: inline-grid;
+				flex-shrink: 0;
+				height: 32px;
+				padding-inline: 10px 12px;
+				border-radius: 6px;
+				background: var(--ink);
+				color: #fff;
+				font-weight: 500;
+				white-space: nowrap;
+				transition:
+					transform 160ms var(--ease-out),
+					background-color 150ms ease;
+			}
+			/* both labels in one cell: the button keeps the width of the longer one */
+			.tb-swap {
+				display: grid;
+				align-items: center;
+			}
+			.tb-swap > span {
+				grid-area: 1 / 1;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 6px;
+				transition:
+					opacity 150ms ease,
+					transform 150ms var(--ease-out);
+			}
+			.tb-copy[data-state='idle'] [data-when='copied'],
+			.tb-copy[data-state='copied'] [data-when='idle'] {
+				opacity: 0;
+				transform: scale(0.96);
+			}
+			.tb-text {
+				margin: 0;
+				padding: 20px 24px 28px;
+				font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+				tab-size: 2;
+				color: var(--ink);
+			}
+			.tb-empty {
+				max-width: 52ch;
+				margin: 64px auto 0;
+				color: var(--muted);
+				font-size: 13px;
+				text-align: center;
+				text-wrap: pretty;
+			}
 			@media (prefers-reduced-motion: reduce) {
 				button {
 					transition: none;
+				}
+				.tb-copy,
+				.tb-download {
+					transition: background-color 150ms ease;
+				}
+				.tb-download:active {
+					transform: none;
+				}
+				.tb-swap > span {
+					transition: opacity 150ms ease;
+				}
+				.tb-copy[data-state] .tb-swap > span {
+					transform: none;
 				}
 				button:active {
 					transform: none;
@@ -293,6 +492,7 @@ import { icon } from './icons.js'
 			}
 		</style>
 
+		{json && <script type="application/json" id="tb-data" set:html={json} />}
 		<script>
 			import './tablet.js'
 		</script>

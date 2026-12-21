@@ -4,12 +4,16 @@ node_modules
 # Build output
 dist
 dist-ssr
+dist-tablet
 .astro
 
 # Logs
 logs
 *.log
 *-debug.log*
+
+# Cloudflare (pnpm ship)
+.wrangler
 
 # Environment variables (secrets)
 .env

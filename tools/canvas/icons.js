@@ -35,6 +35,9 @@ const P = {
 	plus: '<path d="M12 7v10M7 12h10"/>',
 	close: '<path d="M8 8l8 8M16 8l-8 8"/>',
 	up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+	copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/>',
+	download: '<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/>',
+	check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
 }
 
 /** An inline SVG icon, hidden from assistive tech (the control it sits in carries the name). */
