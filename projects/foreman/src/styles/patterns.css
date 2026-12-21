@@ -1,0 +1,155 @@
+/* Foreman's tablet layouts decided in the layout canvas (21 Dec 2026), folded from canvas/overrides.json.
+   DESIGN.md (Responsive, Decisions) says the same in words. They sit in the patterns layer, over foreman.css, until foreman-ds
+   takes them into its parts. A pattern whose root has no class of its own is named by its data-pattern. */
+
+/* ---------- tablet, 768 to 1279: running text runs to 65ch (about 90 of Switzer's characters), not 58ch (70). A Foreman
+   exception to AGENTS.md's 70–75: stacked across 8 columns, 58ch left a third of the row empty ---------- */
+@media (min-width: 48rem) and (max-width: 79.99rem) {
+	.prose,
+	.head > p:not(.eyebrow),
+	.step > p,
+	.hero-side > .text-lg,
+	.site-grid > .head + .text-lg {
+		max-inline-size: 65ch;
+	}
+	/* the side text block itself no longer stops at 40rem: its intro holds the measure */
+	.hero-side {
+		max-inline-size: none;
+	}
+}
+
+/* ---------- tablet, 768 to 1023 (stacked) ---------- */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+	/* P-HERO-HOME: the title, its side text and the audience rows closer together, so the three read as one block at the foot of
+     the video: side text 32 under the title, its line 8 over the intro, the rows 32 under it, 40 under the rows */
+	.hero-home .site-grid {
+		row-gap: 32px;
+	}
+	.hero-home .hero-side {
+		row-gap: 8px;
+	}
+	.hero-home .audiences {
+		margin-block-start: 32px;
+	}
+	.hero.hero-home {
+		padding-block-end: 40px;
+	}
+	/* P-SPLIT stacked: its paragraph 40 under the head, its documents (P-DOWNLOADS) 40 under the paragraph */
+	[data-pattern='P-SPLIT'] .center > .prose,
+	[data-pattern='P-SPLIT'] .center > .downloads {
+		margin-block-start: 40px;
+	}
+	/* P-SPLIT stacked: its paragraph runs the whole content width, like the photo over it (about 105 characters a line at 834).
+     A Foreman exception to the 65ch above, asked for by the designer */
+	[data-pattern='P-SPLIT'] .center > .prose {
+		max-inline-size: none;
+	}
+}
+
+/* ---------- tablet wide, 1024 to 1279 (side by side, 8 columns) ---------- */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+	/* P-SPLIT: a square photo beside the text, whatever its desktop ratio, so the two halves weigh the same. The text is a column:
+     its paragraph 32 under the head, documents 32 further (64 under the paragraph) */
+	[data-pattern='P-SPLIT'] .site-grid > .photo {
+		aspect-ratio: 1 / 1;
+	}
+	[data-pattern='P-SPLIT'] .site-grid > .center:not(.photo) {
+		display: flex;
+		flex-direction: column;
+		row-gap: 32px;
+	}
+	[data-pattern='P-SPLIT'] .center > .prose {
+		margin-block-start: 0;
+	}
+	[data-pattern='P-SPLIT'] .center > .downloads {
+		margin-block-start: 32px;
+	}
+	/* a split whose text ends on figures (Home's track record): the text as tall as the photo, the head at its top and the figures
+     at its foot, level with the photo's bottom, never closer than 32 to the head */
+	[data-pattern='P-SPLIT'] .site-grid > .center:has(> [data-pattern='P-NUMBERS']) {
+		align-self: stretch;
+	}
+	[data-pattern='P-SPLIT'] .center > [data-pattern='P-NUMBERS'] {
+		margin-block-start: auto;
+	}
+
+	/* P-NUMBERS two a row: 24 between the lines */
+	.row:has(> .stat) {
+		row-gap: 24px;
+	}
+
+	/* P-FACTS: 2 a row; an odd count's last fact takes the row (never beside an empty half) */
+	.row:has(> .fact) {
+		--per-row: 2;
+	}
+	.row:has(> .fact) > .fact:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+
+	/* P-VALUE-CARDS: 4 a row (2 columns each), the illustration 8 over its number */
+	.row:has(> .value-card) {
+		--per-row: 4;
+	}
+	.value-head {
+		padding-block-start: 8px;
+	}
+	/* a card's case with its photo (Our approach): in a card 220 to 280 wide the photo stacks over its line and link (beside it,
+     the line ran 100 wide and the link broke onto two lines) */
+	.value-case-media {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+
+	/* a case (P-NARROW, P-STORY): the page's content on columns 2–7, so its overview, its story and its last band share one
+     left edge, one column in from the margin. A story's split: the text on 2–4, the photo on 5–7 (or the other way round) */
+	.site-grid > .narrow,
+	.site-grid > .story-end {
+		grid-column: 2 / 8;
+	}
+	[data-pattern='P-STORY']
+		.site-grid:has(> [data-col]:nth-child(2):last-child)
+		> [data-col]:first-child {
+		grid-column: 2 / 5;
+	}
+	[data-pattern='P-STORY']
+		.site-grid:has(> [data-col]:nth-child(2):last-child)
+		> [data-col]:last-child {
+		grid-column: 5 / 8;
+	}
+}
+
+/* ---------- tablet, 768 to 1279: people, value cards ---------- */
+@media (min-width: 48rem) and (max-width: 79.99rem) {
+	/* P-VALUE-CARDS two a row (below 64rem): the rows of cards --subsection-gap apart, so a card's case never runs into the
+     illustration under it */
+	.row:has(> .value-card) {
+		row-gap: var(--subsection-gap);
+	}
+	/* a value card's rule: 24 on each side (not 32 over it and 40 under it), so the case stays with its card's text */
+	.value-text {
+		margin-block-end: 24px;
+	}
+	.value-case,
+	.value-case.has-media {
+		padding-block-start: 24px;
+	}
+	/* P-PEOPLE beside a head (Investor relations: Who to call), 768 to 1279: the head and its button above, the three people
+     3 a row across the page as cards, the text under the photo (about 224 wide at 768, 300 at 1024), not rows one a row */
+	.site-grid:has(> .row[data-per-row='3'] > .person) > [data-col] {
+		grid-column: 1 / -1;
+	}
+	.row[data-per-row='3']:has(> .person) {
+		--per-row: 3;
+		row-gap: var(--subsection-gap);
+	}
+	.row[data-per-row='3'] > .person {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+	.row[data-per-row='3'] > .person .person-body {
+		flex-direction: row;
+		align-items: center;
+		gap: 16px;
+		padding-inline-end: 16px;
+	}
+}

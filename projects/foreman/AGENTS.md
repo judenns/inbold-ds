@@ -8,6 +8,7 @@
 
 - Code:
   - Foreman's tokens and parts: `src/styles/foreman.css`, a copy of foreman-ds's `base.css`. Its classes are the ones `DESIGN.md` names. A change to the system goes to foreman-ds first, then is copied here.
+  - layouts decided in this project (the layout canvas, `DESIGN.md` Decisions): `src/styles/patterns.css`, in the `patterns` layer over `foreman.css`, until foreman-ds takes them
   - the wireframe layer: `src/styles/wireframe.css` (greys, placeholders, no motion). Remove its import in `src/styles/index.css` to see Foreman's colours.
   - breakpoints as custom media and token aliases: `src/styles/tokens.css`
   - nav and footer: `src/components/Nav.astro`, `src/components/Footer.astro`
@@ -18,6 +19,6 @@
 
 - Every pattern's root carries `data-pattern="P-NAME"` (Foreman's names, from `DESIGN.md`).
 
-- The layout canvas: `/__canvas` on the dev server (`pnpm canvas foreman`). What it saves (`canvas/overrides.json`, `src/styles/overrides.css`, in the `overrides` layer) is folded into foreman-ds and `DESIGN.md` by the skill `inbold-layout-canvas`.
+- The layout canvas: `/__canvas` on the dev server (`pnpm canvas foreman`). What it saves (`canvas/overrides.json`, `src/styles/overrides.css`, in the `overrides` layer) is folded into `src/styles/patterns.css` and `DESIGN.md` by the skill `inbold-layout-canvas` (foreman-ds takes them later, by hand).
 
 - Commands (from the repo root): `pnpm dev foreman`, `pnpm build foreman`, `pnpm sweep <url>`. In this folder: `pnpm dev`, `pnpm build`, `pnpm check`.

@@ -12,7 +12,7 @@ inbold's guideline for building websites, and the sites built from it.
 
 - `pnpm new <name>`: create `projects/<name>` from the template (also `pnpm new --project-name <name>`)
   - name: lowercase letters, numbers and dashes, e.g. `foreman-capital`
-- `pnpm dev <name>`: dev server for a project (`template` for the template)
+- `pnpm dev <name>`: dev server for a project (`template` for the template); `pnpm dev <name> tablet` points at the tablet board
 - `pnpm build <name>`: type check and build a project
 - `pnpm preview <name>`: preview a project's build
 - `pnpm check`: format check and lint, every project
@@ -42,6 +42,10 @@ Order for a new site: extract-system → build-page (each core page) → derive-
 2. Fill in `projects/<name>/DESIGN.md` from the core pages
 3. Copy its values into `projects/<name>/src/styles/tokens.css`
 4. `pnpm dev <name>`
+
+## Tablet board
+
+The derived tablet layouts, 768 to 1279, side by side: `pnpm dev <name> tablet`, then open the printed `/__tablet` URL. One page at 768, 834, 1024 and 1279 (both ends of tablet and tablet wide), scrolled together section by section; Fit or a fixed zoom; a link followed in one frame takes every frame there. Change a layout from it in the canvas (Open in canvas).
 
 ## Layout canvas
 

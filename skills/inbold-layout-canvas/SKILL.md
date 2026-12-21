@@ -47,6 +47,8 @@ Those files are a staging area. This skill turns them into the system: the chang
 
 - Open the canvas (`pnpm dev <name>`, then `/__canvas`) or run `pnpm sweep` at each rule's range, to see what the person saw.
 
+- Measure each rule on every page that holds its pattern, at both ends of its range, with the overrides on and off (delete the `overrides` layer's rules in the page to see it off). Screenshots side by side.
+
 - Done when every rule is listed and seen.
 
 ## 2. Check each rule against the system
@@ -62,10 +64,18 @@ Those files are a staging area. This skill turns them into the system: the chang
 
 - A rule with no note whose reason is not obvious: ask for the reason, it goes into Decisions.
 
+- What the measurement shows:
+  - no effect on any page (`flex-direction` on a grid, `width: 100%` on a block already that wide, `height: 100%` in an auto-height parent): drop it, list it in Decisions as dropped
+  - an effect on another instance the person did not look at (a `margin-block-start: auto` that works inside one split glues the same pattern to its neighbour on another page): scope it to the instance it was meant for
+  - a side effect the person did not ask for (`justify-items: center` on a column shrinks its `<hr>` to nothing): fold the intent without it
+  - an intent the values do not reach (`margin: auto` in a column with no free height, so nothing moves): ask what was meant, propose the rule that reaches it
+  - an off-grid inset (`padding-inline: 80px` on a section): propose the columns it is closest to, ask
+  - text past its measure (count the characters on the longest line): ask, AGENTS.md's measure is a MUST
+
 ## 3. Fold
 
 - Move each rule into the pattern's own CSS, at the media query of its range (mobile first, the project's custom media: `--tablet`, `--tablet-wide`, `--desktop`):
-  - Foreman-style projects: the system's CSS file where the pattern's other rules are (for Foreman: foreman-ds `build/parts.css`, then rebuild and copy `base.css` into the project)
+  - Foreman-style projects (the system copied from another repo): the project's `src/styles/patterns.css`, in the `patterns` layer over the copy. Never the copy itself, never the other repo: say in the report that it waits for the system's own repo
   - template projects: `src/styles/patterns/<pattern>.css`
 
 - Write the rule with the pattern's own classes, not the canvas's `@scope` form, unless the pattern has no class of its own for that node.

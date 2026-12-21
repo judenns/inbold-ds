@@ -1,5 +1,6 @@
 // The layout canvas: an Astro integration, active on the dev server only.
 // - /__canvas: the canvas page (canvas.astro)
+// - /__tablet: the tablet board (tablet.astro): one page at 768, 834, 1024 and 1279 side by side
 // - /__canvas/api/state: the project's pages and its overrides
 // - /__canvas/api/save: writes canvas/overrides.json and src/styles/overrides.css
 import { createHash } from 'node:crypto'
@@ -139,11 +140,16 @@ export default function canvas() {
 				addWatchFile(new URL('./index.mjs', import.meta.url))
 				addWatchFile(new URL('./lib/overrides.mjs', import.meta.url))
 				injectRoute({ pattern: '/__canvas', entrypoint: '@inbold/canvas/canvas.astro' })
+				injectRoute({ pattern: '/__tablet', entrypoint: '@inbold/canvas/tablet.astro' })
 				updateConfig({ vite: { plugins: [api(() => root)] } })
 			},
 			'astro:server:start': ({ address, logger }) => {
 				if (!root) return
-				logger.info(`Layout canvas: http://localhost:${address.port}/__canvas`)
+				const url = `http://localhost:${address.port}`
+				// pnpm dev <name> tablet: the tablet board first
+				if (process.env.INBOLD_VIEW === 'tablet') logger.info(`Tablet board (768–1279): ${url}/__tablet`)
+				logger.info(`Layout canvas: ${url}/__canvas`)
+				if (process.env.INBOLD_VIEW !== 'tablet') logger.info(`Tablet board: ${url}/__tablet`)
 				if (!existsSync(join(root, CSS))) logger.warn(`${relative(root, join(root, CSS))} is missing: import it in index.css`)
 			},
 		},

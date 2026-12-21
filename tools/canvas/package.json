@@ -5,6 +5,7 @@
 	"version": "0.0.1",
 	"exports": {
 		".": "./index.mjs",
-		"./canvas.astro": "./canvas.astro"
+		"./canvas.astro": "./canvas.astro",
+		"./tablet.astro": "./tablet.astro"
 	}
 }
