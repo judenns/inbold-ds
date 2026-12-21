@@ -1,0 +1,105 @@
+---
+// P-NAV (DESIGN.md). The current page gets aria-current from the URL.
+const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+const current = (href: string) => (path === href ? 'page' : undefined)
+---
+
+<header class="nav" data-pattern="P-NAV">
+	<div class="site-container nav-inner">
+		<a href="/" aria-label="Foreman Capital, home"
+			><span class="nav-logo wf-logo">Foreman Capital</span></a
+		>
+		<nav class="nav-links text-label" aria-label="Main">
+			<a class="nav-link" href="/our-approach" aria-current={current('/our-approach')}
+				>Our approach</a
+			>
+			<a class="nav-link" href="/portfolio" aria-current={current('/portfolio')}>Portfolio</a>
+			<a class="nav-link" href="/investment-criteria" aria-current={current('/investment-criteria')}
+				>Investment criteria</a
+			>
+			<a class="nav-link" href="/investors" aria-current={current('/investors')}>Investors</a>
+			<a class="nav-link" href="/team" aria-current={current('/team')}>Team</a>
+		</nav>
+		<div class="nav-util text-label">
+			<button
+				class="lang text-label"
+				type="button"
+				popovertarget="lang-bar"
+				aria-label="EN: choose a language"
+			>
+				EN<svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+					<path
+						d="M13 6 8 11 3 6"
+						stroke="currentColor"
+						stroke-width="1.5"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					></path>
+				</svg>
+			</button>
+			<div class="lang-list text-label" id="lang-bar" popover="">
+				<a href="#" hreflang="nl" lang="nl">NL</a><a href="#" hreflang="de" lang="de">DE</a
+				><a href="#" hreflang="da" lang="da">DA</a>
+			</div>
+			<a class="nav-btn nav-btn-line" href="#contact">Contact</a>
+			<a class="nav-btn nav-btn-white" href="#">Investor login</a>
+			<button class="nav-menu-btn" popovertarget="site-menu" aria-label="Open the menu">
+				<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+					<path d="M3 12H21M3 6H21M3 18H21" stroke="currentColor" stroke-linejoin="round"></path>
+				</svg>
+			</button>
+		</div>
+	</div>
+	<div class="nav-menu" id="site-menu" popover="">
+		<div class="site-container nav-menu-bar">
+			<span class="nav-logo wf-logo">Foreman Capital</span>
+			<button
+				class="nav-menu-btn"
+				popovertarget="site-menu"
+				popovertargetaction="hide"
+				aria-label="Close the menu"
+			>
+				<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+					<path
+						d="M18.75 5.25 5.25 18.75M18.75 18.75 5.25 5.25"
+						stroke="currentColor"
+						stroke-linejoin="round"
+					></path>
+				</svg>
+			</button>
+		</div>
+		<nav class="nav-menu-links text-label" aria-label="Main">
+			<a href="/our-approach" aria-current={current('/our-approach')}>Our approach</a>
+			<a href="/portfolio" aria-current={current('/portfolio')}>Portfolio</a>
+			<a href="/investment-criteria" aria-current={current('/investment-criteria')}
+				>Investment criteria</a
+			>
+			<a href="/investors" aria-current={current('/investors')}>Investors</a>
+			<a href="/team" aria-current={current('/team')}>Team</a>
+		</nav>
+		<div class="nav-menu-actions text-label">
+			<a class="nav-btn nav-btn-line" href="#contact">Contact</a>
+			<a class="nav-btn nav-btn-white" href="#">Investor login</a>
+		</div>
+		<button
+			class="lang text-label"
+			type="button"
+			popovertarget="lang-menu"
+			aria-label="EN: choose a language"
+		>
+			EN<svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+				<path
+					d="M13 6 8 11 3 6"
+					stroke="currentColor"
+					stroke-width="1.5"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				></path>
+			</svg>
+		</button>
+		<div class="lang-list text-label" id="lang-menu" popover="">
+			<a href="#" hreflang="nl" lang="nl">NL</a><a href="#" hreflang="de" lang="de">DE</a
+			><a href="#" hreflang="da" lang="da">DA</a>
+		</div>
+	</div>
+</header>

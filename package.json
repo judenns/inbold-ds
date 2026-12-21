@@ -9,7 +9,9 @@
 		"preview": "node scripts/run.mjs preview",
 		"check": "pnpm --recursive --parallel run check",
 		"format": "pnpm --recursive --parallel run format",
-		"sweep": "node skills/inbold-verify/sweep.mjs"
+		"sweep": "node skills/inbold-verify/sweep.mjs",
+		"canvas": "node scripts/run.mjs dev",
+		"test": "node --test tools/canvas/test/"
 	},
 	"devDependencies": {
 		"playwright-core": "^1.66.1"

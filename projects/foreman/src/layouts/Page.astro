@@ -1,0 +1,21 @@
+---
+import Base from '@/layouts/Base.astro'
+import Footer from '@/components/Footer.astro'
+import Nav from '@/components/Nav.astro'
+
+interface Props {
+	title: string
+	description?: string
+}
+
+const {
+	title,
+	description = 'Growth capital and operational help for founder-led and family businesses in the Netherlands and Denmark.',
+} = Astro.props
+---
+
+<Base title={title} description={description} themeColor="#2b2b2b">
+	<Nav slot="header" />
+	<slot />
+	<Footer slot="footer" />
+</Base>

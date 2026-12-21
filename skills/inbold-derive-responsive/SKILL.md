@@ -11,7 +11,7 @@ This skill makes a page work at the widths the designer did not draw, without in
 
 - It does not own: the drawn widths (`inbold-build-page`), the final check (`inbold-verify`).
 
-- Read first: `AGENTS.md` > Responsive (all of it), Layout and grid, Typography; the project's `DESIGN.md` > Responsive, Layout, Patterns.
+- Read first: `AGENTS.md` > Responsive (all of it), Layout and grid, Typography; the project's `DESIGN.md` > Layout and spacing, Layout behavior, Patterns (each pattern's Responsive line).
 
 ## 1. Look before changing
 
@@ -47,7 +47,7 @@ This skill makes a page work at the widths the designer did not draw, without in
 
 ## 4. Record
 
-- In `DESIGN.md` > Responsive > Per pattern, for each pattern you touched:
+- In `DESIGN.md` > Patterns, the Responsive line of each pattern you touched:
   - tablet and mobile lines, as built
   - the tag `Derived` (or `Needs decision`), and the step of the ladder it came from
 

@@ -1,0 +1,335 @@
+---
+import Page from '@/layouts/Page.astro'
+---
+
+<Page title="Our approach · Foreman Capital">
+	<!-- P-HERO-PAGE: the title on 1–6, the side text (an intro alone, no eyebrow) on 9–12 -->
+	<section class="hero" data-pattern="P-HERO-PAGE">
+		<div class="site-container site-grid">
+			<h1 data-col="1-6" class="end">How we invest</h1>
+			<div class="hero-side end" data-col="9-12">
+				<p class="text-lg">
+					We buy companies from the people who built them, put our own money in alongside yours, and
+					stay for as long as the plan takes.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Track record (page, SP-1): P-SPLIT, the 16:15 photo on 1–6 and its text on 8–11 (the head, --head-gap over the paragraphs),
+		   then P-NUMBERS as a full-width row of 4 under it (a sub-section) -->
+	<section class="section" data-pattern="P-SPLIT">
+		<div class="site-container">
+			<div class="site-grid">
+				<div
+					class="photo r-16-15 center mock"
+					data-col="1-6"
+					role="img"
+					aria-label="A cross-section of a tree trunk carved with the Foreman Capital mark, a mallet beside it"
+				></div>
+				<div class="center" data-col="8-11">
+					<div class="head">
+						<p class="text-label eyebrow">Track record</p>
+						<h2>Entrepreneurs investing what they built</h2>
+					</div>
+					<div class="prose after-head">
+						<p>
+							Foreman started when a group of entrepreneurs decided to invest the capital they had
+							built themselves, rather than manage somebody else's. That choice is still the whole
+							firm: we are free to back what we believe in, and we carry the consequences
+							personally.
+						</p>
+						<p>
+							Twenty-six companies later the principle has not moved. We buy businesses from the
+							people who built them, we keep those people close where they want to stay, and we put
+							our own money in beside theirs.
+						</p>
+					</div>
+				</div>
+			</div>
+			<div class="row sub" data-per-row="4" data-pattern="P-NUMBERS">
+				<div class="stat">
+					<p class="text-display">30</p>
+					<p class="text-sm">Global expansions facilitated</p>
+				</div>
+				<div class="stat">
+					<p class="text-display">10</p>
+					<p class="text-sm">Founder-led enterprise transitions completed</p>
+				</div>
+				<div class="stat">
+					<p class="text-display">12</p>
+					<p class="text-sm">Successful exits managed</p>
+				</div>
+				<div class="stat">
+					<p class="text-display">32</p>
+					<p class="text-sm">Add-on acquisitions carried out</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- How we invest: P-PHOTO-BAND, the head on 1–5, the intro in two columns on 7–12 (Figma: 968px at 1920, column 7), then six
+		   fact cards on --bg-white, 3 a row, a content icon each -->
+	<section class="section photo-band" data-pattern="P-PHOTO-BAND">
+		<div class="site-container">
+			<div class="site-grid">
+				<div class="head" data-col="1-5">
+					<p class="text-label eyebrow">How we invest</p>
+					<h2>Our own money, and no fund clock</h2>
+				</div>
+				<div class="prose cols-2" data-col="7-12">
+					<p>
+						We invest primarily our own capital, alongside a select group of entrepreneurs who have
+						built and sold businesses themselves. Because we are not spending a fund on somebody
+						else's schedule, we can give a business the time its plan actually needs.
+					</p>
+					<p>
+						Every one of us puts personal money into every company we buy. We share in the downs
+						exactly as we share in the ups, which is the simplest way we know of staying honest
+						about risk
+					</p>
+				</div>
+			</div>
+			<dl class="row after-head" data-per-row="3" data-pattern="P-FACTS">
+				<div class="fact boxed">
+					<dt class="text-label">
+						<span
+							class="content-icon wf-icon"
+							style="aspect-ratio: 48 / 48"
+							aria-hidden="true"
+						></span
+						>What we take
+					</dt>
+					<dd class="text-lg">A majority, or a controlling minority</dd>
+				</div>
+				<div class="fact boxed">
+					<dt class="text-label">
+						<span
+							class="content-icon wf-icon"
+							style="aspect-ratio: 48 / 48"
+							aria-hidden="true"
+						></span
+						>What you keep
+					</dt>
+					<dd class="text-lg">Founders often stay on as substantial minority shareholders</dd>
+				</div>
+				<div class="fact boxed">
+					<dt class="text-label">
+						<span
+							class="content-icon wf-icon"
+							style="aspect-ratio: 48 / 48"
+							aria-hidden="true"
+						></span
+						>Who decides
+					</dt>
+					<dd class="text-lg">Our own partners [confirm exact wording]</dd>
+				</div>
+				<div class="fact boxed">
+					<dt class="text-label">
+						<span
+							class="content-icon wf-icon"
+							style="aspect-ratio: 48 / 48"
+							aria-hidden="true"
+						></span
+						>How long we stay
+					</dt>
+					<dd class="text-lg">As long as the plan takes</dd>
+				</div>
+				<div class="fact boxed">
+					<dt class="text-label">
+						<span
+							class="content-icon wf-icon"
+							style="aspect-ratio: 48 / 48"
+							aria-hidden="true"
+						></span
+						>Where we invest
+					</dt>
+					<dd class="text-lg">Western and Northern Europe</dd>
+				</div>
+				<div class="fact boxed">
+					<dt class="text-label">
+						<span
+							class="content-icon wf-icon"
+							style="aspect-ratio: 48 / 48"
+							aria-hidden="true"
+						></span
+						>Besides money
+					</dt>
+					<dd class="text-lg">A majority, or a controlling minority</dd>
+				</div>
+			</dl>
+		</div>
+	</section>
+
+	<!-- How we build value (page): P-CENTRED-HEAD on 4–9 over P-VALUE-CARDS, each case with its photo (value card with a case) -->
+	<section class="section" data-pattern="P-CENTRED-HEAD">
+		<div class="site-container">
+			<div class="site-grid">
+				<div class="head centred" data-col="4-9">
+					<p class="text-label eyebrow">How we build value</p>
+					<h2>Four situations we know well</h2>
+					<p class="text-lg">
+						Each one is a pattern we have run before. The companies are named so you can go and
+						check.
+					</p>
+				</div>
+			</div>
+			<ol class="row after-head" data-per-row="4" data-pattern="P-VALUE-CARDS">
+				<li class="value-card">
+					<span class="ill wf-img" style="aspect-ratio: 200 / 200" aria-hidden="true"></span>
+					<div class="value-head">
+						<p class="text-h6 num">01</p>
+						<h3 class="text-h4">Growth</h3>
+					</div>
+					<p class="value-text">We fund the first real sales team and the systems behind it.</p>
+					<div class="value-case has-media">
+						<div class="value-case-media">
+							<span
+								class="wf-img"
+								style="aspect-ratio: 96 / 96; inline-size: min(96px, 100%)"
+								aria-hidden="true"
+							></span>
+							<div>
+								<p class="text-sm">
+									Forty data specialists in Amsterdam in 2021. Now 150 people across three
+									countries.
+								</p>
+								<a class="link text-label" href="#">View Xomnia</a>
+							</div>
+						</div>
+					</div>
+				</li>
+				<li class="value-card">
+					<span class="ill wf-img" style="aspect-ratio: 200 / 200" aria-hidden="true"></span>
+					<div class="value-head">
+						<p class="text-h6 num">02</p>
+						<h3 class="text-h4">Buy and build</h3>
+					</div>
+					<p class="value-text">We back the platform, then the acquisitions.</p>
+					<div class="value-case has-media">
+						<div class="value-case-media">
+							<span
+								class="wf-img"
+								style="aspect-ratio: 96 / 96; inline-size: min(96px, 100%)"
+								aria-hidden="true"
+							></span>
+							<div>
+								<p class="text-sm">
+									Regional in 2017. Eleven acquisitions later, nationwide from 22 depots with 1,400
+									people.
+								</p>
+								<a class="link text-label" href="#">View DLG</a>
+							</div>
+						</div>
+					</div>
+				</li>
+				<li class="value-card">
+					<span class="ill wf-img" style="aspect-ratio: 200 / 200" aria-hidden="true"></span>
+					<div class="value-head">
+						<p class="text-h6 num">03</p>
+						<h3 class="text-h4">International expansion</h3>
+					</div>
+					<p class="value-text">We fund the next market and the people who know it.</p>
+					<div class="value-case has-media">
+						<div class="value-case-media">
+							<span
+								class="wf-img"
+								style="aspect-ratio: 96 / 96; inline-size: min(96px, 100%)"
+								aria-hidden="true"
+							></span>
+							<div>
+								<p class="text-sm">
+									Forty data specialists in Amsterdam in 2021. Now 150 people across three
+									countries.
+								</p>
+								<a class="link text-label" href="#">View Xomnia</a>
+							</div>
+						</div>
+					</div>
+				</li>
+				<li class="value-card">
+					<span
+						class="ill founder wf-img"
+						style="aspect-ratio: 240 / 240"
+						aria-hidden="true"
+					></span>
+					<div class="value-head">
+						<p class="text-h6 num">04</p>
+						<h3 class="text-h4">Founder transition</h3>
+					</div>
+					<p class="value-text">We recruit the management team the founder never had.</p>
+					<div class="value-case has-media">
+						<div class="value-case-media">
+							<span
+								class="wf-img"
+								style="aspect-ratio: 96 / 96; inline-size: min(96px, 100%)"
+								aria-hidden="true"
+							></span>
+							<div>
+								<p class="text-sm">
+									Run by its founder for 31 years. A managing director and a finance director in
+									2019. He moved to the board and still owns a quarter.
+								</p>
+								<a class="link text-label" href="#">View Van den Bos</a>
+							</div>
+						</div>
+					</div>
+				</li>
+			</ol>
+		</div>
+	</section>
+
+	<!-- The close: P-CTA-CARDS, two linked cards on 8–12 of a photo band with darkened edges (.vignette) -->
+	<section class="section photo-band vignette" data-pattern="P-CTA-CARDS">
+		<div class="site-container site-grid">
+			<div class="cta-cards" data-col="8-12">
+				<a class="cta-card" href="/investment-criteria">
+					<span class="cta-card-head"
+						><svg class="icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+							<path
+								d="M8.466 43.146a1.5 1.5 0 0 1-2.466-1.146V12a1.5 1.5 0 0 1 1.5-1.5h33A1.5 1.5 0 0 1 42 12v24a1.5 1.5 0 0 1-1.5 1.5H15l-6.534 5.646Z"
+								stroke="currentColor"
+								stroke-width="1.5"
+							></path></svg
+						><span class="text-h3 cta-card-title"
+							>Not sure whether we would look at your business?</span
+						></span
+					>
+					<span class="audience-foot"
+						><span class="text-label">See our criteria</span
+						><span class="audience-arrow"
+							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+									stroke="currentColor"
+									stroke-width="1.5"
+								></path></svg></span
+					></span>
+				</a>
+				<a class="cta-card" href="/investment-criteria#contact">
+					<span class="cta-card-head"
+						><svg class="icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+							<path
+								d="M8.466 43.146a1.5 1.5 0 0 1-2.466-1.146V12a1.5 1.5 0 0 1 1.5-1.5h33A1.5 1.5 0 0 1 42 12v24a1.5 1.5 0 0 1-1.5 1.5H15l-6.534 5.646Z"
+								stroke="currentColor"
+								stroke-width="1.5"
+							></path></svg
+						><span class="text-h3 cta-card-title"
+							>Start a conversation, costs nothing and stays between us.</span
+						></span
+					>
+					<span class="audience-foot"
+						><span class="text-label">Contact us</span
+						><span class="audience-arrow"
+							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+									stroke="currentColor"
+									stroke-width="1.5"
+								></path></svg></span
+					></span>
+				</a>
+			</div>
+		</div>
+	</section>
+</Page>

@@ -1,0 +1,3205 @@
+/* type: fluid (clamp), whole px at 390, 768, 1024, 1280, 1920px */
+/* 390px → 768px */
+:root {
+	--fs-display: clamp(3.75rem, 3.3631rem + 1.5873vw, 4.125rem);
+	--fs-h1: clamp(4rem, 3.8065rem + 0.7937vw, 4.1875rem);
+	--fs-h2: 2.25rem;
+	--fs-h3: 2rem;
+	--fs-h4: clamp(1.8125rem, 1.9395rem - 0.2646vw, 1.875rem);
+	--fs-h5: 1.25rem;
+	--fs-h6: clamp(1rem, 0.9355rem + 0.2646vw, 1.0625rem);
+	--fs-lg: 1.25rem;
+	--fs-base: clamp(1rem, 0.9355rem + 0.2646vw, 1.0625rem);
+	--fs-sm: clamp(0.875rem, 0.8105rem + 0.2646vw, 0.9375rem);
+	--fs-label: 0.875rem;
+}
+
+/* 768px → 1024px */
+@media (min-width: 48rem) {
+	:root {
+		--fs-display: clamp(4.125rem, 3.1875rem + 1.9531vw, 4.4375rem);
+		--fs-h1: clamp(4.1875rem, 4rem + 0.3906vw, 4.25rem);
+		--fs-h3: clamp(1.9375rem, 2.1875rem - 0.3906vw, 2rem);
+		--fs-h4: 1.8125rem;
+		--fs-h6: 1.0625rem;
+		--fs-base: 1.0625rem;
+		--fs-sm: 0.9375rem;
+	}
+}
+
+/* 1024px → 1280px */
+@media (min-width: 64rem) {
+	:root {
+		--fs-display: clamp(4.4375rem, 3.4375rem + 1.5625vw, 4.6875rem);
+		--fs-h1: clamp(4.25rem, 3.75rem + 0.7813vw, 4.375rem);
+		--fs-h3: 1.9375rem;
+		--fs-h4: clamp(1.75rem, 2.0625rem - 0.3906vw, 1.8125rem);
+		--fs-h6: clamp(1.0625rem, 0.8125rem + 0.3906vw, 1.125rem);
+		--fs-base: clamp(1.0625rem, 0.8125rem + 0.3906vw, 1.125rem);
+		--fs-sm: clamp(0.9375rem, 0.6875rem + 0.3906vw, 1rem);
+	}
+}
+
+/* 1280px → 1920px, then hold */
+@media (min-width: 80rem) {
+	:root {
+		--fs-display: clamp(4.6875rem, 0.5625rem + 5.1563vw, 6.75rem);
+		--fs-h1: clamp(4.375rem, 0.625rem + 4.6875vw, 6.25rem);
+		--fs-h2: clamp(2.25rem, 0.25rem + 2.5vw, 3.25rem);
+		--fs-h3: clamp(1.9375rem, 0.3125rem + 2.0313vw, 2.75rem);
+		--fs-h4: clamp(1.75rem, 1.25rem + 0.625vw, 2rem);
+		--fs-h5: clamp(1.25rem, 0.75rem + 0.625vw, 1.5rem);
+		--fs-h6: clamp(1.125rem, 0.875rem + 0.3125vw, 1.25rem);
+		--fs-lg: clamp(1.25rem, 0.75rem + 0.625vw, 1.5rem);
+		--fs-base: clamp(1.125rem, 0.875rem + 0.3125vw, 1.25rem);
+		--fs-sm: 1rem;
+		--fs-label: clamp(0.875rem, 0.625rem + 0.3125vw, 1rem);
+	}
+}
+
+/* line height and tracking that change on mobile (under 768px) */
+:root {
+	--ls-h2: -0.03em;
+	--ls-h3: -0.03em;
+	--lh-base: 1.5;
+	--lh-sm: 1.3;
+	--ls-lg: 0;
+}
+
+@media (min-width: 48rem) {
+	:root {
+		--ls-h2: -0.04em;
+		--ls-h3: -0.04em;
+		--lh-base: 1.4;
+		--lh-sm: 1.4;
+		--ls-lg: -0.02em;
+	}
+}
+
+/* fonts: Switzer 400, 500 (load these weights) */
+:root {
+	--font-sans: 'Switzer', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* base text: p, li, td… inherit it */
+body {
+	font-family: var(--font-sans);
+	font-size: var(--fs-base);
+	line-height: var(--lh-base);
+}
+
+/* text styles: <h1> or class="text-h1" */
+.text-display {
+	font-size: var(--fs-display);
+	line-height: 1;
+	font-weight: 400;
+	letter-spacing: -0.04em;
+}
+
+h1,
+.text-h1 {
+	font-size: var(--fs-h1);
+	line-height: 1;
+	font-weight: 500;
+	letter-spacing: -0.04em;
+}
+
+h2,
+.text-h2 {
+	font-size: var(--fs-h2);
+	line-height: 1.1;
+	font-weight: 500;
+	letter-spacing: var(--ls-h2);
+}
+
+h3,
+.text-h3 {
+	font-size: var(--fs-h3);
+	line-height: 1.1;
+	font-weight: 500;
+	letter-spacing: var(--ls-h3);
+}
+
+h4,
+.text-h4 {
+	font-size: var(--fs-h4);
+	line-height: 1.2;
+	font-weight: 500;
+	letter-spacing: -0.02em;
+}
+
+h5,
+.text-h5 {
+	font-size: var(--fs-h5);
+	line-height: 1.2;
+	font-weight: 500;
+	letter-spacing: -0.02em;
+}
+
+h6,
+.text-h6 {
+	font-size: var(--fs-h6);
+	line-height: 1.4;
+	font-weight: 500;
+	letter-spacing: -0.02em;
+}
+
+.text-lg {
+	font-size: var(--fs-lg);
+	line-height: 1.3;
+	font-weight: 400;
+	letter-spacing: var(--ls-lg);
+}
+
+.text-base {
+	font-size: var(--fs-base);
+	line-height: var(--lh-base);
+	font-weight: 400;
+}
+
+.text-sm {
+	font-size: var(--fs-sm);
+	line-height: var(--lh-sm);
+	font-weight: 400;
+}
+
+.text-label {
+	font-size: var(--fs-label);
+	line-height: 1;
+	font-weight: 500;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+/* breakpoints: tablet 48rem (768px), desktop 80rem (1280px) */
+
+/* grid: 4 / 8 / 12 columns, max 1720px
+   margin 20 → 40px at 1280 → 100px at 1920, gutter 16px (24px on tablet); content at most 1720px */
+:root {
+	--grid-columns: 4;
+	--grid-margin: clamp(1.25rem, 0.7022rem + 2.2472vw, 2.5rem);
+	--grid-gutter: 1rem;
+	--container-max: 107.5rem;
+}
+
+@media (min-width: 48rem) {
+	:root {
+		--grid-columns: 8;
+	}
+}
+
+@media (min-width: 80rem) {
+	:root {
+		--grid-columns: 12;
+	}
+}
+
+@media (min-width: 80rem) {
+	:root {
+		--grid-margin: clamp(2.5rem, -5rem + 9.375vw, 6.25rem);
+	}
+}
+
+@media (min-width: 48rem) and (max-width: 79.99rem) {
+	:root {
+		--grid-gutter: 1.5rem;
+	}
+}
+
+/* spacing between sections: 80 / 80 / 60 / 60px at 390 (mobile), 160 / 120 / 100 / 100px from 1280 (desktop, the same to 1920), fluid between:
+   a section on the page background has --section-gap above and below its content (two in a row: --section-gap apart, not twice),
+   a tinted band --band-y inside, top and bottom; a sub-section (in a section, or a run of bands that make one) --subsection-gap; a head to its content --head-gap */
+:root {
+	--section-gap: clamp(5rem, 2.809rem + 8.9888vw, 10rem);
+	--band-y: clamp(5rem, 3.9045rem + 4.4944vw, 7.5rem);
+	--subsection-gap: clamp(3.75rem, 2.6545rem + 4.4944vw, 6.25rem);
+	--head-gap: clamp(3.75rem, 2.6545rem + 4.4944vw, 6.25rem);
+}
+
+/* .site-container: page width + side margins. Wrap each section.
+   .site-grid: columns + gutter, inside .site-container for column layouts.
+   Children: grid-column: span 4. One row of items: use flex. */
+.site-container {
+	box-sizing: content-box;
+	max-width: var(--container-max);
+	margin-inline: auto;
+	padding-inline: var(--grid-margin);
+}
+
+.site-grid {
+	display: grid;
+	grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+	column-gap: var(--grid-gutter);
+}
+
+/* light only: Foreman has no dark theme */
+:root {
+	color-scheme: light;
+}
+
+:root {
+	/* primitives: use the semantic colors below */
+	--brand-50: #f8eeee;
+	--brand-600: #b82429;
+	--brand-700: #8d191d;
+	--brand-800: #7e1b23;
+	--brand-900: #6f1c26;
+	--brand-950: #611c27;
+
+	--neutral-50: #fafafa;
+	--neutral-100: #edeee1;
+	--neutral-200: #e4e4e6;
+	--neutral-300: #dbdbdb;
+	--neutral-400: #9f9fa7;
+	--neutral-500: #717178;
+	--neutral-600: #52525a;
+	--neutral-700: #3f3f45;
+	--neutral-800: #27272a;
+	--neutral-900: #18181a;
+	--neutral-950: #000000;
+
+	/* text */
+	--txt-strong: #000;
+	--txt-default: var(--neutral-700);
+	--txt-brand: var(--brand-700);
+	--txt-white: #fff;
+	--txt-light: var(--neutral-500);
+
+	/* background */
+	--bg-default: var(--neutral-50);
+	--bg-brand: var(--brand-700);
+	--bg-brand-strong: var(--brand-950);
+	--bg-highlight: var(--neutral-100);
+	--bg-brand-hover: var(--brand-600);
+	--bg-brand-muted: var(--brand-50);
+	--bg-white: #fff;
+
+	/* border */
+	--bd-default: var(--neutral-300);
+	--bd-strong: var(--neutral-400);
+	--bd-brand: var(--brand-700);
+	--bd-white: #fff;
+}
+
+/* base: page text and background */
+body {
+	color: var(--txt-default);
+	background-color: var(--bg-default);
+}
+
+/* text: smoothed as on the site; no lone word on a line at any width (1920, 1440, 1024, a phone): titles, captions and quotes
+   balance their lines; paragraphs, list items and a fact's value fill their width and wrap pretty (only the last lines move) */
+body {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+:where(h1, h2, h3, h4, h5, h6, dt, blockquote, figcaption) {
+	text-wrap: balance;
+}
+
+:where(p, li, dd, address),
+.text-pretty {
+	text-wrap: pretty;
+}
+
+/* parts: the pieces DESIGN.md's design rules compose a page from (section, band, head, split, row, fact, stat, value card,
+   photo, card, button, link, nav, hero, field, footer), on the semantic colours, the roles, the grid and the spacing above.
+   Responsive: desktop (80rem up) places each part on the 12 columns; tablet (48rem up, 8 columns) and mobile (4) stack a split
+   in its copy order and put rows 2 and 1 a row. Section spacing is fluid from the desktop values at 1280 to the mobile ones at 390. */
+
+/* ---------- page ---------- */
+/* (the page is --bg-default, #FAFAFA, on every page) */
+html {
+	scroll-padding-block-start: 84px;
+} /* the sticky nav: an anchored section never lands under it */
+*,
+::before,
+::after {
+	box-sizing: border-box;
+} /* a size is the box's outer size: a 48px button is 48 tall with its padding */
+body {
+	margin: 0;
+	background-color: var(--bg-default);
+	accent-color: var(--txt-brand);
+} /* the page: #FAFAFA on every page; checkboxes and radios in the brand red */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+	margin: 0;
+}
+ul,
+ol {
+	padding: 0;
+	list-style: none;
+}
+img,
+svg {
+	display: block;
+	max-width: 100%;
+}
+img {
+	height: auto;
+}
+a {
+	color: inherit;
+	text-decoration: none;
+}
+/* keyboard focus: a 2px ring 3px off the control, --bd-brand on light, --bd-white on red or a photo (3:1 at least on each) */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 2px solid var(--bd-brand);
+	outline-offset: 3px;
+}
+:where(.nav, .nav-menu, .hero, .footer) :focus-visible {
+	outline-color: var(--bd-white);
+}
+:where(.nav-menu) .lang-list :focus-visible {
+	outline-color: var(--bd-brand);
+	outline-offset: -2px;
+} /* the white list in the red menu: the ring of its own surface, inset (the popover clips outside it) */
+/* the ring from the keyboard only: a control clicked has none. Browsers count a click into a field or a select as :focus-visible,
+   so the site script (DESIGN.md, Frame) sets data-pointer on <html> on a pointer press and clears it on a key that moves focus
+   (Tab, Escape…; typing in a field does not). A field clicked shows its focus by its --bd-brand edge */
+:where([data-pointer]) :focus-visible {
+	outline: none;
+}
+:where(h1, h2, h3, h4, h5, h6, .text-display) {
+	color: var(--txt-strong);
+}
+/* a word longer than its column (a German compound on a phone) breaks rather than widening the page; the text grids' column
+   never grows past its box for one */
+:where(h1, h2, h3, h4, h5, h6) {
+	overflow-wrap: break-word;
+}
+.head,
+.prose,
+.steps,
+.step,
+.fact,
+.stat,
+.value-head,
+.value-case {
+	grid-template-columns: minmax(0, 1fr);
+}
+/* interface icons (arrows, chevrons, menu, close, external link): one line, 1.5 on screen at every size they are drawn (16, 24, 13),
+   round ends and joins. The footer's contact glyphs are filled, not lines */
+:is(.icon, .nav-menu-btn svg) :is(path, line, polyline, circle, rect) {
+	stroke-width: 1.5;
+	vector-effect: non-scaling-stroke;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.eyebrow {
+	color: var(--txt-strong);
+} /* black, as the title it sits over: red is for links, numbers and buttons */
+.strong {
+	color: var(--txt-strong);
+}
+.medium {
+	font-weight: 500;
+}
+.icon {
+	flex-shrink: 0;
+	width: 16px;
+	height: 16px;
+}
+/* a content icon: Home's illustrations drawn small, isometric blocks with faces in their surface's colour, --txt-strong edges (inner edges at
+   35%) and one accent object in --txt-brand */
+.content-icon {
+	flex-shrink: 0;
+	width: 64px;
+	height: 64px;
+	color: var(--txt-strong);
+}
+/* an illustration (.ill, Home's value cards) and a content icon: the faces in the colour of the surface they sit on (white on the
+   page and on a white card, beige on a band and on a beige card), so the drawing reads by its edges */
+.ill {
+	width: 200px;
+	height: 200px;
+	color: var(--txt-strong);
+}
+:is(.ill, .content-icon) .face {
+	fill: var(--bg-default);
+}
+.band :is(.ill, .content-icon) .face,
+.section:not(.band) .fact.boxed .face {
+	fill: var(--bg-highlight);
+}
+.band :is(.fact.boxed, .card) .face {
+	fill: var(--bg-default);
+}
+:is(.ill, .content-icon) .inner {
+	opacity: 0.35;
+}
+:is(.ill, .content-icon) :is(path, circle, ellipse, line, rect, polyline, polygon) {
+	vector-effect: non-scaling-stroke;
+} /* the drawn stroke at every size: 1.25 on a 64 icon, 1.5 on a 130 illustration */
+:is(.ill, .content-icon) .accent {
+	color: var(--txt-brand);
+}
+
+/* ---------- sections: the spacing rule ---------- */
+/* on the page background: --section-gap above and below; two in a row share one gap */
+.section {
+	padding-block: var(--section-gap);
+}
+.section:not(.band, .photo-band) + .section:not(.band, .photo-band) {
+	padding-block-start: 0;
+} /* a photo band is a band: its own --band-y */
+/* a tinted band: --band-y inside */
+.band {
+	padding-block: var(--band-y);
+	background-color: var(--bg-highlight);
+}
+/* the first section under a photo hero: --band-y top and bottom, whatever its background (the hero is already a pause) */
+.hero + .section {
+	padding-block: var(--band-y);
+}
+/* ...but when the next section is on the page too, the two share one --section-gap (SP-2): 160 between them */
+.hero + .section:not(.band, .photo-band):has(+ .section:not(.band, .photo-band)) {
+	padding-block-end: var(--section-gap);
+}
+/* a sub-section inside a section */
+.sub {
+	margin-block-start: var(--subsection-gap);
+}
+/* a head (eyebrow, title, intro) to its content */
+.after-head {
+	margin-block-start: var(--head-gap);
+}
+/* SP-3 a story run (P-STORY): each of its sections, band or page, has --subsection-gap inside, so the run reads as one section */
+.section.story {
+	padding-block: var(--subsection-gap);
+}
+/* SP-4 a title that only names a row (an h3 without eyebrow or intro): 40 over the row */
+.after-title {
+	margin-block-start: 40px;
+}
+/* a rule between a head and the grid under it (Home's portfolio): --subsection-gap on each side */
+.rule {
+	height: 0;
+	margin: var(--subsection-gap) 0;
+	border: 0;
+	border-block-start: 1px solid var(--bd-default);
+}
+
+/* ---------- head: eyebrow, title, intro ---------- */
+.head {
+	display: grid;
+	gap: clamp(16px, 12.49px + 0.899vw, 24px);
+	align-content: start;
+} /* eyebrow to title: 16 at 390, 24 from 1280 */
+.head.centred {
+	justify-items: center;
+	text-align: center;
+}
+/* running text: paragraphs 24 apart. At most 70 characters a line at every width: below desktop a stacked split's text has the
+   whole content width, and a 100-character line is hard to follow (on desktop its columns are narrower already) */
+.prose {
+	display: grid;
+	gap: 24px;
+	align-content: start;
+}
+.prose,
+.head > p:not(.eyebrow),
+.step > p {
+	max-inline-size: 70ch;
+}
+/* an eyebrow alone over a row of items */
+.after-eyebrow {
+	margin-block-start: 32px;
+}
+
+/* ---------- desktop placement on the 12 columns ---------- */
+.site-grid {
+	row-gap: 40px;
+}
+.site-grid > * {
+	grid-column: 1 / -1;
+	min-width: 0;
+}
+@media (min-width: 80rem) {
+	.site-grid > [data-col] {
+		grid-column: var(--col);
+	}
+	[data-col='1-3'] {
+		--col: 1 / 4;
+	} /* a head with its button beside people on 5–12 (Investor relations: Who to call) */
+	[data-col='1-5'] {
+		--col: 1 / 6;
+	}
+	[data-col='1-6'] {
+		--col: 1 / 7;
+	}
+	[data-col='3-10'] {
+		--col: 3 / 11;
+	} /* a centred head whose title runs long (Investment criteria: What we buy) */
+	[data-col='4-9'] {
+		--col: 4 / 10;
+	}
+	[data-col='7-12'] {
+		--col: 7 / 13;
+	}
+	[data-col='8-12'] {
+		--col: 8 / 13;
+	}
+	[data-col='9-12'] {
+		--col: 9 / 13;
+	}
+	[data-col='5-12'] {
+		--col: 5 / 13;
+	}
+	/* a case's story (P-STORY) sits on 2–11: the text on 2–6 and a square photo on 8–11, or the photo on 2–5 and the text on 7–11;
+     Home's track record and Portfolio's featured case set their text on 8–11 */
+	[data-col='2-5'] {
+		--col: 2 / 6;
+	}
+	[data-col='2-6'] {
+		--col: 2 / 7;
+	}
+	[data-col='2-11'] {
+		--col: 2 / 12;
+	}
+	[data-col='7-11'] {
+		--col: 7 / 12;
+	}
+	[data-col='8-11'] {
+		--col: 8 / 12;
+	}
+	.site-grid > .end {
+		align-self: end;
+	}
+	.site-grid > .center {
+		align-self: center;
+	}
+}
+/* tablet landscape (64rem, an iPad's 1024, up to desktop): two placed blocks (a split, a head and its steps, the hero's title and
+   side text) stay side by side on the 8 columns, 4 and 4, aligned as on desktop. Stacked at this width a split's text stops at 70
+   characters and leaves a third of the screen empty; side by side it fits. A block placed alone keeps the whole row */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+	.site-grid:has(> [data-col]:nth-child(2):last-child) > [data-col] {
+		grid-column: span 4;
+	}
+	.site-grid:has(> [data-col]:nth-child(2):last-child) > .end {
+		align-self: end;
+	}
+	.site-grid:has(> [data-col]:nth-child(2):last-child) > .center {
+		align-self: center;
+	}
+}
+
+/* ---------- a row of equal items: --per-row of them across the part's columns (the gutter between).
+   Mobile 1 a row, tablet 2, desktop its data-per-row (2, 3 or 4) ---------- */
+.row {
+	display: grid;
+	grid-template-columns: repeat(var(--per-row, 1), minmax(0, 1fr));
+	gap: 40px var(--grid-gutter);
+}
+@media (min-width: 48rem) {
+	.row {
+		--per-row: 2;
+	}
+}
+/* tablet: an odd count of items would leave a short last line, so one a row */
+@media (min-width: 48rem) and (max-width: 79.99rem) {
+	.row:has(> :last-child:nth-child(odd)) {
+		--per-row: 1;
+	}
+}
+@media (min-width: 80rem) {
+	.row[data-per-row='2'] {
+		--per-row: 2;
+	}
+	.row[data-per-row='3'] {
+		--per-row: 3;
+	}
+	.row[data-per-row='4'] {
+		--per-row: 4;
+	}
+}
+
+/* ---------- facts: a label over its value, a rule on top ---------- */
+.fact {
+	display: grid;
+	gap: 8px;
+	align-content: start;
+	padding-block-start: 20px;
+	border-block-start: 1px solid var(--bd-default);
+}
+.fact dt {
+	font-weight: 500;
+}
+.fact dd {
+	color: var(--txt-strong);
+	line-height: 1.4;
+} /* a value can run to three lines: lg's 1.3 is for one or two */
+.fact .content-icon {
+	margin-block-end: 16px;
+} /* in the label (dt), 16 above its text */
+/* plain facts (a featured case, a case's overview): no rule, the label 4 over its value, the rows 32 apart; the role and colour
+   classes on the dt and dd set the text (.medium, .strong) */
+.fact.plain {
+	gap: 4px;
+	padding-block-start: 0;
+	border-block-start: 0;
+}
+.fact.plain dt:not(.medium) {
+	font-weight: 400;
+}
+.fact.plain dd:not(.strong) {
+	color: inherit;
+}
+.row:has(> .fact.plain) {
+	row-gap: 32px;
+}
+/* fact cards (4 facts or more as a block of their own): each fact a card, its content icon on top, so the set reads as a visual
+   block, not a run of text. --bg-highlight on the page, --bg-default on a band, --bg-white on a photo; square, no shadow, 16 apart.
+   Padded 60 (32 on a phone), the 64 icon 40 over the label (32 on a phone), the label (the label role, black) 16 over the value (8) */
+.fact.boxed {
+	gap: clamp(8px, 4.49px + 0.899vw, 16px);
+	padding: clamp(32px, 19.73px + 3.146vw, 60px);
+	border-block-start: 0;
+	background-color: var(--bg-highlight);
+}
+.fact.boxed dt {
+	color: var(--txt-strong);
+}
+.band .fact.boxed {
+	background-color: var(--bg-default);
+}
+.fact.boxed .content-icon {
+	margin-block-end: clamp(32px, 28.49px + 0.899vw, 40px);
+}
+.row:has(> .fact.boxed) {
+	row-gap: var(--grid-gutter);
+}
+
+/* ---------- stats: a big number over its label, no rule (Home's track record, a case's What changed) ---------- */
+.stat {
+	display: grid;
+	gap: 4px;
+	align-content: start;
+}
+.stat .text-display {
+	overflow-wrap: anywhere;
+	color: var(--txt-brand);
+} /* a long number may break rather than overflow */
+.stat > .text-sm {
+	max-width: 182px;
+}
+@media (min-width: 64rem) {
+	.row:has(> .stat) {
+		row-gap: 60px;
+	}
+}
+
+/* ---------- value cards (Home's "How we build value"): illustration, number, title, text, the case at the card's foot ---------- */
+.value-card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+/* side by side, the cards share their rows (subgrid): every text row is as tall as the longest, so the cases' rules line up */
+@media (min-width: 48rem) {
+	.value-card {
+		display: grid;
+		grid-row: span 4;
+		grid-template-rows: subgrid;
+		row-gap: 0;
+		justify-items: start;
+	}
+}
+.ill.founder {
+	width: 240px;
+	height: 240px;
+	margin: -13px -20px -27px;
+} /* its artwork has more room round it: the same visible size */
+.value-head {
+	display: grid;
+	gap: 8px;
+	padding-block-start: 46px;
+}
+.value-head .num {
+	color: var(--txt-default);
+}
+.value-text {
+	margin-block: 20px 32px;
+}
+.value-case {
+	display: grid;
+	gap: 12px;
+	justify-items: start;
+	align-content: start;
+	place-self: stretch;
+	padding-block-start: 20px;
+	border-block-start: 1px solid var(--bd-default);
+}
+.value-case .text-label:first-child {
+	color: var(--txt-strong);
+} /* an eyebrow: black, as every eyebrow */
+
+/* ---------- media: a photo in the part's ratio (3:2 unless .r-16-9), a hairline so a light photo keeps its edge on a
+   light band; .mock is its grey stand-in until the photo comes ---------- */
+.photo {
+	display: block;
+	width: 100%;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+	outline: 1px solid rgb(0 0 0 / 0.1);
+	outline-offset: -1px;
+}
+.photo.r-16-9 {
+	aspect-ratio: 16 / 9;
+}
+/* square beside a tall text (a case's story), 16:15 beside the track record's text; 3:2 when the split stacks on tablet, where
+   either would fill the screen */
+.photo.r-1-1 {
+	aspect-ratio: 1;
+}
+.photo.r-16-15 {
+	aspect-ratio: 16 / 15;
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+	.photo.r-1-1,
+	.photo.r-16-15 {
+		aspect-ratio: 3 / 2;
+	}
+}
+.photo.mock {
+	background-color: var(--bg-highlight);
+	outline: 0;
+}
+.tile-media,
+.case-card-media,
+a:has(> .photo) {
+	outline: 1px solid rgb(0 0 0 / 0.1);
+	outline-offset: -1px;
+} /* a zooming photo's hairline on its frame */
+:is(.tile-media, .case-card-media, a:has(> .photo)) > .photo {
+	outline: 0;
+}
+/* a photo that is a link on its own (the featured case): its frame clips, the photo zooms like a card's */
+a:has(> .photo) {
+	display: block;
+	overflow: hidden;
+}
+a:has(> .photo) > .photo {
+	transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.band .photo.mock {
+	background-color: var(--bg-default);
+} /* on a band (itself --bg-highlight) it takes the page's colour, as a card does */
+
+/* ---------- card: the page's colour (--bg-default) on a band, its action at the foot ---------- */
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	padding: 40px;
+	background-color: var(--bg-default);
+}
+.card .action {
+	margin-block-start: auto;
+	padding-block-start: 16px;
+}
+/* a card with a photo: the photo to the card's edges, the text padded under it */
+.card.has-media {
+	gap: 0;
+	padding: 0;
+}
+.card.has-media .card-body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 24px;
+	padding: 40px;
+}
+/* on the page a card has no fill: the photo, then the text under it on the photo's edges (as Home's portfolio cards) */
+.section:not(.band) .card {
+	background-color: transparent;
+}
+.section:not(.band) .card.has-media .card-body {
+	padding: 32px 0 0;
+}
+
+/* ---------- next steps: the end of a page, beside its head. Each step a rule on top, its title, a line of text and its button;
+   the steps 40 apart ---------- */
+.steps {
+	display: grid;
+	gap: 40px;
+	align-content: start;
+}
+.step {
+	display: grid;
+	gap: 12px;
+	justify-items: start;
+	padding-block-start: 20px;
+	border-block-start: 1px solid var(--bd-default);
+}
+.step .btn {
+	margin-block-start: 12px;
+}
+.step .content-icon {
+	margin-block-end: 4px;
+} /* 16 to the title (the step's gap is 12) */
+/* one step alone: no rule (a rule separates the items of a set; over a single item it separates nothing), and it centres on the
+   head beside it, so neither column hangs over empty space */
+.step:only-child {
+	padding-block-start: 0;
+	border-block-start: 0;
+}
+.site-grid:has(> .steps > .step:only-child) > * {
+	align-self: center;
+}
+
+/* ---------- CTA band (Our approach's "Start a conversation"): the last section, a band like any other (--band-y inside). The
+   head (eyebrow, an h3-sized title, one line) and its one action stacked and centred together, 32 apart: never pushed to
+   opposite ends of the container (the width between them is dead space). On a phone both start at the margin ---------- */
+.cta {
+	display: grid;
+	justify-items: center;
+	gap: 32px;
+}
+.cta > .head {
+	max-width: 48rem;
+}
+.cta[data-col] {
+	gap: 40px;
+} /* a centred head with its button, over a grid (Home's How we build value): 40 apart */
+@media (max-width: 47.99rem) {
+	.cta {
+		justify-items: start;
+	}
+}
+
+/* ---------- buttons and links (they draw their own hover: no grey tap flash) ---------- */
+.btn,
+.link,
+.nav-btn,
+.nav-link {
+	-webkit-tap-highlight-color: transparent;
+}
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: clamp(44px, 42.25px + 0.449vw, 48px);
+	padding: 11px clamp(11px, 9.25px + 0.449vw, 15px);
+	border: 1px solid transparent; /* 44 tall at 390, 48 from 1280; the border shows the edge in Forced Colors */
+	background-repeat: no-repeat;
+	background-position: 0 0;
+	background-size: 0% 100%;
+	background-origin: border-box; /* the hover fill covers the border too: no ring of the resting colour around it */
+	background-color: transparent;
+	font-family: inherit;
+	cursor: pointer; /* a <button> drops the browser's grey: an outline button looks the same as a link or a button */
+	transition:
+		background-size 150ms linear,
+		color 150ms linear,
+		scale 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.btn-solid {
+	color: var(--txt-white);
+	background-color: var(--bg-brand);
+	background-image: linear-gradient(var(--bg-brand-hover), var(--bg-brand-hover));
+}
+/* outline: a secondary action (Show more), no arrow, 40 tall; on hover red fills from the left and the text turns white */
+.btn-outline {
+	min-height: 40px;
+	border-color: var(--bd-brand);
+	color: var(--txt-brand);
+	background-image: linear-gradient(var(--bg-brand), var(--bg-brand));
+}
+@media (hover: hover) and (min-width: 80rem) {
+	.btn-outline:hover {
+		color: var(--txt-white);
+	}
+}
+/* the arrow slides in from the left while the button fills */
+.btn .arrow {
+	width: 16px;
+	height: 16px;
+	overflow: hidden;
+	flex-shrink: 0;
+}
+.btn .arrow span {
+	display: flex;
+	gap: 16px;
+	width: 48px;
+	transform: translateX(-32px);
+	transition: transform 140ms cubic-bezier(0.29, 0.68, 0.58, 0.92);
+}
+.btn .arrow svg {
+	flex-shrink: 0;
+}
+/* a text link: a 2px underline 4 under its text and its arrow (padded 6 under: 4 and the line); 24 tall at least */
+.link {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding-block: 4px 6px;
+	margin-block-start: -4px;
+	color: var(--txt-brand); /* 4 on top, taken back: a target of 24 */
+	background-image: linear-gradient(var(--bd-brand), var(--bd-brand));
+	background-repeat: no-repeat;
+	background-position: left 0 bottom 0;
+	background-size: 100% 2px;
+}
+/* the underline motion: while hovered the underline exits right (150ms), is redrawn from the left (625ms), holds, repeats */
+@keyframes link-redraw {
+	0% {
+		background-position: right 0 bottom 0;
+		background-size: 100% 2px;
+		animation-timing-function: ease-in-out;
+	}
+	9.06% {
+		background-position: right 0 bottom 0;
+		background-size: 0% 2px;
+	}
+	10.87% {
+		background-position: left 0 bottom 0;
+		background-size: 0% 2px;
+		animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	48.64%,
+	100% {
+		background-position: left 0 bottom 0;
+		background-size: 100% 2px;
+	}
+}
+@media (hover: hover) and (min-width: 80rem) {
+	/* hover from desktop up, on a device that hovers */
+	.btn:hover {
+		background-size: 100% 100%;
+	}
+	.btn:hover .arrow span {
+		transform: translateX(0);
+	}
+	.link:hover {
+		animation: link-redraw 1655ms infinite;
+	}
+}
+
+/* ---------- navigation: sticky, red at 80% over the hero and solid past it (data-solid); it slides up out of view while the
+   page scrolls down and back on the way up (data-hidden), never while focus or an open menu is in it. The site script sets both ---------- */
+.nav {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 10;
+	color: var(--txt-white);
+	background-color: rgb(141 25 29 / 0.8);
+	transition:
+		translate 250ms cubic-bezier(0.22, 1, 0.36, 1),
+		background-color 150ms linear;
+}
+.nav[data-solid] {
+	background-color: var(--bg-brand);
+}
+.nav[data-hidden]:not(:focus-within, :has(:popover-open)) {
+	translate: 0 -100%;
+}
+.nav-inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	min-height: 84px;
+}
+.nav-logo {
+	width: clamp(130px, calc(80px + 3.906vw), 155px);
+	height: auto;
+}
+.nav-links {
+	display: flex;
+	gap: clamp(28px, calc(-44px + 5.625vw), 64px);
+}
+.nav-link {
+	padding-block: 6px;
+}
+/* a nav link and a footer link (its pages and legal links): a 2px white underline drawn from the start on hover (150ms) */
+.nav-link,
+.ft-list a {
+	background-image: linear-gradient(var(--bd-white), var(--bd-white));
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size: 0% 2px;
+	transition: background-size 150ms linear;
+}
+.nav-link[aria-current='page'] {
+	background-size: 100% 2px;
+}
+.nav-util {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.nav-btn {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 12px 16px;
+	background-repeat: no-repeat;
+	background-size: 0% 100%;
+	background-origin: border-box;
+	transition:
+		background-size 150ms linear,
+		color 150ms linear,
+		scale 150ms cubic-bezier(0.23, 1, 0.32, 1);
+} /* the fill covers the border: no outline left on hover */
+.nav-btn-line {
+	border: 1px solid var(--bd-white);
+	background-image: linear-gradient(var(--bg-default), var(--bg-default));
+}
+.nav-btn-white {
+	border: 1px solid transparent;
+	color: var(--txt-brand);
+	background-color: var(--bg-default);
+	background-image: linear-gradient(var(--bg-brand-hover), var(--bg-brand-hover));
+}
+/* the language: a button (the current one and a chevron) opening the others in a popover, red with white links; under the
+   button in the bar, over it in the footer (anchor positioning; without it the browser centres the popover) */
+.lang {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 12px 8px;
+	border: 1px solid transparent;
+	color: inherit;
+	background: none;
+	background-image: linear-gradient(var(--bg-default), var(--bg-default));
+	background-repeat: no-repeat;
+	background-size: 0% 100%;
+	background-origin: border-box;
+	font-family: inherit;
+	cursor: pointer;
+	transition:
+		background-size 150ms linear,
+		color 150ms linear,
+		scale 150ms cubic-bezier(0.23, 1, 0.32, 1);
+	-webkit-tap-highlight-color: transparent;
+}
+.lang .icon {
+	transition: transform 100ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.lang:has(+ :popover-open) .icon {
+	transform: rotate(180deg);
+	transition-duration: 150ms;
+}
+.lang-list {
+	min-width: 64px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	color: var(--txt-white);
+	background-color: var(--bg-brand);
+	transition:
+		opacity 150ms cubic-bezier(0.23, 1, 0.32, 1),
+		translate 150ms cubic-bezier(0.23, 1, 0.32, 1),
+		overlay 150ms allow-discrete,
+		display 150ms allow-discrete;
+}
+.lang-list:popover-open {
+	display: grid;
+}
+.lang-list a {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 16px;
+	background-image: linear-gradient(currentColor, currentColor);
+	background-repeat: no-repeat;
+	background-position: 16px calc(100% - 10px);
+	background-size: 0 2px;
+	transition: background-size 150ms linear;
+}
+@supports (position-area: block-end) {
+	.lang-list {
+		inset: auto;
+		min-width: anchor-size(width);
+		position-area: block-end span-inline-end;
+		position-try-fallbacks: flip-block;
+	}
+	.footer .lang-list,
+	.nav-menu .lang-list {
+		position-area: block-start span-inline-end;
+	}
+}
+.nav-menu .lang-list {
+	color: var(--txt-brand);
+	background-color: var(--bg-default);
+} /* in the red menu: white, its links red */
+@media (hover: hover) and (min-width: 80rem) {
+	.lang:hover {
+		color: var(--txt-brand);
+		background-size: 100% 100%;
+	}
+	.lang-list a:hover {
+		background-size: 1.45em 2px;
+	}
+}
+@media (hover: hover) and (min-width: 80rem) {
+	/* hover from desktop up, on a device that hovers */
+	.nav-link:hover,
+	.ft-list a:hover {
+		background-size: 100% 2px;
+	}
+	.ft-contact a:hover .ft-icon {
+		background-color: var(--bg-brand-hover);
+	}
+	.fact dd a:hover {
+		text-decoration-thickness: 2px;
+	}
+	.pairs a:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+	a:has(> .photo):hover > .photo {
+		transform: scale(1.05);
+	}
+	.nav-btn:hover {
+		background-size: 100% 100%;
+	}
+	.nav-btn-line:hover {
+		color: var(--txt-brand);
+	}
+	.nav-btn-white:hover {
+		color: var(--txt-white);
+	}
+}
+/* below desktop the links and Contact leave the bar for the menu */
+@media (max-width: 79.99rem) {
+	.nav-links,
+	.nav-util .nav-btn-line {
+		display: none;
+	}
+}
+
+/* ---------- page hero: a photo, the title bottom left, the intro on the last 4 columns ---------- */
+.hero {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	min-height: calc(clamp(480px, calc(240px + 18.75vw), 600px) + 84px);
+	margin-block-start: -84px;
+	padding-block: 204px 60px;
+	color: var(--txt-white);
+	background-color: rgb(0 0 0); /* black under the photo until it loads (a photo shade) */
+}
+.hero-img {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.hero-img.top {
+	object-position: 50% 0%;
+}
+.hero::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image: linear-gradient(180deg, rgb(0 0 0 / 0.2) 46%, rgb(0 0 0 / 0.8) 100%);
+}
+.hero h1 {
+	color: var(--txt-white);
+}
+/* the hero's container keeps the content width (a flex item with auto margins would shrink to its text: a title alone would
+   centre) */
+.hero > .site-container {
+	width: calc(100% - 2 * var(--grid-margin));
+}
+.hero-side {
+	display: grid;
+	gap: 20px;
+}
+.hero-side > .text-lg,
+.head > p.text-lg,
+.site-grid > .head + .text-lg {
+	line-height: 1.4;
+} /* an intro that can wrap to three lines or more */
+
+/* ---------- form: a label over each field ---------- */
+.field {
+	display: grid;
+	gap: 8px;
+	align-content: start;
+}
+.row:has(> .field) {
+	gap: 20px 24px;
+	align-items: end;
+} /* a label that wraps never pushes its input out of line */
+.row > .field:has(> input[type='file'], > .upload) {
+	grid-column: 1 / -1;
+} /* its file name stays readable */
+.row > .field:nth-child(odd):has(+ .field > input[type='file'], + .field > .upload) {
+	grid-column: 1 / -1;
+} /* a field left alone before it: the full row, never beside an empty half */
+.field > :is(label, .field-label) {
+	font-weight: 500;
+	color: var(--txt-default);
+}
+.input::placeholder {
+	color: var(--txt-light);
+	opacity: 1;
+} /* an example of what to enter, never the label */
+.field .req {
+	color: var(--txt-brand);
+}
+.input {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 48px;
+	padding: 8px 14px;
+	border: 1px solid var(--bd-strong);
+	border-radius: 0;
+	color: var(--txt-strong);
+	background-color: var(--bg-default);
+	font: inherit;
+	font-size: max(16px, 1em);
+}
+.input:focus {
+	border-color: var(--bd-brand);
+} /* with the focus ring above */
+/* an error: after the field is touched (never :invalid: an empty field is no error yet), the edge red, the message under it */
+.input:user-invalid {
+	border-color: var(--bd-brand);
+}
+.field-error {
+	color: var(--txt-brand);
+}
+.input[type='file'] {
+	padding-block: 6px;
+	color: var(--txt-default);
+}
+.input::file-selector-button {
+	margin-inline-end: 12px;
+	min-height: 34px;
+	padding: 0 12px;
+	border: 1px solid var(--bd-brand);
+	color: var(--txt-brand);
+	background: var(--bg-default);
+	background-image: linear-gradient(var(--bg-brand), var(--bg-brand));
+	background-repeat: no-repeat;
+	background-size: 0% 100%;
+	transition:
+		background-size 150ms linear,
+		color 150ms linear;
+	font: 500 var(--fs-label) / 1 var(--font-sans);
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+/* a field and its button on one line (a search, a sign-up): one height, the field's 48; the field takes the room left */
+.inline {
+	display: flex;
+	gap: 8px;
+}
+.inline > .input,
+.inline > .select {
+	flex: 1;
+	min-width: 0;
+}
+.inline > .select select {
+	height: 100%;
+}
+.inline > .btn {
+	flex-shrink: 0;
+	justify-content: center;
+}
+.form-foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px 40px;
+} /* a note at the start, the action at the end; on a phone the action wraps under the note */
+.form-foot p {
+	max-width: 60ch;
+}
+
+/* ---------- footer ---------- */
+.footer {
+	padding-block: 60px 32px;
+	color: var(--txt-white);
+	background-color: var(--bg-brand-strong);
+}
+.footer .text-label {
+	color: var(--txt-white);
+}
+/* the brand column: the logo, 32 under it the contact lines, the language at its foot */
+.ft-brand {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 32px;
+}
+.ft-logo {
+	width: 273px;
+	height: auto;
+} /* the whole mark: the artwork fills the image (the hammer reaches its top), never cropped */
+.ft-brand .lang {
+	margin-block-start: auto;
+	padding-inline: 16px;
+}
+.ft-list {
+	display: grid;
+	gap: 20px;
+	align-content: start;
+}
+/* contact: each line an icon in a 36 circle (red, a 10% white edge), 12 before its text (base) */
+.ft-contact {
+	display: grid;
+	gap: 12px;
+	align-content: start;
+	justify-items: start;
+}
+.footer .ft-contact a {
+	min-width: 0;
+	overflow-wrap: anywhere;
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	padding-block: 0;
+	margin-block: 0;
+} /* the 36 circle is the target */
+.ft-icon {
+	transition: background-color 150ms ease;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 36px;
+	height: 36px;
+	border: 1px solid color-mix(in srgb, var(--bd-white) 10%, transparent);
+	border-radius: 50%;
+	background-color: var(--bg-brand);
+}
+.ft-icon img {
+	width: 16px;
+	height: 16px;
+}
+/* an office: its photo, 16 under it the name (h5) and 4 under that the address */
+.ft-office {
+	display: grid;
+	gap: 4px;
+	align-content: start;
+}
+.ft-office img {
+	width: 100%;
+	aspect-ratio: 309 / 163;
+	object-fit: cover;
+	margin-block-end: 12px;
+}
+.ft-office address {
+	font-style: normal;
+	color: var(--txt-white);
+}
+/* tablet: the three lists in a row (contact, the pages, the legal links), then the two offices side by side: every row full, no
+   block left alone beside an empty half; desktop: on the 12 */
+@media (min-width: 48rem) and (max-width: 79.99rem) {
+	.footer .site-grid > :nth-child(1) {
+		grid-column: 1 / 4;
+	}
+	.footer .site-grid > :nth-child(2) {
+		grid-column: 4 / 7;
+	}
+	.footer .site-grid > :nth-child(3) {
+		grid-column: 7 / 9;
+	}
+	.footer .site-grid > :nth-child(4) {
+		grid-column: 1 / 5;
+	}
+	.footer .site-grid > :nth-child(5) {
+		grid-column: 5 / 9;
+	}
+}
+/* the footer's links and the LinkedIn icon: a target of 24 at least, its padding taken back by a margin (the layout does not move) */
+.footer a {
+	display: inline-block;
+	padding-block: 5px;
+	margin-block: -5px;
+}
+.footer a:has(> .icon) {
+	padding: 4px;
+	margin: -4px;
+}
+.footer .lang-list a {
+	display: flex;
+	padding-block: 0;
+	margin-block: 0;
+} /* the language's links keep their 44 rows */
+/* desktop: the brand column on 1–3 (the language 400 from the footer's top; its three columns hold the logo and the email whole at
+   1280), the pages on 4–5, the legal links on 6–7, the offices on 9–10 and 11–12 */
+@media (min-width: 80rem) {
+	.footer .site-grid > :nth-child(1) {
+		grid-column: 1 / 4;
+		min-height: 385px;
+	}
+	/* a link, a button and a contact line stay on one line from desktop: their column holds them (DESIGN.md, Layout) */
+	:is(.btn, .link, .nav-link, .nav-btn, .ft-list a, .ft-contact a, .lang) {
+		white-space: nowrap;
+	}
+	.footer .ft-contact a {
+		overflow-wrap: normal;
+	}
+	.footer .site-grid > :nth-child(2) {
+		grid-column: 4 / 6;
+	}
+	.footer .site-grid > :nth-child(3) {
+		grid-column: 6 / 8;
+	}
+	.footer .site-grid > :nth-child(4) {
+		grid-column: 9 / 11;
+	}
+	.footer .site-grid > :nth-child(5) {
+		grid-column: 11 / 13;
+	}
+}
+
+/* ========== the approved pages' own parts (Home, Portfolio, Case) ========== */
+
+/* ---------- home hero (P-HERO-HOME): a video the window's height, the title and intro at its foot, the three audience cards
+   under them. The photo behind the video is its still: it shows while the video loads and, under reduced motion, instead of it ---------- */
+.hero-home {
+	min-height: 100svh;
+}
+.hero-home::after {
+	background-image: linear-gradient(
+		180deg,
+		rgb(0 0 0 / 0.1) 0%,
+		rgb(0 0 0 / 0.55) 40%,
+		rgb(0 0 0 / 0.55) 100%
+	);
+} /* .55 from 40% down: white text holds 4.5:1 on the video's brightest frame */
+/* audience cards: 3 of 4 columns, black at 40% with a 3px blur, radius 8 (the one exception to square corners); on hover white
+   fills from the start (300ms), the text turns red and the arrow's circle fills red */
+.hero-home .hero-side {
+	text-shadow: 0 4px 2px rgb(0 0 0 / 0.3);
+} /* the intro over the moving video */
+.audiences {
+	margin-block-start: clamp(48px, 20px + 2.188vw, 62px);
+}
+.audience {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 24px;
+	min-height: 240px;
+	padding: 32px clamp(40px, 12px + 2.188vw, 54px) 28px 40px;
+	border-radius: 8px;
+	color: var(--txt-white);
+	background-color: rgb(0 0 0 / 0.4);
+	backdrop-filter: blur(3px);
+	transition: color 300ms ease-in-out;
+	-webkit-tap-highlight-color: transparent;
+}
+.audience::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-color: var(--bg-default);
+	transform: translateX(-101%);
+	transition: transform 300ms ease-in-out;
+}
+.audience-title {
+	max-width: 381px;
+}
+.audience-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	min-height: 52px;
+}
+.audience-arrow {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 48px;
+	height: 48px;
+	border: 1px solid var(--bd-white);
+	border-radius: 50%;
+	transition:
+		scale 300ms ease-in-out,
+		background-color 300ms ease-in-out,
+		border-color 300ms ease-in-out;
+}
+.audience-arrow .icon {
+	width: 24px;
+	height: 24px;
+}
+@media (hover: hover) and (min-width: 80rem) {
+	.audience:hover {
+		color: var(--txt-brand);
+	}
+	.audience:hover::before {
+		transform: translateX(0);
+	}
+	.audience:hover .audience-arrow {
+		scale: 1.0833;
+		border-color: var(--bd-brand);
+		color: var(--txt-white);
+		background-color: var(--bg-brand);
+	}
+}
+/* below desktop the cards are rows, one a row: the title (h5) and a small arrow; the action's label goes (the Figma mobile frame) */
+@media (max-width: 79.99rem) {
+	.row.audiences {
+		--per-row: 1;
+		gap: 0;
+	}
+	.audience + .audience {
+		border-block-start: 0;
+	} /* one line between rows, as the outer edge */
+	.audience {
+		flex-direction: row;
+		align-items: center;
+		gap: 16px;
+		min-height: 74px;
+		padding: 0 24px;
+		border: 1px solid color-mix(in srgb, var(--bd-white) 20%, transparent);
+		border-radius: 0;
+		background-color: rgb(0 0 0 / 0.1);
+	}
+	.audience-title {
+		font-size: var(--fs-h5);
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+	} /* h5's */
+	.audience .audience-foot {
+		min-height: 0;
+	}
+	.audience .audience-foot .text-label {
+		display: none;
+	}
+	.audience .audience-arrow {
+		width: 27px;
+		height: 27px;
+	}
+	.audience .audience-arrow .icon {
+		width: 13px;
+		height: 13px;
+	}
+}
+/* on a phone the video is 4:5 under the bar, the title 32 from its top and the intro at its foot; the audience rows 40 under it,
+   on the hero's black */
+@media (max-width: 47.99rem) {
+	.hero.hero-home {
+		justify-content: flex-start;
+		min-height: 0;
+		margin-block-start: 0;
+		padding-block: 32px;
+	} /* .hero.: beats the page hero's mobile rule below */
+	.hero-home .hero-img,
+	.hero-home::after {
+		inset: 0 0 auto;
+		height: 125vw;
+	}
+	.hero.hero-home::after {
+		background-image: linear-gradient(180deg, rgb(0 0 0 / 0.1) 46%, rgb(0 0 0) 100%);
+	}
+	.hero-home .site-grid {
+		align-content: space-between;
+		min-height: calc(125vw - 42px);
+	} /* 32 over the title, 10 under the intro, inside the photo */
+	.audiences {
+		margin-block-start: 40px;
+	}
+}
+
+/* ---------- case card (P-CARDS, Home's portfolio): the name, the year and sector, and View case at the end, then 24 under them
+   the photo with the company's logo on it; the whole card is the link ---------- */
+.case-card {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	-webkit-tap-highlight-color: transparent;
+}
+.case-card-media {
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: 850 / 562;
+}
+.case-card-media .photo {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	aspect-ratio: auto;
+	transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.case-card-media::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background-color: rgb(0 0 0 / 0.15);
+}
+.case-card-logo {
+	position: absolute;
+	inset: 50% auto auto 50%;
+	z-index: 1;
+	width: 47%;
+	height: 43%;
+	object-fit: contain;
+	transform: translate(-50%, -50%);
+}
+.case-card-body {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	padding-inline-end: 40px;
+}
+.case-card-text {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 12px 24px;
+}
+.case-card-text > :first-child {
+	grid-column: 1 / -1;
+}
+.row:has(> .case-card) {
+	row-gap: var(--subsection-gap);
+}
+@media (hover: hover) and (min-width: 80rem) {
+	.case-card:hover .photo {
+		transform: scale(1.05);
+	}
+	.case-card:hover .link {
+		animation: link-redraw 1655ms infinite;
+	}
+}
+@media (max-width: 79.99rem) {
+	.case-card {
+		gap: 12px;
+	}
+	.case-card-body {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 20px;
+		padding-inline-end: 0;
+	}
+	.case-card-text {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 8px;
+	}
+	.case-card-media {
+		order: -1;
+	} /* the photo leads (the whole card is one link: its name is read first all the same) */
+	.case-card-text > :nth-child(2) {
+		order: -1;
+	} /* the year over the name */
+	:is(.case-card, .value-card) .link .icon {
+		display: none;
+	} /* Home's text links on a phone: the label alone, its underline */
+}
+
+/* ---------- an action centred under a grid (View our portfolio; Show more, L-4): 80 under it (48 on a phone); on a phone Show
+   more runs across the page ---------- */
+.more {
+	display: flex;
+	justify-content: center;
+	margin-block-start: clamp(48px, 33.98px + 3.596vw, 80px);
+}
+@media (max-width: 47.99rem) {
+	.more .btn-outline {
+		flex: 1;
+		justify-content: center;
+	}
+}
+
+/* ---------- the news feed (Recent moves): the LinkedIn feed's embed, at most 1480 wide, centred under its head ---------- */
+.feed {
+	max-width: 1480px;
+	margin: var(--head-gap) auto 0;
+}
+
+/* ---------- featured case (P-FEATURE, Portfolio): the photo on 1–6; on 8–11 an eyebrow, the name in red, three facts and a text
+   link, 40 apart (24 on a phone) ---------- */
+.feature {
+	display: grid;
+	gap: 40px;
+	align-content: start;
+}
+.feature > .head {
+	gap: 16px;
+}
+.feature h2 {
+	color: var(--txt-brand);
+}
+.feature > .link {
+	justify-self: start;
+}
+@media (max-width: 47.99rem) {
+	.feature {
+		gap: 24px;
+	}
+}
+
+/* ---------- listing (P-LISTING, Portfolio): the bar between two rules across the window, 24 inside: the title and the count,
+   centred beside the filters on 7–12; below desktop the filters go under the title. The grid starts 40 under the bar ---------- */
+.listing-bar {
+	margin-block-end: 40px;
+	border-block: 1px solid var(--bd-default);
+}
+.listing-head {
+	display: grid;
+	gap: 20px;
+	padding-block: 24px;
+}
+@media (min-width: 80rem) {
+	.listing-head {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: var(--grid-gutter);
+		align-items: center;
+	}
+	.listing-head > :first-child {
+		grid-column: 1 / 7;
+	}
+	.listing-head > .filters {
+		grid-column: 7 / 13;
+	}
+}
+.count {
+	font-variant-numeric: tabular-nums;
+	margin-inline-start: 0.2em;
+	color: var(--txt-brand);
+	font-size: 0.7em;
+	line-height: 1;
+	letter-spacing: -0.06em;
+	vertical-align: top;
+} /* the number of results (L-3), beside the title */
+/* the filters: one select a filter (the browser's own, until its open panel is designed), the label 4 over it (L-2) */
+.filters {
+	display: flex;
+	align-items: flex-end;
+	gap: 16px;
+}
+.filters .field {
+	flex: 1 1 0;
+	min-width: 0;
+	gap: 4px;
+}
+.filters .field label {
+	font-weight: 400;
+	color: var(--txt-strong);
+}
+.select {
+	position: relative;
+	display: block;
+}
+.select select {
+	appearance: none;
+	width: 100%;
+	min-height: clamp(44px, 42.25px + 0.449vw, 48px);
+	padding: 0 40px 0 12px;
+	border: 1px solid transparent;
+	border-radius: 0;
+	color: var(--txt-default);
+	background-color: var(--bg-highlight);
+	font: inherit;
+	font-size: max(16px, 1em);
+	cursor: pointer;
+} /* its text 16 at least, at every width (a phone zooms into a smaller field) */
+.select::after {
+	content: '';
+	position: absolute;
+	inset: 50% 12px auto auto;
+	width: 16px;
+	height: 16px;
+	translate: 0 -50%;
+	pointer-events: none;
+	background-color: var(--txt-default);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+		center / 16px no-repeat;
+}
+@media (max-width: 47.99rem) {
+	.listing-bar {
+		margin-block-end: 24px;
+	}
+	.listing-head {
+		padding-block: 16px;
+	}
+	.filters {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px var(--grid-gutter);
+	}
+	.filters .field:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+}
+
+/* ---------- tile (P-TILES): a company in a list. The photo, 8 under it the name (h6, red) and its sub-line beside an arrow; on hover a
+   red bar grows from 16 above the text to the tile's foot, the text turns white and slides 12 in, the photo zooms. The whole tile
+   is the link (L-5) ---------- */
+.tile {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	-webkit-tap-highlight-color: transparent;
+}
+.tile-media {
+	display: block;
+	overflow: hidden;
+}
+.tile-media .photo {
+	aspect-ratio: 421 / 240;
+	transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tile-body {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	padding-block-end: 12px;
+	padding-inline-end: 32px;
+}
+.tile-body::before {
+	content: '';
+	position: absolute;
+	inset: -16px 0 0;
+	background-color: var(--bg-brand);
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tile-text {
+	position: relative;
+	display: grid;
+	gap: 0;
+	min-width: 0;
+	transition:
+		transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+		color 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tile-name {
+	color: var(--txt-brand);
+	transition: color 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tile-body > .icon {
+	position: relative;
+	width: 24px;
+	height: 24px;
+	color: var(--txt-brand);
+	transition: color 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (min-width: 80rem) {
+	.tile:hover .tile-body::before {
+		transform: scaleX(1);
+	}
+	.tile:hover .tile-text {
+		transform: translateX(12px);
+	}
+	.tile:hover .tile-text,
+	.tile:hover .tile-name,
+	.tile:hover .tile-body > .icon {
+		color: var(--txt-white);
+	}
+	.tile:hover .photo {
+		transform: scale(1.05);
+	}
+}
+@media (max-width: 79.99rem) {
+	.tile-body {
+		padding-inline-end: 0;
+	}
+}
+.row:has(.tile) {
+	row-gap: 48px;
+}
+
+/* ---------- narrow column (P-NARROW, a case's overview): one column on 4–9, its blocks 80 apart (40 on a phone); a rule between
+   chapters takes the same space on each side ---------- */
+.narrow {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: clamp(40px, 22.47px + 4.494vw, 80px);
+	align-content: start;
+}
+.narrow > .rule {
+	margin-block: 0;
+}
+@media (min-width: 80rem) {
+	.narrow .prose {
+		max-inline-size: none;
+	}
+} /* the column is the measure (6 of 12), from desktop only */
+/* its numbers (a case's outcome): on desktop each as wide as its figure, spread across the column; equal columns would break a
+   four-figure number in a column this narrow */
+@media (min-width: 80rem) {
+	:is(.narrow, .story-end) .row:has(> .stat) {
+		grid-template-columns: repeat(4, auto);
+		justify-content: space-between;
+	}
+}
+/* a website in a fact's value: underlined, with the external-link icon */
+.fact dd a {
+	color: var(--txt-brand);
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding-block: 4px;
+	margin-block: -4px;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+} /* a target of 24, its padding taken back */
+
+/* ---------- quote (P-QUOTE): the words in h3, the speaker 32 under them (48 in a story's last band, 24 on a phone): an 80 square
+   photo (60 on a phone) beside the name and role ---------- */
+.quote {
+	display: grid;
+	gap: 32px;
+}
+.quote blockquote {
+	color: var(--txt-strong);
+}
+.story-end .quote {
+	gap: 48px;
+}
+.quote-by {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.quote-by img {
+	flex-shrink: 0;
+	width: 80px;
+	height: 80px;
+	object-fit: cover;
+	outline: 1px solid rgb(0 0 0 / 0.1);
+	outline-offset: -1px;
+} /* a photo's hairline, at any size */
+@media (max-width: 47.99rem) {
+	.quote,
+	.story-end .quote {
+		gap: 24px;
+	}
+	.quote-by img {
+		width: 60px;
+		height: 60px;
+	}
+}
+
+/* ---------- a case's story (P-STORY): each split's text: the period (base) 12 over its h2, a paragraph 20 under it, then 40 under
+   them a numbered list (What we did) or label and value lines (How it ended). The last band's column (What changed): its title
+   40 over the numbers, a rule, the quote, 32 apart ---------- */
+.story-text {
+	display: grid;
+	gap: 40px;
+	align-content: start;
+}
+.story-text > .head {
+	gap: 12px;
+}
+.story-text > .head > h2 + p {
+	margin-block-start: 8px;
+}
+.numbered {
+	display: grid;
+	gap: 4px;
+	border-block-start: 1px solid var(--bd-default);
+}
+.numbered li {
+	display: flex;
+	gap: 20px;
+	padding-block: 8px;
+}
+.numbered .num {
+	flex-shrink: 0;
+	color: var(--txt-brand);
+}
+.pairs {
+	display: grid;
+	gap: 0;
+}
+.pairs > div {
+	display: flex;
+	justify-content: space-between;
+	gap: 24px;
+	padding-block: 16px;
+	border-block-end: 1px solid var(--bd-default);
+}
+.pairs > div:last-child {
+	border-block-end: 0;
+}
+.pairs dd {
+	text-align: end;
+}
+.pairs a {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding-block: 4px;
+	margin-block: -4px;
+	color: var(--txt-brand);
+} /* a target of 24 */
+.story-end {
+	display: grid;
+	gap: 32px;
+}
+.story-end > h2 {
+	margin-block-end: 8px;
+}
+.story-end > .rule {
+	margin-block: 0;
+}
+
+/* ========== the parts of the pages designed in Figma after the approved three (Our approach, Investment criteria, ESG,
+   Investor relations, Team) ========== */
+
+/* ---------- photo band: a section on a full-bleed photo (Our approach's How we invest, its closing CTA cards), --band-y inside,
+   a 20% black shade over the photo; its head in white, its cards on --bg-white. .vignette darkens the edges to black (the CTA
+   cards' photo) ---------- */
+.photo-band {
+	position: relative;
+	isolation: isolate;
+	padding-block: var(--band-y);
+	color: var(--txt-white);
+	background-color: rgb(0 0 0);
+}
+.photo-band > .band-img {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.photo-band::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-color: rgb(0 0 0 / 0.2);
+}
+.photo-band.vignette::after {
+	background-image: radial-gradient(100% 100% at 50% 0%, transparent 66%, rgb(0 0 0) 100%);
+}
+.photo-band :is(h2, h3, .eyebrow) {
+	color: var(--txt-white);
+}
+.photo-band .fact.boxed {
+	color: var(--txt-default);
+	background-color: var(--bg-white);
+}
+.photo-band .fact.boxed .face {
+	fill: var(--bg-white);
+}
+/* an intro in two columns beside a head (How we invest): 24 apart, one column below tablet landscape */
+.prose.cols-2 {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 24px;
+}
+@media (min-width: 64rem) {
+	.prose.cols-2 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* ---------- CTA cards (Our approach's close): two cards stacked on a photo band, 16 apart: black at 40%, radius 8 (as the audience
+   cards), padded 40, at least 360 tall; a 48 icon 24 over the h3, at the foot the destination (label) and the arrow in a 48 circle.
+   On hover white fills from the start (300ms, ease-in-out), the title turns black, the label red, the circle fills red ---------- */
+.cta-cards {
+	display: grid;
+	gap: 16px;
+}
+.cta-card {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 40px;
+	min-height: 360px;
+	padding: 40px;
+	border-radius: 8px;
+	color: var(--txt-white);
+	background-color: rgb(0 0 0 / 0.4);
+	transition: color 300ms ease-in-out;
+	-webkit-tap-highlight-color: transparent;
+}
+.cta-card::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-color: var(--bg-white);
+	transform: translateX(-101%);
+	transition: transform 300ms ease-in-out;
+}
+.cta-card-head {
+	display: grid;
+	gap: 24px;
+	justify-items: start;
+}
+.cta-card-head > .icon {
+	width: 48px;
+	height: 48px;
+}
+.cta-card-title {
+	color: inherit;
+	transition: color 300ms ease-in-out;
+}
+.cta-card .audience-arrow {
+	border-width: 1.5px;
+}
+@media (hover: hover) and (min-width: 80rem) {
+	.cta-card:hover {
+		color: var(--txt-brand);
+	}
+	.cta-card:hover::before {
+		transform: translateX(0);
+	}
+	.cta-card:hover .cta-card-title {
+		color: var(--txt-strong);
+	}
+	.cta-card:hover .audience-arrow {
+		scale: 1.0833;
+		border-color: var(--bd-brand);
+		color: var(--txt-white);
+		background-color: var(--bg-brand);
+	}
+}
+@media (max-width: 47.99rem) {
+	.cta-card {
+		min-height: 280px;
+		padding: 24px;
+		gap: 32px;
+	}
+	.cta-card-head > .icon {
+		width: 40px;
+		height: 40px;
+	}
+}
+
+/* ---------- download list (ESG): one row a document, a rule between rows, 16 inside (12 on a phone): the file glyph (32), 16 to
+   its name (h6, red), the download icon (24) at the end. On hover the row fills --bg-white, 12 past the list on each side ---------- */
+.downloads {
+	display: grid;
+}
+.download {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding-block: clamp(12px, 10.25px + 0.449vw, 16px);
+	color: var(--txt-brand);
+	border-block-end: 1px solid var(--bd-default);
+	-webkit-tap-highlight-color: transparent;
+}
+.downloads > li:last-child > .download {
+	border-block-end: 0;
+}
+.download::before {
+	content: '';
+	position: absolute;
+	inset: 0 -12px;
+	z-index: -1;
+	background-color: var(--bg-white);
+	opacity: 0;
+	transition: opacity 150ms ease;
+}
+.download-name {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	min-width: 0;
+}
+.download-name > img {
+	flex-shrink: 0;
+	width: 32px;
+	height: 32px;
+}
+.download > .icon {
+	width: 24px;
+	height: 24px;
+}
+@media (hover: hover) and (min-width: 80rem) {
+	.download:hover::before {
+		opacity: 1;
+	}
+}
+
+/* ---------- contact lines (a contact block beside a form): each a 48 circle (a 0.5px --bd-brand ring, a 16 glyph), 20 to the label
+   (sm Medium) over the value (h5, red); 32 apart (24 on a phone, the circle 44). On hover the circle fills red, the glyph turns
+   white, the value is underlined ---------- */
+.contacts {
+	display: grid;
+	gap: clamp(24px, 20.49px + 0.899vw, 32px);
+	justify-items: start;
+}
+.contact {
+	display: inline-flex;
+	align-items: center;
+	gap: 20px;
+	min-width: 0;
+	-webkit-tap-highlight-color: transparent;
+}
+.contact-icon {
+	display: flex;
+	flex-shrink: 0;
+	width: clamp(44px, 42.25px + 0.449vw, 48px);
+	height: clamp(44px, 42.25px + 0.449vw, 48px);
+	border: 0.5px solid var(--bd-brand);
+	border-radius: 50%;
+	color: var(--txt-brand);
+	transition:
+		background-color 150ms ease,
+		color 150ms ease;
+}
+.contact-icon::before {
+	content: '';
+	flex: 1;
+	background-color: currentColor;
+}
+.contact-icon.mail::before {
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M14 3H2a.5.5 0 0 0-.5.5V12a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V3.5A.5.5 0 0 0 14 3Zm-.5 9h-11V4.637l5.162 4.732a.5.5 0 0 0 .676 0L13.5 4.637V12Z'/%3E%3C/svg%3E")
+		center / 16px no-repeat;
+}
+.contact-icon.phone::before {
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M14.493 10.943A3.52 3.52 0 0 1 11 14C6.038 14 2 9.963 2 5a3.52 3.52 0 0 1 3.058-3.493 1 1 0 0 1 1.038.595l1.32 2.947v.008a1 1 0 0 1-.08.943l-.035.048L6 7.59c.468.951 1.463 1.938 2.427 2.407l1.521-1.294.047-.035a1 1 0 0 1 .948-.087l.008.004 2.945 1.32a1 1 0 0 1 .597 1.038Z'/%3E%3C/svg%3E")
+		center / 16px no-repeat;
+}
+.contact-text {
+	display: grid;
+	min-width: 0;
+}
+.contact-text > .text-sm {
+	font-weight: 500;
+	color: var(--txt-default);
+}
+.contact-text > .text-h5 {
+	overflow-wrap: anywhere;
+	color: var(--txt-brand);
+	text-decoration: underline 1px transparent;
+	text-underline-offset: 0.15em;
+	transition: text-decoration-color 150ms ease;
+}
+@media (min-width: 80rem) {
+	.contact-text > .text-h5 {
+		overflow-wrap: normal;
+		white-space: nowrap;
+	}
+}
+@media (hover: hover) and (min-width: 80rem) {
+	.contact:hover .contact-icon {
+		color: var(--txt-white);
+		background-color: var(--bg-brand);
+	}
+	.contact:hover .contact-text > .text-h5 {
+		text-decoration-color: currentColor;
+	}
+}
+/* the contact block: its h2 80 over the lines (40 on a phone) */
+.contact-block {
+	display: grid;
+	gap: clamp(40px, 22.47px + 4.494vw, 80px);
+	align-content: start;
+}
+
+/* ---------- person card (Team, Investor relations): a 4:5 photo, 16 under it the name (h5), 8 its role and country (sm,
+   --txt-light), 16 the text links (Email, LinkedIn: no arrow, 16 apart); the arrow to their profile (24) at the end. Rows
+   --subsection-gap apart ---------- */
+.photo.r-4-5 {
+	aspect-ratio: 4 / 5;
+}
+.person {
+	display: grid;
+	gap: 16px;
+	align-content: start;
+}
+.person-body {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding-inline-end: 16px;
+}
+.person-text {
+	display: grid;
+	gap: 16px;
+	min-width: 0;
+}
+.person-id {
+	display: grid;
+	gap: 8px;
+}
+.person-role {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 8px;
+	color: var(--txt-light);
+}
+.person-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+}
+.person-more {
+	display: flex;
+	flex-shrink: 0;
+	padding: 4px;
+	margin: -4px;
+	color: var(--txt-brand);
+}
+.person-more > .icon {
+	width: 24px;
+	height: 24px;
+	transition: translate 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (hover: hover) and (min-width: 80rem) {
+	.person-more:hover > .icon {
+		translate: 4px 0;
+	}
+}
+.row:has(> .person) {
+	row-gap: var(--subsection-gap);
+}
+
+/* ---------- fund card (Investor relations): --bg-white, a 1px --bd-default edge, square, padded 20: a 44 --bg-brand-muted circle with
+   its 24 glyph, 12 to the name (h6), 24 under them the facts (label sm Medium --txt-light, 8 over the value, base black), the first
+   on a row of its own, then two a row, 24 apart. Cards 16 apart ---------- */
+.fund {
+	display: grid;
+	gap: 24px;
+	align-content: start;
+	padding: 20px;
+	border: 1px solid var(--bd-default);
+	background-color: var(--bg-white);
+}
+.fund-head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.fund-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background-color: var(--bg-brand-muted);
+}
+.fund-icon > img {
+	width: 24px;
+	height: 24px;
+}
+.fund-facts {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px;
+}
+.fund-facts > :first-child {
+	grid-column: 1 / -1;
+}
+.fund-facts > div {
+	display: grid;
+	gap: 8px;
+	align-content: start;
+}
+.fund-facts dt {
+	font-weight: 500;
+	color: var(--txt-light);
+}
+.fund-facts dd {
+	color: var(--txt-strong);
+}
+.row:has(> .fund) {
+	row-gap: var(--grid-gutter);
+}
+
+/* ---------- a value card's case with its photo (Our approach): 40 under the rule, a 96 square photo, 20 to its line (sm) and 12 to
+   the text link ---------- */
+.value-case.has-media {
+	padding-block-start: 40px;
+}
+.value-case-media {
+	display: grid;
+	grid-template-columns: 96px minmax(0, 1fr);
+	gap: 20px;
+	align-items: start;
+}
+.value-case-media > img {
+	width: 96px;
+	height: 96px;
+	object-fit: cover;
+	outline: 1px solid rgb(0 0 0 / 0.1);
+	outline-offset: -1px;
+}
+.value-case-media > div {
+	display: grid;
+	gap: 12px;
+	justify-items: start;
+}
+
+/* ---------- the large form (a deal form beside its contact block): fields 64 tall (56 on a phone) on --bg-white with a
+   --bd-default edge, the label (base Medium, black) 4 over its field, 16 between columns and 40 between rows (24 on a phone); Send
+   is the large button across the form, the note centred 16 under it ---------- */
+.input-lg {
+	min-height: clamp(56px, 52.49px + 0.899vw, 64px);
+	padding: 8px 16px;
+	border-color: var(--bd-default);
+	background-color: var(--bg-white);
+}
+.btn-lg {
+	min-height: clamp(44px, 35.24px + 2.247vw, 64px);
+	justify-content: center;
+}
+.form-lg {
+	display: grid;
+	gap: clamp(24px, 16.99px + 1.798vw, 40px);
+} /* the fields to Send: a row's gap */
+.form-lg .row:has(> .field) {
+	gap: clamp(24px, 16.99px + 1.798vw, 40px) var(--grid-gutter);
+}
+.form-lg .field {
+	gap: 4px;
+}
+.form-lg .field > :is(label, .field-label) {
+	color: var(--txt-strong);
+}
+.form-lg .form-foot {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	justify-content: stretch;
+	justify-items: stretch;
+	gap: 16px;
+	text-align: center;
+}
+.form-lg .form-foot p {
+	max-width: none;
+}
+
+/* ---------- file upload (the large form): a drop zone 80 tall, a dashed 1px --bd-brand edge on --bg-white, padded 12 16: a 56
+   --bg-brand-muted tile with the add glyph, 16 to "Upload new file" (base Medium, red) over its hint (sm). The input covers the zone
+   (clicked or a file dropped on it). Hover: the zone fills --bg-brand-muted. With a file (data-state): a solid --bd-default edge,
+   padded 16, the file glyph 12 before its name (sm Medium, red) over its size and status (sm); uploading, the progress fills
+   --bg-brand-muted from the start; done, the green check after the size and a remove button (32) at the end ---------- */
+.upload {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	min-height: 80px;
+	padding: 12px 16px;
+	border: 1px dashed var(--bd-brand);
+	background-color: var(--bg-white);
+	transition: background-color 150ms ease;
+}
+.upload-input {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	cursor: pointer;
+}
+.upload:has(> .upload-input:focus-visible) {
+	outline: 2px solid var(--bd-brand);
+	outline-offset: 3px;
+}
+:where([data-pointer]) .upload:has(> .upload-input:focus-visible) {
+	outline: none;
+}
+.upload-tile {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 56px;
+	height: 56px;
+	background-color: var(--bg-brand-muted);
+}
+.upload-tile > img {
+	width: 24px;
+	height: 24px;
+}
+.upload-text {
+	display: grid;
+	gap: 4px;
+	min-width: 0;
+}
+.upload-title {
+	font-weight: 500;
+	color: var(--txt-brand);
+}
+.upload[data-state] {
+	gap: 12px;
+	padding: 16px;
+	border-style: solid;
+	border-color: var(--bd-default);
+}
+.upload[data-state] .upload-text {
+	gap: 0;
+}
+.upload-file {
+	flex-shrink: 0;
+	width: 32px;
+	height: 40px;
+}
+.upload-name {
+	overflow-wrap: anywhere;
+	font-weight: 500;
+	color: var(--txt-brand);
+}
+.upload-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+.upload-meta > img {
+	width: 16px;
+	height: 16px;
+}
+.upload-progress {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	appearance: none;
+	background: transparent;
+}
+.upload-progress::-webkit-progress-bar {
+	background: transparent;
+}
+.upload-progress::-webkit-progress-value {
+	background-color: var(--bg-brand-muted);
+}
+.upload-progress::-moz-progress-bar {
+	background-color: var(--bg-brand-muted);
+}
+.upload-remove {
+	display: flex;
+	flex-shrink: 0;
+	margin-inline-start: auto;
+	padding: 0;
+	border: 0;
+	color: var(--txt-light);
+	background: none;
+	cursor: pointer;
+	transition: color 150ms ease;
+}
+.upload-remove > .icon {
+	width: 32px;
+	height: 32px;
+}
+@media (hover: hover) and (min-width: 80rem) {
+	.upload:not([data-state]):hover {
+		background-color: var(--bg-brand-muted);
+	}
+	.upload-remove:hover {
+		color: var(--txt-brand);
+	}
+}
+
+/* ---------- tablet (48rem to desktop, 768 to 1279): 8 columns. Blocks stack until 64rem, then sit side by side 4 and 4;
+   stacked, a text keeps its measure (at most 70 characters, never the whole 8 columns for an intro of three lines or more) ---------- */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+	/* a hero's side text and a split head's intro under their title: at most 40rem (about 60 characters at lg) */
+	.hero-side,
+	.site-grid > .head + .text-lg {
+		max-inline-size: 40rem;
+	}
+	/* the featured case's plain facts, stacked under its photo: short, so they share one line (as many as fit, at least 10rem
+     each), never a tall column of three beside an empty half */
+	.feature .row:has(> .fact.plain) {
+		grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+	}
+	/* the contact lines over the large form: side by side, 2 a row */
+	.contact-block .contacts {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (min-width: 48rem) and (max-width: 79.99rem) {
+	/* running text: 70ch is wider than 70 of Switzer's characters (its 0 is wide): stacked across 8 columns a paragraph ran to 86;
+     58ch holds it at 70 */
+	.prose,
+	.head > p:not(.eyebrow),
+	.step > p {
+		max-inline-size: 58ch;
+	}
+	/* value cards: the illustration 24 over the number (its box has room of its own round the drawing) */
+	.value-head {
+		padding-block-start: 24px;
+	}
+	/* the CTA cards: side by side, 4 and 4, at least 320 tall (stacked they run 360 tall across the page, mostly empty) */
+	.cta-cards[data-col] {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.cta-card {
+		min-height: 320px;
+		padding: 32px;
+	}
+	/* people in an odd count (3 beside a head) go one a row on tablet: as rows (the photo 200 wide, the text beside it), never a
+     4:5 photo across the page */
+	.row:has(> .person:last-child:nth-child(odd)) > .person {
+		grid-template-columns: 200px minmax(0, 1fr);
+		gap: 24px;
+		align-items: start;
+	}
+	.row:has(> .person:last-child:nth-child(odd)) .person-body {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 20px;
+		padding-inline-end: 0;
+	}
+	.row:has(> .person:last-child:nth-child(odd)) {
+		row-gap: 40px;
+	}
+}
+
+/* ---------- below desktop: the mobile design, drawn at 390 ---------- */
+/* numbers two a row below tablet landscape (32 between the lines) */
+@media (max-width: 63.99rem) {
+	.row:has(> .stat) {
+		--per-row: 2;
+		row-gap: 32px;
+	}
+}
+/* a row's count divides the screen's columns, so every item takes whole columns: 12 on desktop (2, 3, 4 or 6 a row), 8 on
+   tablet (2 or 4), 4 on mobile (1 or 2). Never 3 on tablet: facts and 3-item rows go 2 a row there. From tablet landscape the
+   numbers take 4 a row (2 columns each, they fit at 1024) */
+@media (min-width: 64rem) {
+	.row:has(> .stat)[data-per-row='4'] {
+		--per-row: 4;
+	}
+}
+
+/* the bar below desktop: solid --bg-brand, 64 tall; the logo, Investor login and the menu button. The links, Contact and the
+   language move into the menu: a panel over the page (a popover: no script) */
+.nav-menu-btn,
+.nav-menu {
+	display: none;
+}
+@media (max-width: 79.99rem) {
+	html {
+		scroll-padding-block-start: 64px;
+	}
+	.nav {
+		background-color: var(--bg-brand);
+	}
+	.nav-inner {
+		min-height: 64px;
+	}
+	.hero {
+		margin-block-start: -64px;
+	} /* under the 64 bar */
+	.nav-logo {
+		width: 120px;
+		min-width: 0;
+	} /* the logo gives way under 390, never the buttons */
+	.nav-util {
+		gap: 4px;
+		flex-shrink: 0;
+	}
+	.nav-util .nav-btn {
+		white-space: nowrap;
+	} /* Investor login on one line at every width */
+	.nav-util .lang {
+		display: none;
+	}
+	.nav-menu-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		border: 1px solid var(--bd-white);
+		color: var(--txt-white);
+		background: none;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+	}
+	.nav-menu-btn svg {
+		width: 24px;
+		height: 24px;
+	}
+	.nav-menu:popover-open {
+		display: flex;
+		flex-direction: column;
+		position: fixed;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		max-height: none;
+		margin: 0;
+		padding: 0 var(--grid-margin) 40px;
+		border: 0;
+		color: var(--txt-white);
+		background-color: var(--bg-brand);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+	.nav-menu-bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		min-height: 64px;
+		max-width: none;
+		margin-inline: 0;
+		padding-inline: 0;
+	} /* the menu has the margins: a container's auto margins would shrink the bar to its middle */
+	.nav-menu-links {
+		display: grid;
+		margin-block-start: 40px;
+	}
+	.nav-menu-links a {
+		display: flex;
+		align-items: center;
+		min-height: 48px;
+	}
+	.nav-menu-links a + a {
+		border-block-start: 1px solid color-mix(in srgb, var(--bd-white) 20%, transparent);
+	}
+	.nav-menu-actions {
+		display: grid;
+		gap: 12px;
+		margin-block-start: 48px;
+	}
+	.nav-menu-actions .nav-btn {
+		justify-content: center;
+	}
+	.nav-menu .lang {
+		margin-block-start: auto;
+		padding-inline: 0;
+	}
+}
+
+@media (max-width: 47.99rem) {
+	/* page hero: the photo at least 2:3 under the bar, every text inside it at its foot, over the shade: the title, then the
+     eyebrow and the intro, 40 from the photo's foot (32 between them: below). The shade darkens from the top (.15 to .8) for the longer text */
+	.hero {
+		min-height: 150vw;
+		padding-block: 104px 40px;
+	}
+	.hero::after {
+		background-image: linear-gradient(180deg, rgb(0 0 0 / 0.15) 0%, rgb(0 0 0 / 0.8) 100%);
+	}
+	.hero .site-grid {
+		row-gap: 24px;
+	}
+
+	/* a centred head starts at the margin on a phone */
+	.head.centred {
+		justify-items: start;
+		text-align: start;
+	}
+
+	/* facts: a compact list, the label beside its value in sm, a rule above and below the list (fact cards stay cards, one a row) */
+	.row:has(> .fact:not(.boxed)) {
+		row-gap: 12px;
+		padding-block: 32px;
+		border-block: 1px solid var(--bd-default);
+	}
+	.fact:not(.boxed) {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 20px;
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	.fact:not(.boxed) dt,
+	.fact:not(.boxed) dd {
+		font-size: var(--fs-sm);
+		line-height: var(--lh-sm);
+		letter-spacing: 0;
+	}
+	.fact:not(.boxed) dt {
+		color: var(--txt-strong);
+	}
+	.fact:not(.boxed) .content-icon {
+		display: none;
+	} /* the compact list is label and value only: its icons carry no text */
+
+	/* value cards: number and title beside the illustration, drawn at 130 (the founder's 240 at 168) and cropped to 110 tall, a rule
+     between cards (the Figma Mobile frame) */
+	.value-card {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 130px;
+		column-gap: 4px;
+		align-items: center;
+	}
+	.value-card .ill {
+		grid-column: 2;
+		grid-row: 1;
+		width: 130px;
+		height: 130px;
+		margin: -10px 0;
+	}
+	.value-card .ill.founder {
+		width: 168px;
+		height: 168px;
+		max-width: none;
+		margin: -29px -19px;
+	}
+	.value-head {
+		grid-column: 1;
+		grid-row: 1;
+		gap: 4px;
+		padding-block-start: 0;
+	}
+	.value-text,
+	.value-case {
+		grid-column: 1 / -1;
+	}
+	.value-card > .link {
+		grid-column: 1 / -1;
+		justify-self: start;
+	} /* Home's cards: the case's link straight under the text */
+	.value-text {
+		margin-block: 16px 20px;
+	}
+	.value-card + .value-card {
+		padding-block-start: 40px;
+		border-block-start: 1px solid var(--bd-default);
+	}
+
+	/* footer: one column: the logo, contact, the links, the offices (a square photo beside the address), the legal links,
+     the language; a rule between the groups */
+	.footer {
+		padding-block: 40px 20px;
+	}
+	.footer .site-container {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+	}
+	.footer .site-grid,
+	.ft-brand {
+		display: contents;
+	}
+	.ft-logo {
+		order: -1;
+		width: 197px;
+	}
+	.ft-contact {
+		order: 1;
+	}
+	.footer .site-grid > :nth-child(2) {
+		order: 2;
+	}
+	.ft-office {
+		order: 3;
+		grid-template-columns: 120px minmax(0, 1fr);
+		grid-template-rows: auto 1fr;
+		gap: 4px 20px;
+	}
+	.ft-office img {
+		grid-row: 1 / span 2;
+		width: 120px;
+		aspect-ratio: 1;
+		margin-block-end: 0;
+	}
+	.footer .site-grid > :nth-child(3) {
+		order: 4;
+	}
+	.footer .lang {
+		order: 5;
+		padding-inline: 0;
+	}
+	.footer .site-grid > :nth-child(2),
+	.ft-office:nth-child(4),
+	.footer .site-grid > :nth-child(3) {
+		padding-block-start: 24px;
+		border-block-start: 1px solid color-mix(in srgb, var(--bd-white) 20%, transparent);
+	}
+}
+
+/* text in a narrow column balances its lines: pretty leaves a lone word there (a value card's text, a numbered list's items,
+   a fact card's value below desktop, where the cards are 1 or 2 a row) */
+.value-card p:not(.num),
+.numbered li {
+	text-wrap: balance;
+}
+@media (max-width: 79.99rem) {
+	.fact.boxed dd {
+		text-wrap: balance;
+	}
+}
+
+/* ---------- micro-interactions: each control answers a hover, a press and opening, in 100 to 250ms, on transform, opacity
+   and colour only (never transition: all), in the palette's colours, hover from desktop up on a device that hovers ---------- */
+/* press: a pressable part scales to 0.96 in 150ms (a strong ease-out), at every width (a tap too), never when disabled. Not a
+   link in text, a card or a tile (their hover is their feedback) */
+.nav-menu-btn {
+	transition: scale 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+:is(.btn, .nav-btn, .nav-menu-btn, .lang):not(:disabled):active {
+	scale: 0.96;
+}
+.btn:disabled {
+	cursor: default;
+} /* Send while sending (F-2): no fill, no press */
+.btn-solid:disabled {
+	opacity: 0.5;
+} /* its fill at half strength: Submit while a file uploads or the form sends */
+@media (hover: hover) and (min-width: 80rem) {
+	.btn:disabled:hover {
+		background-size: 0% 100%;
+	}
+	.btn:disabled:hover .arrow span {
+		transform: translateX(-32px);
+	}
+	.btn-outline:disabled:hover {
+		color: var(--txt-brand);
+	}
+}
+/* a field and a dropdown: hovered or focused, the edge turns --bd-brand in 150ms; the file field's button fills like the outline
+   button's */
+.input,
+.select select {
+	transition: border-color 150ms ease;
+}
+.select select:focus {
+	border-color: var(--bd-brand);
+}
+@media (hover: hover) and (min-width: 80rem) {
+	.input:hover,
+	.select select:hover {
+		border-color: var(--bd-brand);
+	}
+	.input::file-selector-button:hover {
+		color: var(--txt-white);
+		background-size: 100% 100%;
+	}
+}
+/* the language list: in from its button, 8px and a fade in 150ms; out in 100ms (it opens down in the bar, up in the footer and
+   the menu) */
+.lang-list:not(:popover-open) {
+	opacity: 0;
+	translate: 0 -8px;
+	transition-duration: 100ms;
+}
+:is(.footer, .nav-menu) .lang-list:not(:popover-open) {
+	translate: 0 8px;
+}
+@starting-style {
+	.lang-list:popover-open {
+		opacity: 0;
+		translate: 0 -8px;
+	}
+	:is(.footer, .nav-menu) .lang-list:popover-open {
+		translate: 0 8px;
+	}
+}
+/* the menu (below desktop): in with a fade and 8px down from the bar in 250ms; it closes at once (a link in it leaves the page) */
+@media (max-width: 79.99rem) {
+	.nav-menu:popover-open {
+		transition:
+			opacity 250ms cubic-bezier(0.23, 1, 0.32, 1),
+			translate 250ms cubic-bezier(0.23, 1, 0.32, 1);
+	}
+	@starting-style {
+		.nav-menu:popover-open {
+			opacity: 0;
+			translate: 0 -8px;
+		}
+	}
+}
+
+/* ---------- mobile, as the Figma Mobile frames (Homepage, Portfolio, Case detail) draw it at 390; after every rule it adjusts ---------- */
+@media (max-width: 47.99rem) {
+	/* nav: Investor login padded 12 all round (144 wide) */
+	.nav-util .nav-btn-white {
+		padding-inline: 12px;
+	}
+	/* a hero's intro reads at base on a phone (the frames' Mobile/Body), 32 under the title on a page hero */
+	.hero-side > .text-lg {
+		font-size: var(--fs-base);
+		line-height: var(--lh-base);
+		letter-spacing: 0;
+	}
+	.hero-home .hero-side > .text-lg {
+		line-height: 1.3;
+	}
+	.hero:not(.hero-home) .site-grid {
+		row-gap: 32px;
+	}
+	/* a centred head over its button: 32 apart; a title over its intro in a split head: 32 */
+	.cta[data-col] {
+		gap: 32px;
+	}
+	.site-grid:has(> .head + .text-lg) {
+		row-gap: 32px;
+	}
+	/* tiles: the name at h5, 4 over its sub-line, the arrow 32 from the text, no room kept for the desktop hover bar */
+	.tile-name {
+		font-size: var(--fs-h5);
+		line-height: 1.2;
+		font-weight: 500;
+		letter-spacing: -0.02em;
+	}
+	.tile-text {
+		gap: 4px;
+	}
+	.tile-body {
+		gap: 32px;
+		padding-block-end: 0;
+	}
+	.more .btn-outline {
+		min-height: 44px;
+	}
+	/* the featured case: a 4:3 photo 24 over the text, the eyebrow 8 over the name, the facts as a plain list (label in default,
+     the value at base, on one baseline, no rules) */
+	.site-grid:has(> .feature) {
+		row-gap: 24px;
+	}
+	.site-grid > a:has(+ .feature) > .photo {
+		aspect-ratio: 4 / 3;
+	}
+	.feature > .head {
+		gap: 8px;
+	}
+	.feature .row:has(> .fact.plain) {
+		padding-block: 0;
+		border-block: 0;
+	}
+	.feature .fact.plain {
+		align-items: baseline;
+	}
+	.feature .fact.plain dt {
+		color: var(--txt-default);
+	}
+	.feature .fact.plain dd {
+		font-size: var(--fs-base);
+		line-height: var(--lh-base);
+	}
+	/* the filters' choice at base */
+	.filters .select {
+		font-size: var(--fs-base);
+		line-height: var(--lh-base);
+	}
+	/* P-NARROW: the facts list's own bottom rule is the chapter rule (no second one), 80 between chapters, 40 within one */
+	.narrow > .row:has(> .fact:not(.boxed)) + .rule {
+		display: none;
+	}
+	.narrow > .row:has(> .fact:not(.boxed)):has(+ .rule) {
+		margin-block-end: 40px;
+	}
+	.narrow > .head:has(.stat) + * {
+		margin-block-start: 40px;
+	}
+	/* a story's numbered list: no rule on top, rows 16 apart, the number at h5 in a 74 column */
+	.numbered {
+		gap: 16px;
+		border-block-start: 0;
+	}
+	.numbered li {
+		gap: 18px;
+		padding-block: 0;
+	}
+	.numbered .num {
+		width: 74px;
+		font-size: var(--fs-h5);
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+		font-weight: 500;
+	}
+	/* footer: 40 contact circles, lists 24 apart, the office photo level with the name's cap, the language at base 12 under the legal
+     links */
+	.ft-icon {
+		width: 40px;
+		height: 40px;
+	}
+	.ft-list {
+		gap: 24px;
+	}
+	.ft-office img {
+		margin-block-start: 6px;
+	}
+	.footer .lang {
+		margin-block-start: -12px;
+		font-size: var(--fs-base);
+		line-height: var(--lh-base);
+	}
+}
+/* a person on a phone (the Figma Mobile Team frame): a row, the 4:5 photo 148 wide, 20 to the text; role and country stacked 4
+   apart, the links and the arrow under them; rows 40 apart */
+@media (max-width: 47.99rem) {
+	.person {
+		grid-template-columns: 148px minmax(0, 1fr);
+		gap: 20px;
+		align-items: start;
+	}
+	.person-body {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 20px;
+		padding-inline-end: 0;
+	}
+	.person-role {
+		flex-direction: column;
+		gap: 4px;
+	}
+	.person-more > .icon {
+		width: 20px;
+		height: 20px;
+	}
+	.row:has(> .person) {
+		row-gap: 40px;
+	}
+}
+/* a heading over its paragraphs in running text: 16 at 390, 24 from 1280 (as a head's eyebrow to its title) */
+.prose > :is(h2, h3, h4):first-child {
+	margin-block-end: calc(clamp(16px, 12.49px + 0.899vw, 24px) - 24px);
+}
+
+/* ---------- Forced Colors (Windows' high contrast): the browser drops fills and background images, so the underlines drawn
+   as one (a text link, the current nav link) become a text underline; the buttons' transparent borders show their edges ---------- */
+@media (forced-colors: active) {
+	.link,
+	.nav-link[aria-current='page'] {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 6px;
+	}
+}
+
+/* ---------- motion: none for people who ask for less ---------- */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0ms !important;
+		animation: none !important;
+	}
+	.hero-video {
+		display: none;
+	} /* the home hero shows its still */
+}

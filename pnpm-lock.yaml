@@ -12,6 +12,31 @@ importers:
         specifier: ^1.66.1
         version: 1.66.1
 
+  projects/foreman:
+    dependencies:
+      astro:
+        specifier: ^7.5.2
+        version: 7.5.2(yaml@2.9.1)
+    devDependencies:
+      '@astrojs/check':
+        specifier: ^0.9.12
+        version: 0.9.12(prettier@3.10.3)(typescript@6.0.3)
+      '@astrojs/compiler-rs':
+        specifier: ^0.6.0
+        version: 0.6.0
+      '@inbold/canvas':
+        specifier: workspace:*
+        version: link:../../tools/canvas
+      oxfmt:
+        specifier: ^0.83.0
+        version: 0.83.0(@astrojs/compiler-rs@0.6.0)
+      oxlint:
+        specifier: ^1.98.0
+        version: 1.98.0
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
   templates/site:
     dependencies:
       astro:
@@ -24,6 +49,9 @@ importers:
       '@astrojs/compiler-rs':
         specifier: ^0.6.0
         version: 0.6.0
+      '@inbold/canvas':
+        specifier: workspace:*
+        version: link:../../tools/canvas
       oxfmt:
         specifier: ^0.83.0
         version: 0.83.0(@astrojs/compiler-rs@0.6.0)
@@ -33,6 +61,8 @@ importers:
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
+
+  tools/canvas: {}
 
 packages:
 

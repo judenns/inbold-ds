@@ -1,7 +1,8 @@
-/* Layer order: base (reset, global) < system (roles, grid, sections) < patterns. Page CSS outside a layer wins. */
-@layer base, system, patterns;
+/* Layer order: base (reset, global) < system (roles, grid, sections) < patterns < overrides (the layout canvas). Page CSS outside a layer wins. */
+@layer base, system, patterns, overrides;
 
 @import './tokens.css';
 @import './reset.css' layer(base);
 @import './global.css' layer(base);
 @import './system.css' layer(system);
+@import './overrides.css' layer(overrides);

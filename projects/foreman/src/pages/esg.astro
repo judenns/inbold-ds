@@ -1,0 +1,92 @@
+---
+import Page from '@/layouts/Page.astro'
+---
+
+<!-- Built from the staging page's content (mode C: no Figma frame). Patterns: P-HERO-PAGE (title only),
+     P-SPLIT with a download button (page, SP-1), P-SPLIT with P-DOWNLOADS under its text (band) -->
+<Page title="ESG · Foreman Capital">
+	<section class="hero" data-pattern="P-HERO-PAGE">
+		<div class="site-container site-grid">
+			<h1 data-col="1-6" class="end">Environment, Social &amp; Governance</h1>
+		</div>
+	</section>
+
+	<!-- ESG policy (page, SP-1): P-SPLIT, the photo on 1–6, the text on 8–12 -->
+	<section class="section" data-pattern="P-SPLIT">
+		<div class="site-container site-grid">
+			<div class="photo center mock" data-col="1-6" role="img" aria-label="Photo to come"></div>
+			<div class="center" data-col="8-12">
+				<div class="head">
+					<p class="text-label eyebrow">ESG policy</p>
+					<h2>
+						Foreman Capital, as an investment firm and organization, is committed to having a
+						positive contribution to the environment and society.
+					</h2>
+				</div>
+				<div class="prose after-head">
+					<p>
+						Our main goal is to realize long-term, sustainable value creation at our portfolio
+						companies and we believe that the integration of Environmental, Social and Governance
+						considerations in our investment process is an important step to reach that objective.
+					</p>
+				</div>
+				<div class="after-eyebrow">
+					<a class="btn btn-solid text-label" href="#" download
+						>Download ESG policy<span class="arrow" aria-hidden="true"
+							><span>{[1, 2].map(() => <svg class="icon" viewBox="0 0 16 16" fill="none">
+								<path
+									d="M14 10v2.667A1.333 1.333 0 0 1 12.667 14H3.333A1.333 1.333 0 0 1 2 12.667V10M4.667 6.667 8 10l3.333-3.333M8 10V2"
+									stroke="currentColor"
+									stroke-width="1.5"
+								/>
+							</svg>)}</span></span
+						></a
+					>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- SFDR related statements (band): P-SPLIT switched, the text on 1–5 with P-DOWNLOADS under it, the photo on 7–12 -->
+	<section class="section band" data-pattern="P-SPLIT">
+		<div class="site-container site-grid">
+			<div class="center" data-col="1-5">
+				<div class="head">
+					<p class="text-label eyebrow">SFDR related statements</p>
+					<h2>SFDR related statements</h2>
+				</div>
+				<div class="prose after-head">
+					<p>
+						Our statements regarding the Principal Adverse Impacts (PAIs) and remuneration policies,
+						in accordance with Article 8 of the EU Regulation 2019/2088 on sustainability
+						disclosures in the financial services sector (SFDR) 2019/2088, can be found below.
+					</p>
+				</div>
+				<ul class="downloads sub" role="list" data-pattern="P-DOWNLOADS">
+					{[
+						'Download PAI Statement',
+						'Download remuneration statement',
+						'Download Article 10 SFDR Disclosures',
+						'Download Article 10 Feeder SFDR Disclosures',
+						'Download FCIF III - Fund level metrics',
+					].map((name) => <li>
+						<a class="download" href="#" download>
+							<span class="download-name text-h6">
+								<span class="wf-icon" style="inline-size: 32px" aria-hidden="true" />
+								{name}
+							</span>
+							<svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M14 10v2.667A1.333 1.333 0 0 1 12.667 14H3.333A1.333 1.333 0 0 1 2 12.667V10M4.667 6.667 8 10l3.333-3.333M8 10V2"
+									stroke="currentColor"
+									stroke-width="1.5"
+								></path>
+							</svg>
+						</a>
+					</li>)}
+				</ul>
+			</div>
+			<div class="photo center mock" data-col="7-12" role="img" aria-label="Photo to come"></div>
+		</div>
+	</section>
+</Page>

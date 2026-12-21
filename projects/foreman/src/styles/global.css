@@ -1,0 +1,91 @@
+/* Custom font: uncomment and fill in, with a metric-matched fallback (AGENTS.md: Typography)
+@font-face {
+	font-family: 'MyFont';
+	src: url('/fonts/my-font.woff2') format('woff2');
+	font-weight: 400;
+	font-display: swap;
+}
+*/
+
+html {
+	scrollbar-gutter: stable;
+	scroll-padding-block-start: var(--header-h);
+	background: var(--bg-default);
+	-webkit-tap-highlight-color: transparent;
+
+	@media (--motion) {
+		scroll-behavior: smooth;
+	}
+}
+
+body {
+	min-height: 100svh;
+	font-family: var(--font-sans);
+	font-size: var(--fs-base);
+	color: var(--txt-default);
+	background: var(--bg-default);
+}
+
+a,
+button,
+input,
+select,
+textarea,
+label,
+summary {
+	touch-action: manipulation;
+}
+
+/* Focus: a ring from the keyboard only (AGENTS.md: Keyboard and focus).
+   The pointer script in Base.astro sets data-pointer on <html> after a click,
+   because browsers match :focus-visible on a click into a field or a select. */
+:focus-visible {
+	outline: 2px solid var(--bd-brand);
+	outline-offset: 3px;
+}
+
+[data-pointer] :focus-visible {
+	outline: none;
+}
+
+.skip-link {
+	position: absolute;
+	inset-block-start: 0.5rem;
+	inset-inline-start: 0.5rem;
+	z-index: 100;
+	padding: 0.75rem 1rem;
+	background: var(--bg-brand);
+	color: var(--txt-on-brand);
+	transform: translateY(-200%);
+
+	&:focus-visible {
+		transform: none;
+	}
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+select {
+	line-height: 1.5;
+}
+
+/* Reduced motion: fewer and gentler, not forced to zero. Patterns drop their movement;
+   this is the floor for anything that forgot. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+	}
+}

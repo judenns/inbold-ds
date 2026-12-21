@@ -1,0 +1,18 @@
+/*
+ * Foreman's tokens and parts are in foreman.css (foreman-ds's base.css, unchanged).
+ * This file keeps the breakpoints as custom media and maps the template's token names
+ * onto Foreman's, so global.css and the layout work on both.
+ */
+
+@custom-media --tablet (min-width: 48rem);
+@custom-media --tablet-wide (min-width: 64rem);
+@custom-media --desktop (min-width: 80rem);
+@custom-media --hover (hover: hover) and (pointer: fine);
+@custom-media --motion (prefers-reduced-motion: no-preference);
+
+:root {
+	--font-sans: 'Switzer', ui-sans-serif, system-ui, sans-serif;
+	--txt-on-brand: var(--txt-white);
+	--txt-muted: var(--txt-light);
+	--header-h: 84px;
+}

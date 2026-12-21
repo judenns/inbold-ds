@@ -1,0 +1,317 @@
+---
+import Page from '@/layouts/Page.astro'
+---
+
+<Page title="Portfolio · Foreman Capital">
+	<!-- P-HERO-PAGE, the title only -->
+	<section class="hero" data-pattern="P-HERO-PAGE">
+		<div class="site-container site-grid">
+			<h1 data-col="1-6" class="end">The portfolio</h1>
+		</div>
+	</section>
+
+	<!-- The featured case (page, SP-1): P-FEATURE, the photo on 1–6, the text on 8–11 -->
+	<section class="section" data-pattern="P-FEATURE">
+		<div class="site-container site-grid">
+			<a class="center" data-col="1-6" href="/case"
+				><div class="photo r-16-9 mock" role="img" aria-label="Protection Group Denmark"></div
+			></a>
+			<div class="feature center" data-col="8-11">
+				<div class="head">
+					<p class="text-label eyebrow">Featured case</p>
+					<h2>Protection Group Denmark</h2>
+				</div>
+				<dl class="row" data-per-row="3" data-pattern="P-FACTS">
+					<div class="fact plain">
+						<dt class="text-sm">Turn over</dt>
+						<dd class="text-base strong">€ 90 million</dd>
+					</div>
+					<div class="fact plain">
+						<dt class="text-sm">Location</dt>
+						<dd class="text-base strong">Netherlands</dd>
+					</div>
+					<div class="fact plain">
+						<dt class="text-sm">Type</dt>
+						<dd class="text-base strong">Value-Added Trade and Distribution</dd>
+					</div>
+				</dl>
+				<a class="link text-label" href="/case"
+					>View case
+					<svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+						<path
+							d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+							stroke="currentColor"
+							stroke-width="1.5"
+						></path></svg
+				></a>
+			</div>
+		</div>
+	</section>
+
+	<!-- All investments (page, SP-2): P-LISTING, the bar (L-1), the tiles, Show more (L-4) -->
+	<section class="section" data-pattern="P-LISTING">
+		<div class="listing-bar">
+			<div class="site-container listing-head">
+				<h2 class="text-h3">All investments<span class="count">52</span></h2>
+				<form class="filters" action="#" data-pattern="P-FORM">
+					<div class="field">
+						<label class="text-sm" for="f-industry">Industry</label
+						><span class="select text-sm"
+							><select id="f-industry" name="f-industry">
+								<option>All industries</option>
+								<option>Option 1</option>
+								<option>Option 2</option>
+								<option>Option 3</option>
+							</select></span
+						>
+					</div>
+					<div class="field">
+						<label class="text-sm" for="f-market">Market</label
+						><span class="select text-sm"
+							><select id="f-market" name="f-market">
+								<option>All markets</option>
+								<option>Option 1</option>
+								<option>Option 2</option>
+								<option>Option 3</option>
+							</select></span
+						>
+					</div>
+					<div class="field">
+						<label class="text-sm" for="f-status">Status</label
+						><span class="select text-sm"
+							><select id="f-status" name="f-status">
+								<option>Current &amp; sold</option>
+								<option>Option 1</option>
+								<option>Option 2</option>
+								<option>Option 3</option>
+							</select></span
+						>
+					</div>
+				</form>
+			</div>
+		</div>
+		<div class="site-container">
+			<ul class="row" data-per-row="4" data-pattern="P-TILES">
+				<li>
+					<a class="tile" href="/case"
+						><span class="tile-media"
+							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-body"
+							><span class="tile-text"
+								><span class="text-h6 tile-name">Authentic Cuisine Group</span
+								><span class="text-sm"
+									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
+								></span
+							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+									stroke="currentColor"
+									stroke-width="1.5"
+								></path></svg></span
+					></a>
+				</li>
+				<li>
+					<a class="tile" href="/case"
+						><span class="tile-media"
+							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-body"
+							><span class="tile-text"
+								><span class="text-h6 tile-name">Cykelgear</span
+								><span class="text-sm"
+									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
+								></span
+							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+									stroke="currentColor"
+									stroke-width="1.5"
+								></path></svg></span
+					></a>
+				</li>
+				<li>
+					<a class="tile" href="/case"
+						><span class="tile-media"
+							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-body"
+							><span class="tile-text"
+								><span class="text-h6 tile-name">Xomnia</span
+								><span class="text-sm"
+									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
+								></span
+							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+									stroke="currentColor"
+									stroke-width="1.5"
+								></path></svg></span
+					></a>
+				</li>
+				<li>
+					<a class="tile" href="/case"
+						><span class="tile-media"
+							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-body"
+							><span class="tile-text"
+								><span class="text-h6 tile-name">Royal NNZ Group</span
+								><span class="text-sm"
+									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
+								></span
+							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+									stroke="currentColor"
+									stroke-width="1.5"
+								></path></svg></span
+					></a>
+				</li>
+				<li>
+					<a class="tile" href="/case"
+						><span class="tile-media"
+							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-body"
+							><span class="tile-text"
+								><span class="text-h6 tile-name">Cykelgear</span
+								><span class="text-sm"
+									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
+								></span
+							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+									stroke="currentColor"
+									stroke-width="1.5"
+								></path></svg></span
+					></a>
+				</li>
+				<li>
+					<a class="tile" href="/case"
+						><span class="tile-media"
+							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-body"
+							><span class="tile-text"
+								><span class="text-h6 tile-name">Dolmans Landscaping Group</span
+								><span class="text-sm"
+									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
+								></span
+							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+									stroke="currentColor"
+									stroke-width="1.5"
+								></path></svg></span
+					></a>
+				</li>
+				<li>
+					<a class="tile" href="/case"
+						><span class="tile-media"
+							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-body"
+							><span class="tile-text"
+								><span class="text-h6 tile-name">TEQTOR</span
+								><span class="text-sm"
+									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
+								></span
+							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+									stroke="currentColor"
+									stroke-width="1.5"
+								></path></svg></span
+					></a>
+				</li>
+				<li>
+					<a class="tile" href="/case"
+						><span class="tile-media"
+							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-body"
+							><span class="tile-text"
+								><span class="text-h6 tile-name">Xomnia</span
+								><span class="text-sm"
+									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
+								></span
+							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+									stroke="currentColor"
+									stroke-width="1.5"
+								></path></svg></span
+					></a>
+				</li>
+				<li>
+					<a class="tile" href="/case"
+						><span class="tile-media"
+							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-body"
+							><span class="tile-text"
+								><span class="text-h6 tile-name">TEQTOR</span
+								><span class="text-sm"
+									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
+								></span
+							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+									stroke="currentColor"
+									stroke-width="1.5"
+								></path></svg></span
+					></a>
+				</li>
+				<li>
+					<a class="tile" href="/case"
+						><span class="tile-media"
+							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-body"
+							><span class="tile-text"
+								><span class="text-h6 tile-name">Authentic Cuisine Group</span
+								><span class="text-sm"
+									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
+								></span
+							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+									stroke="currentColor"
+									stroke-width="1.5"
+								></path></svg></span
+					></a>
+				</li>
+				<li>
+					<a class="tile" href="/case"
+						><span class="tile-media"
+							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-body"
+							><span class="tile-text"
+								><span class="text-h6 tile-name">Xomnia</span
+								><span class="text-sm"
+									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
+								></span
+							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+									stroke="currentColor"
+									stroke-width="1.5"
+								></path></svg></span
+					></a>
+				</li>
+				<li>
+					<a class="tile" href="/case"
+						><span class="tile-media"
+							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-body"
+							><span class="tile-text"
+								><span class="text-h6 tile-name">TEQTOR</span
+								><span class="text-sm"
+									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
+								></span
+							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+									stroke="currentColor"
+									stroke-width="1.5"
+								></path></svg></span
+					></a>
+				</li>
+			</ul>
+			<div class="more">
+				<button class="btn btn-outline text-label" type="button">Show more</button>
+			</div>
+		</div>
+	</section>
+</Page>

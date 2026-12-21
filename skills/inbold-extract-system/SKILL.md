@@ -68,7 +68,7 @@ This skill reads the core pages a designer drew and writes the project's system:
 
 - Fill `DESIGN.md` > Layout > The frame, the spacing exceptions (`SP-n`), and From a wireframe to a page.
 
-- Responsive: write a line per pattern only for what a mobile frame draws, tagged `Designed`. Leave the rest to `inbold-derive-responsive`.
+- Responsive: on each pattern, a Responsive line only for what a mobile frame draws, tagged `Designed`. Leave the rest to `inbold-derive-responsive`.
 
 - Done when every section of every core page names a pattern.
 

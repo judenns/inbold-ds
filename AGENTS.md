@@ -81,7 +81,9 @@ The workflow above, step by step, in `skills/<name>/SKILL.md` (also linked in `.
 
 - `inbold-verify`: sweep (`pnpm sweep <url>`), design comparison, worst-case content, keyboard, Lighthouse, the report. Run before calling any page done.
 
-- Order for a new site: extract-system → build-page (each core page) → derive-responsive → verify. Then new-page → verify for every other page.
+- `inbold-layout-canvas`: folds the layout changes a person made in the layout canvas into the pattern's CSS and `DESIGN.md`, then clears them.
+
+- Order for a new site: extract-system → build-page (each core page) → derive-responsive → verify. Then new-page → verify for every other page. Layout changes made in the canvas → layout-canvas → verify.
 
 ## Design fidelity
 
@@ -124,6 +126,8 @@ The workflow above, step by step, in `skills/<name>/SKILL.md` (also linked in `.
 ## Layout and grid
 
 - MUST: Every section's content sits in one container class (margins, max content width); columns in one grid class. Values in `DESIGN.md`.
+
+- MUST: Every pattern's root carries `data-pattern="P-NAME"`, the name `DESIGN.md` gives it. The layout canvas and the agents find patterns by it.
 
 - MUST: Every part starts on a column and ends on one, at every breakpoint.
 

@@ -1,0 +1,42 @@
+// Interface icons for the canvas: one set, 24 grid, 1.5px stroke at any size, currentColor.
+const P = {
+	phone: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+	tablet: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/>',
+	tabletWide: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M18 11v2"/>',
+	laptop: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+	desktop: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>',
+	wide: '<rect x="2" y="5" width="20" height="11" rx="1.5"/><path d="M12 16v3M7 19h10"/>',
+	cursor: '<path d="M5.5 4l12.5 6-5.4 1.6L11 17z"/>',
+	play: '<path d="M8 5.5v13l10-6.5z"/>',
+	component: '<path d="M12 3.5l8.5 8.5-8.5 8.5L3.5 12z"/>',
+	grid: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/>',
+	cols: '<rect x="4" y="5" width="6" height="14" rx="1.5"/><rect x="14" y="5" width="6" height="14" rx="1.5"/>',
+	rows: '<rect x="5" y="4" width="14" height="6" rx="1.5"/><rect x="5" y="14" width="14" height="6" rx="1.5"/>',
+	box: '<rect x="5" y="5" width="14" height="14" rx="2"/>',
+	arrowRight: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+	arrowDown: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+	alignStart: '<path d="M4 4h16"/><rect x="6" y="7" width="4" height="11" rx="1"/><rect x="14" y="7" width="4" height="6" rx="1"/>',
+	alignCenter: '<path d="M3 12h3M10 12h4M18 12h3"/><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="8" width="4" height="8" rx="1"/>',
+	alignEnd: '<path d="M4 20h16"/><rect x="6" y="6" width="4" height="11" rx="1"/><rect x="14" y="11" width="4" height="6" rx="1"/>',
+	alignStretch: '<path d="M4 4h16M4 20h16"/><rect x="6" y="7" width="4" height="10" rx="1"/><rect x="14" y="7" width="4" height="10" rx="1"/>',
+	alignBaseline: '<path d="M3 14h18"/><path d="M6 14V7h4v7M14 14v-4h4v4"/>',
+	justifyStart: '<path d="M4 4v16"/><rect x="7" y="8" width="4" height="8" rx="1"/><rect x="13" y="8" width="4" height="8" rx="1"/>',
+	justifyCenter: '<path d="M12 3v3M12 18v3"/><rect x="5" y="8" width="5" height="8" rx="1"/><rect x="14" y="8" width="5" height="8" rx="1"/>',
+	justifyEnd: '<path d="M20 4v16"/><rect x="7" y="8" width="4" height="8" rx="1"/><rect x="13" y="8" width="4" height="8" rx="1"/>',
+	justifyBetween: '<path d="M4 4v16M20 4v16"/><rect x="7" y="8" width="3" height="8" rx="1"/><rect x="14" y="8" width="3" height="8" rx="1"/>',
+	eye: '<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.5"/>',
+	eyeOff: '<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><path d="M4 4l16 16"/>',
+	locate: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+	trash: '<path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5"/>',
+	undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-2"/>',
+	warn: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+	chevron: '<path d="M7 10l5 5 5-5"/>',
+	minus: '<path d="M7 12h10"/>',
+	plus: '<path d="M12 7v10M7 12h10"/>',
+	close: '<path d="M8 8l8 8M16 8l-8 8"/>',
+	up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+}
+
+/** An inline SVG icon, hidden from assistive tech (the control it sits in carries the name). */
+export const icon = (name, size = 16) =>
+	`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name]}</svg>`
