@@ -67,6 +67,22 @@ Guideline for building websites at inbold. Load it before building a page from a
 
 - MUST: When corrected on something no rule covers, or when you make the same mistake twice, add the rule to `DESIGN.md` (Decisions) in the same change and say so in the reply.
 
+## Skills
+
+The workflow above, step by step, in `skills/<name>/SKILL.md` (also linked in `.claude/skills/`). A tool that does not load skills reads the file before the task.
+
+- `inbold-extract-system`: core pages (Figma) → the project's `DESIGN.md`, `tokens.css` and patterns. Run first on a new site.
+
+- `inbold-build-page`: a designed page → code, faithful to the design (modes A and B).
+
+- `inbold-derive-responsive`: the breakpoints the design does not draw, recorded in `DESIGN.md` as `Derived` or `Needs decision`.
+
+- `inbold-new-page`: a wireframe, content doc or brief → a page from the approved patterns (mode C).
+
+- `inbold-verify`: sweep (`pnpm sweep <url>`), design comparison, worst-case content, keyboard, Lighthouse, the report. Run before calling any page done.
+
+- Order for a new site: extract-system → build-page (each core page) → derive-responsive → verify. Then new-page → verify for every other page.
+
 ## Design fidelity
 
 ### Reading a design

@@ -33,3 +33,6 @@ Thumbs.db
 
 # Claude Code (project skills in .claude/skills stay in git)
 .claude/settings.local.json
+
+# Verify screenshots and Lighthouse reports
+.verify

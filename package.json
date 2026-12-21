@@ -8,6 +8,10 @@
 		"build": "node scripts/run.mjs build",
 		"preview": "node scripts/run.mjs preview",
 		"check": "pnpm --recursive --parallel run check",
-		"format": "pnpm --recursive --parallel run format"
+		"format": "pnpm --recursive --parallel run format",
+		"sweep": "node skills/inbold-verify/sweep.mjs"
+	},
+	"devDependencies": {
+		"playwright-core": "^1.66.1"
 	}
 }

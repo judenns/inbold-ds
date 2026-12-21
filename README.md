@@ -16,6 +16,19 @@ inbold's guideline for building websites, and the sites built from it.
 - `pnpm preview <name>`: preview a project's build
 - `pnpm check`: format check and lint, every project
 - `pnpm format`: format every project
+- `pnpm sweep <url> [--paths /,/about] [--long]`: screenshot a running page at every width in headless Chrome and report sideways overflow (screenshots in `.verify/`)
+
+## Skills
+
+In `skills/`, linked into `.claude/skills/` so Claude Code finds them in this repo:
+
+- `inbold-extract-system`: core pages (Figma) → the project's `DESIGN.md`, `tokens.css` and patterns
+- `inbold-build-page`: a designed page → code, faithful to the design
+- `inbold-derive-responsive`: the breakpoints the design does not draw, recorded in `DESIGN.md` as `Derived`
+- `inbold-new-page`: a wireframe or content doc → a page from the approved patterns
+- `inbold-verify`: sweep, design comparison, worst-case content, Lighthouse, report
+
+Order for a new site: extract-system → build-page (each core page) → derive-responsive → verify; then new-page → verify for every other page.
 
 `pnpm create` is pnpm's own command (it runs a `create-*` package), so the scaffold command is `pnpm new`.
 
