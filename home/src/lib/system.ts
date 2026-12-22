@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { projectPath } from '@/lib/projects'
 
 /** One look of a part, where it is used: the page, and which match on it. */
-export interface Example {
+interface Example {
 	page: string
 	nth: number
 	/** The other pages with one that looks the same */

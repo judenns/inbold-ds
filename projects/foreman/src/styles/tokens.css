@@ -14,6 +14,5 @@
 	--font-sans: 'Switzer', Arial, Helvetica, sans-serif;
 	--bg-white: #fff; /* DESIGN.md's name; staging writes the value */
 	--txt-on-brand: var(--txt-white);
-	--txt-muted: var(--txt-light);
 	--header-h: 84px;
 }

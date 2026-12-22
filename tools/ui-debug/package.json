@@ -4,7 +4,10 @@
 	"type": "module",
 	"version": "0.0.1",
 	"exports": {
-		".": "./index.mjs",
+		".": {
+			"types": "./index.d.mts",
+			"default": "./index.mjs"
+		},
 		"./board.astro": "./board.astro",
 		"./devices": "./lib/devices.mjs",
 		"./icons": {

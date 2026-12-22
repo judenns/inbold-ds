@@ -741,7 +741,7 @@ a {
 } /* an eyebrow: black, as every eyebrow */
 
 /* ---------- media: a photo in the part's ratio (3:2 unless .r-16-9), a hairline so a light photo keeps its edge on a
-   light band; .mock is its grey stand-in until the photo comes ---------- */
+   light band ---------- */
 .photo {
 	display: block;
 	width: 100%;
@@ -767,10 +767,6 @@ a {
 		aspect-ratio: 3 / 2;
 	}
 }
-.photo.mock {
-	background-color: var(--bg-highlight);
-	outline: 0;
-}
 .tile-media,
 .case-card-media,
 a:has(> .photo) {
@@ -788,9 +784,6 @@ a:has(> .photo) {
 a:has(> .photo) > .photo {
 	transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.band .photo.mock {
-	background-color: var(--bg-default);
-} /* on a band (itself --bg-highlight) it takes the page's colour, as a card does */
 
 /* ---------- card: the page's colour (--bg-default) on a band, its action at the foot ---------- */
 .card {

@@ -1,4 +1,4 @@
-/* The staging site's site.css (built from its src/site.css), copied as it is but for the font files (fonts.css). */
+/* The staging site's site.css (built from its src/site.css), without the font files (fonts.css) and the rules no page here uses. */
 /* Foreman Capital – site.css: ONLY what base.css (the designer's stylesheet, loaded first, never edited) does not have.
    The designer's three approved pages (Home, Portfolio, Case) need nothing from this file: they are built from base.css alone.
    Everything here is on base.css's tokens and follows its rules: mobile first, hover only
@@ -8,7 +8,7 @@
    1. Font files and the font fallback
    2. Small helpers for the other pages (a column of blocks 40 apart)
    3. Nav: the current section on a CMS item page, the current page in the menu
-   4. Kept as they were (Known gaps, "keep current design"): contact cards, team grid, team member page, back link
+   4. Kept as they were (Known gaps, "keep current design"): team grid, team member page, back link
    5. Contact dialog (the nav's Contact)
    6. ESG page (Figma "ESG"): the full-width photo, the SFDR split, the document rows
    7. Language dropdown (our own: replaces base.css's popover and anchor positioning, which iOS Safari misplaced)
@@ -30,130 +30,24 @@
 }
 
 /* ---------- 3. Nav ---------- */
-/* a CMS item page (a company, a team member) underlines its section in the bar. In Webflow the current link gets the class
-   w--current (Webflow adds it itself); it takes the same underline as base.css's aria-current="page" */
-.nav-link:is(.is-section, .w--current) {
+/* a CMS item page (a company, a team member) underlines its section in the bar, as base.css's aria-current="page" */
+.nav-link.is-section {
 	background-size: 100% 2px;
 }
 /* the menu (below desktop): the current page underlined, so it is not shown by position alone */
-.nav-menu-links a:is([aria-current='page'], .is-section, .w--current) {
+.nav-menu-links a:is([aria-current='page'], .is-section) {
 	text-decoration: underline;
 	text-decoration-thickness: 2px;
 	text-underline-offset: 6px;
 }
 
 /* ---------- 4. Kept as they were (Known gaps) ---------- */
-/* contact cards (Investors, "Who to call"): photo and details; on hover a red fill and white text */
-.ct-card {
-	position: relative;
-	isolation: isolate;
-	display: flex;
-	align-items: flex-start;
-	gap: 20px;
-	padding: 20px;
-	overflow: hidden;
-	border: 1px solid var(--bd-default);
-	color: var(--txt-strong);
-	background-color: var(--bg-default);
-	transition: border-color 312ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.ct-card::before {
-	content: '';
-	position: absolute;
-	inset-block: 0;
-	inset-inline-start: 0;
-	z-index: -1;
-	width: 72px;
-	background-color: var(--bg-brand);
-	opacity: 0;
-	transition:
-		width 312ms cubic-bezier(0.22, 1, 0.36, 1),
-		opacity 312ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.ct-photo {
-	flex: 0 0 38%;
-	width: 38%;
-	aspect-ratio: 223 / 319;
-	object-fit: cover;
-	outline: 1px solid rgb(0 0 0 / 0.1);
-	outline-offset: -1px;
-}
-.ct-body {
-	display: grid;
-	gap: 20px;
-	min-width: 0;
-	padding-block-end: 48px;
-}
-.ct-name {
-	color: var(--txt-brand);
-}
-.ct-meta {
-	display: grid;
-	gap: 12px;
-	color: var(--txt-default);
-}
-.ct-meta b {
-	display: block;
-	font-weight: 500;
-	color: var(--txt-strong);
-}
+/* a person's Email and LinkedIn, 16 apart */
 .ct-links {
 	display: flex;
 	gap: 16px;
 	color: var(--txt-brand);
-}
-.ct-corner {
-	position: absolute;
-	inset-inline-end: 0;
-	inset-block-end: 0;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 48px;
-	height: 48px;
-	border-block-start: 1px solid var(--bd-default);
-	border-inline-start: 1px solid var(--bd-default);
-	color: var(--txt-brand);
-}
-.ct-corner .icon {
-	transform: rotate(-45deg);
-	transition: transform 312ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.ct-name,
-.ct-meta,
-.ct-meta b,
-.ct-links,
-.ct-corner {
 	transition: color 312ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-@media (min-width: 80rem) {
-	.ct-card {
-		gap: clamp(20px, -40px + 4.6875vw, 36px);
-		padding: 32px 24px;
-	}
-	.ct-photo {
-		flex-basis: 41%;
-		width: 41%;
-	}
-}
-@media (hover: hover) and (min-width: 80rem) {
-	.ct-card:hover {
-		border-color: var(--bd-brand);
-	}
-	.ct-card:hover::before {
-		width: 100%;
-		opacity: 1;
-	}
-	.ct-card:hover .ct-name,
-	.ct-card:hover .ct-meta,
-	.ct-card:hover .ct-meta b,
-	.ct-card:hover .ct-links,
-	.ct-card:hover .ct-corner {
-		color: var(--txt-white);
-	}
-	.ct-card:hover .ct-corner .icon {
-		transform: none;
-	}
 }
 
 /* team grid (Team, Figma 2026-12-18): 4:5 photos, four a row on desktop (20 apart, rows 100 apart), one on a phone (60 apart);
