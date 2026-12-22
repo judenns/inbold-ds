@@ -1,0 +1,25 @@
+---
+// The device switch, in icons: a preview's width (scripts/preview.ts), or the sizes the type table shows (scripts/type.ts).
+import { icon } from '@inbold/ui-debug/icons'
+
+const DEVICES = [
+	{ id: 'mobile', label: 'Mobile', glyph: 'phone', width: 375, ranges: 'mobile' },
+	{ id: 'tablet', label: 'Tablet', glyph: 'tablet', width: 834, ranges: 'tablet tablet-wide' },
+	{ id: 'desktop', label: 'Desktop', glyph: 'desktop', width: 1440, ranges: 'desktop' },
+] as const
+/** The one shown as chosen before the script runs */
+const { chosen } = Astro.props as { chosen?: string }
+---
+
+<div class="seg" role="group" aria-label="Device">
+	{DEVICES.map((d) => <button
+		type="button"
+		data-device={d.id}
+		data-width={d.width}
+		data-ranges={d.ranges}
+		aria-label={d.label}
+		aria-pressed={String(d.id === chosen) as 'true' | 'false'}
+		title={d.label}
+		set:html={icon(d.glyph, 18)}
+	/>)}
+</div>

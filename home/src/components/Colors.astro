@@ -1,0 +1,31 @@
+---
+// A group of colours, a line each: the token to copy, the primitive it points at, then its hex.
+import Copy from '@/components/Copy.astro'
+
+interface Props {
+	label: string
+	rows: {
+		name: string
+		copy: string
+		primitive?: string
+		hex: string
+	}[]
+}
+const { label, rows } = Astro.props
+---
+
+<section class="colors">
+	<div class="colors-head">
+		<h2>{label}</h2>
+		<span aria-hidden="true">Primitive</span>
+		<span aria-hidden="true">Hex</span>
+	</div>
+	<ul>
+		{rows.map(({ name, copy, primitive, hex }) => <li>
+			<span class="swatch" style={{ background: hex }} />
+			<Copy text={copy} class="token" label={`${name}, copy ${copy}`}>{name}</Copy>
+			<span class="primitive"><span class="sr">Primitive: </span>{primitive ?? '–'}</span>
+			<span class="hex"><span class="sr">Hex: </span>{hex}</span>
+		</li>)}
+	</ul>
+</section>

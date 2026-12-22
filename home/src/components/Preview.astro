@@ -1,68 +1,52 @@
 ---
-// One part of the project, live from its dev server, centred on a canvas in a window mockup (scripts/preview.ts).
-// Either edge resizes it from the middle; the blue line measures it, and its number is a field.
+// One part of the project, live from its dev server, on a canvas (scripts/preview.ts): every look it has, one under the
+// other, each in a window. A family (the buttons) shows each of its parts instead.
+// Either edge resizes them all from the middle; the blue line measures them, and its number is a field.
+import Devices from '@/components/Devices.astro'
 import type { Part } from '@/lib/system'
 
 interface Props {
 	part: Part
 	server: string
+	/** DESIGN.md's colours, by token: the part shows in them */
+	colors: [string, string][]
 }
-const { part, server } = Astro.props
+const { part, server, colors } = Astro.props
 
-const src = (page: string, nth: number) => {
+const src = (part: Part, page: string, nth: number) => {
 	const query = new URLSearchParams({ 'ui-only': part.selector, 'ui-nth': String(nth) })
 	if (part.small) query.set('ui-centre', '')
+	// A hero is the first thing a visitor sees: shown as that first view, a window tall
+	if (part.name.startsWith('P-HERO')) query.set('ui-first', '')
+	for (const [token, value] of colors) query.append('ui-token', `--${token}:${value}`)
 	return `${server}${page}?${query}`
 }
-const examples = part.examples.map(({ page, nth }) => {
-	const twins = part.examples.filter((e) => e.page === page).length
-	const name = page === '/' ? 'Home' : page
-	const label = twins > 1 ? `${name} (${nth + 1} of ${twins})` : name
-	return { src: src(page, nth), label }
-})
-const presets = [
-	{ label: 'Mobile', width: 375, ranges: 'mobile' },
-	{ label: 'Tablet', width: 834, ranges: 'tablet tablet-wide' },
-	{ label: 'Desktop', width: 1440, ranges: 'desktop' },
-]
+const pageName = (page: string) => (page === '/' ? 'Home' : page)
+// The second on its page, the third
+const place = (page: string, nth: number) =>
+	nth ? `${pageName(page)} (${nth + 1})` : pageName(page)
+const views = (part.variants ?? [part])
+	.flatMap((p) => p.examples.map((e) => ({ part: p, ...e })))
+	.map((u, i) => ({
+		id: `view-${i}`,
+		// In a family, the part's own name first
+		label: part.variants ? `${u.part.label}, ${place(u.page, u.nth)}` : place(u.page, u.nth),
+		name: u.part.name,
+		also: u.also.map(pageName).join(', '),
+		page: place(u.page, u.nth),
+		src: src(u.part, u.page, u.nth),
+	}))
 ---
 
 <section
 	class="preview"
-	data-name={part.name}
-	data-example={examples[0].label}
 	data-small={part.small ? '' : undefined}
+	data-short={part.small && views.length < 3 ? '' : undefined}
 	aria-label="Preview"
 >
 	<div class="bar">
-		<div class="seg" role="group" aria-label="Device">
-			{presets.map(({ label, width, ranges }) => <button
-				type="button"
-				data-width={width}
-				data-ranges={ranges}
-				aria-pressed="false"
-			>
-				{label}
-			</button>)}
-		</div>
+		<Devices />
 		<span class="scale" id="scale"></span>
-		<div class="bar-end">
-			{examples.length > 1 && <label class="pick">
-				<span class="sr">Example</span>
-				<select id="example" name="example" autocomplete="off">
-					{examples.map((e) => <option value={e.src}>
-						{e.label}
-					</option>)}
-				</select>
-				<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
-					<path d="M7 10l5 5 5-5" />
-				</svg>
-			</label>}
-			<button type="button" class="copy" id="reference" data-copy="">
-				<span class="copy-label">Copy reference</span>
-				<span class="copy-done" aria-hidden="true">Copied</span>
-			</button>
-		</div>
 	</div>
 
 	<div class="stage" id="stage">
@@ -82,12 +66,15 @@ const presets = [
 				</label>
 			</div>
 			<div class="shell">
-				<div class="screen" id="screen">
-					<iframe
-						id="view"
-						title={`${part.name}, live from the project`}
-						src={examples[0].src}
-					></iframe>
+				<div class="windows" id="windows">
+					{views.map((v) => <div class="view">
+						<div class="view-head">
+							<h2>{v.label} {v.also && <span>Same on {v.also}</span>}</h2>
+						</div>
+						<div class="screen">
+							<iframe id={v.id} title={`${v.name}, ${v.page}, live from the project`} src={v.src} />
+						</div>
+					</div>)}
 				</div>
 				<div class="handle" data-side="-1" aria-hidden="true"><span class="grip"></span></div>
 				<div
@@ -98,7 +85,7 @@ const presets = [
 					tabindex="0"
 					aria-orientation="vertical"
 					aria-label="Preview width"
-					aria-controls="view"
+					aria-controls={views.map((v) => v.id).join(' ')}
 					aria-valuemin="375"
 					aria-valuemax="1920"
 					aria-valuenow="1440"

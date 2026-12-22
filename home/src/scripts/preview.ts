@@ -17,12 +17,22 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const root = document.querySelector<HTMLElement>('.preview')!
 const stage = $('stage')
 const frame = $('frame')
-const view = $<HTMLIFrameElement>('view')
-const screen = $('screen')
+/** The windows, one for each look of the part */
+const views = [...document.querySelectorAll<HTMLElement>('.view')].map((box) => ({
+	box,
+	screen: box.querySelector<HTMLElement>('.screen')!,
+	frame: box.querySelector('iframe')!,
+	height: 0,
+	/** A hero: as tall as the device's window, whatever it holds */
+	first: false,
+	/** It has said what it holds */
+	ready: false,
+	missing: false,
+}))
+const windows = $('windows')
 const handle = $('handle')
 const handles = [...root.querySelectorAll<HTMLElement>('.handle')]
 const field = $<HTMLInputElement>('width')
-const example = document.querySelector<HTMLSelectElement>('#example')
 const presets = [...root.querySelectorAll<HTMLButtonElement>('.seg button')]
 const small = 'small' in root.dataset
 
@@ -33,8 +43,16 @@ const stored = Number(
 )
 const phone = matchMedia('(max-width: 47.99rem)')
 let width = stored ? clamp(stored) : phone.matches ? MIN : small ? SMALL : DESKTOP
-let height = small ? 240 : 800
+for (const v of views) v.height = small ? 240 : 800
 let scale = 1
+
+/** The window's height at a width: a phone, a tablet held upright, then a laptop growing to 1080 at 1920. */
+function windowHeight() {
+	const range = rangeOf(width)
+	if (range === 'mobile') return 844
+	if (range === 'tablet') return 1024
+	return Math.max(800, Math.round((width * 9) / 16))
+}
 
 function draw() {
 	// On a phone there are no edges to drag: each width fits the screen on its own
@@ -42,11 +60,14 @@ function draw() {
 	const room = stage.clientWidth - 2 * parseFloat(getComputedStyle(stage).paddingLeft)
 	scale = Math.min(1, room / base)
 
-	screen.style.width = `${width * scale}px`
-	screen.style.height = `${height * scale}px`
-	view.style.width = `${width}px`
-	view.style.height = `${height}px`
-	view.style.transform = `scale(${scale})`
+	windows.style.width = `${width * scale}px`
+	for (const v of views) {
+		if (v.first) v.height = windowHeight()
+		v.screen.style.height = `${v.height * scale}px`
+		v.frame.style.width = `${width}px`
+		v.frame.style.height = `${v.height}px`
+		v.frame.style.transform = `scale(${scale})`
+	}
 
 	const range = rangeOf(width)
 	for (const b of presets)
@@ -56,8 +77,6 @@ function draw() {
 	handle.setAttribute('aria-valuemax', String(MAX))
 	handle.setAttribute('aria-valuenow', String(width))
 	handle.setAttribute('aria-valuetext', `${width} pixels, ${RANGES[range]}`)
-	const page = example?.selectedOptions[0].text.trim() ?? root.dataset.example
-	$('reference').dataset.copy = `${root.dataset.name} at ${width}, ${page}`
 }
 
 function save() {
@@ -168,34 +187,35 @@ handle.addEventListener('keydown', (e) => {
 	resize(to)
 })
 
-// ---------- the page in the frame ----------
-// The frame shows only once the page says it holds the part alone (tools/ui-debug/preview.js): never the whole page
-let waiting = 0
-function wait() {
-	clearTimeout(waiting)
-	frame.setAttribute('data-waiting', '')
-	waiting = window.setTimeout(() => {
-		frame.hidden = true
-		$('stale').hidden = false
-	}, 4000)
-}
-wait()
-example?.addEventListener('change', () => {
-	wait()
-	// replace: Back leaves the page, never the example
-	view.contentWindow!.location.replace(example.value)
-	draw()
-})
-addEventListener('message', (e) => {
-	if (e.source !== view.contentWindow || e.data?.type !== 'ui-preview') return
-	clearTimeout(waiting)
+// ---------- the pages in the windows ----------
+// They show only once each page says it holds the part alone (tools/ui-debug/preview.js): never the whole page, and nothing
+// moves as the next one arrives. After 4s, those that answered show; if none did, the server is the problem
+const show = () => {
+	const ready = views.filter((v) => v.ready)
+	const none = ready.length > 0 && ready.every((v) => v.missing)
+	for (const v of views) v.box.hidden = !v.ready || v.missing
+	$('stale').hidden = ready.length > 0
+	$('missing').hidden = !none
+	frame.hidden = !ready.length || none
 	frame.removeAttribute('data-waiting')
-	$('stale').hidden = true
-	$('missing').hidden = !e.data.missing
-	frame.hidden = Boolean(e.data.missing)
-	if (e.data.height) height = e.data.height
+}
+let late = false
+const waiting = window.setTimeout(() => {
+	late = true
+	show()
+}, 4000)
+addEventListener('message', (e) => {
+	const from = views.find((v) => v.frame.contentWindow === e.source)
+	if (!from || e.data?.type !== 'ui-preview') return
+	from.ready = true
+	from.missing = Boolean(e.data.missing)
+	from.first = Boolean(e.data.first)
+	if (e.data.height) from.height = e.data.height
 	draw()
+	const all = views.every((v) => v.ready)
+	if (all) clearTimeout(waiting)
+	if (all || late) show()
 })
 // It may have reported before this script ran
-view.contentWindow?.postMessage({ type: 'ui-report' }, '*')
+for (const v of views) v.frame.contentWindow?.postMessage({ type: 'ui-report' }, '*')
 new ResizeObserver(draw).observe(stage)

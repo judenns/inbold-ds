@@ -6,6 +6,10 @@
 	"exports": {
 		".": "./index.mjs",
 		"./board.astro": "./board.astro",
-		"./devices": "./lib/devices.mjs"
+		"./devices": "./lib/devices.mjs",
+		"./icons": {
+			"types": "./icons.d.mts",
+			"default": "./icons.js"
+		}
 	}
 }

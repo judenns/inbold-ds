@@ -1,0 +1,36 @@
+---
+// Spaces in a table: the token to copy, then its value on each device.
+import Copy from '@/components/Copy.astro'
+
+export interface Space {
+	name: string
+	copy: string
+	/** Its value on each device: Mobile, Tablet, Desktop, Wide */
+	values: Record<string, string>
+}
+interface Props {
+	label: string
+	spaces: Space[]
+}
+const { label, spaces } = Astro.props
+const columns = ['Mobile', 'Tablet', 'Desktop', 'Wide'].filter((d) =>
+	spaces.some((s) => s.values[d]),
+)
+---
+
+<table aria-label={label}>
+	<thead>
+		<tr>
+			<th scope="col">Token</th>
+			{columns.map((c) => <th scope="col">{c}</th>)}
+		</tr>
+	</thead>
+	<tbody>
+		{spaces.map((r) => <tr>
+			<th scope="row">
+				<Copy text={r.copy} class="token" label={`${r.name}, copy ${r.copy}`}>{r.name}</Copy>
+			</th>
+			{columns.map((c) => <td>{r.values[c] ?? '–'}</td>)}
+		</tr>)}
+	</tbody>
+</table>

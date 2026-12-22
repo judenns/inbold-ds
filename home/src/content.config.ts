@@ -15,8 +15,6 @@ const projects = defineCollection({
 		name: z.string(),
 		colors: z.record(z.string(), z.string()).default({}),
 		typography: z.record(z.string(), z.record(z.string(), value)).default({}),
-		rounded: z.record(z.string(), value).default({}),
-		spacing: z.record(z.string(), value).default({}),
 	}),
 })
 

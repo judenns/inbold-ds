@@ -1,5 +1,5 @@
 ---
-// The design system's frame: a sidebar with the styleguide, the components and the sections, and the page beside it.
+// The design system's frame: a sidebar with the styleguide and the parts by family, and the page beside it.
 import Base from '@/layouts/Base.astro'
 import '@/styles/system.css'
 
@@ -34,8 +34,10 @@ const here = Astro.url.pathname.replace(/\/?$/, '/')
 			<p class="side-title">{project.title}</p>
 		</div>
 		{groups.map(({ label, items }) => <div class="side-group">
-			<h2 id={`nav-${label}`}>{label} <span class="count">{items.length}</span></h2>
-			<ul aria-labelledby={`nav-${label}`}>
+			<h2 id={`nav-${label.replaceAll(' ', '-')}`}>
+				{label} <span class="count">{items.length}</span>
+			</h2>
+			<ul aria-labelledby={`nav-${label.replaceAll(' ', '-')}`}>
 				{items.map((item) => <li>
 					<a href={item.href} aria-current={item.href === here ? 'page' : undefined}>
 						{item.label}

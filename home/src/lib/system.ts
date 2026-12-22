@@ -1,10 +1,12 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { projectPath } from '@/lib/projects'
 
-/** One place a part is used: the page, and which match on it. */
+/** One look of a part, where it is used: the page, and which match on it. */
 export interface Example {
 	page: string
 	nth: number
+	/** The other pages with one that looks the same */
+	also: string[]
 }
 export interface Part {
 	kind: 'sections' | 'components'
@@ -16,6 +18,8 @@ export interface Part {
 	/** A small control, shown centred */
 	small: boolean
 	examples: Example[]
+	/** The parts one page shows together, one under the other (the buttons) */
+	variants?: Part[]
 }
 
 const read = (path: string) => (existsSync(path) ? readFileSync(path, 'utf8') : '')
@@ -34,7 +38,10 @@ function sources(id: string) {
 	}))
 	pages.sort((a, b) => a.page.localeCompare(b.page))
 	// A component (the nav, the footer) is shown on Home
-	return [...pages, ...list('components').map(({ html }) => ({ page: '/', html }))]
+	return [
+		...pages.map((p) => ({ ...p, shared: false })),
+		...list('components').map(({ html }) => ({ page: '/', html, shared: true })),
+	]
 }
 
 /** The essential controls and pieces, in the order the sidebar lists them. Of the rest, only whole sections are listed. */
@@ -44,11 +51,15 @@ const ESSENTIAL = [
 	/^(field|input|select|text ?area|checkbox|radio|switch|toggle)/i,
 	/upload/i,
 	/^(language|tag|badge|tooltip)/i,
-	/^head$/i,
 	/^P-(NAV|HEADER)$/,
 	/^P-FOOTER$/,
-	/^photo$/i,
-	/icon/i,
+]
+/** What a part is commonly called, where DESIGN.md names it by its use. */
+const COMMON: [RegExp, string][] = [
+	[/^language$/i, 'Dropdown'],
+	[/^field$/i, 'Input'],
+	[/^text link$/i, 'Link'],
+	[/^P-(NAV|HEADER)$/, 'Navigation'],
 ]
 const rank = (name: string) =>
 	name.startsWith('P-') && !/^P-(NAV|HEADER|FOOTER)$/.test(name)
@@ -64,6 +75,74 @@ function classesOf(name: string, rule: string) {
 		const classes = value.split(' ').filter((c) => c && !c.startsWith('text-'))
 		if (classes.some((c) => c.split('-').some((w) => words.includes(w)))) return classes
 	}
+}
+
+/** A field's other controls, in a shape: a tag and its classes on each line */
+const INSIDE_FIELD = /^\w+ (.* )?(select|upload)( |$)/m
+
+const slugOf = (label: string) => label.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-')
+
+const VOID = /^(area|br|col|embed|hr|img|input|source|track|wbr)$/
+
+/** An element's markup, from its opening tag to its own closing one (the formatter may break a line inside it). */
+function markupOf(html: string, at: number) {
+	const tag = html.slice(at).match(/^<(\w+)/)![1]
+	let depth = 0
+	for (const m of html.slice(at).matchAll(new RegExp(`<${tag}\\b[^>]*>|</${tag}\\s*>`, 'g'))) {
+		if (m[0].startsWith('</')) depth--
+		else if (!VOID.test(tag) && !m[0].endsWith('/>')) depth++
+		if (depth <= 0) return html.slice(at, at + m.index + m[0].length)
+	}
+	return html.slice(at)
+}
+
+/** What an element is made of: its tags with what changes their look, in order, without the text. Two with one shape look
+ * the same. A tag repeated in a row (a select's options) counts once. */
+function shapeOf(html: string, at: number) {
+	return [...markupOf(html, at).matchAll(/<(\w+)\b([^>]*)/g)]
+		.map(([, name, attributes]) => {
+			const look = [...attributes.matchAll(/\s([\w-]+)(?:="([^"]*)")?/g)]
+				.filter(
+					([pair, key]) =>
+						/^(style|disabled|checked|aria-(current|disabled|invalid|expanded|pressed))$/.test(
+							key,
+						) ||
+						// A text field looks the same whatever it asks for
+						(key === 'type' &&
+							name === 'input' &&
+							!/="(text|email|tel|url|search|password|number)"/.test(pair)) ||
+						(key.startsWith('data-') && key !== 'data-pattern'),
+				)
+				.map(([, key, value]) => `${key}=${value ?? ''}`)
+				.sort()
+			return [name, attributes.match(/\sclass="([^"]*)"/)?.[1] ?? '', ...look].join(' ')
+		})
+		.filter((line, i, all) => line !== all[i - 1])
+		.join('\n')
+}
+
+/** A control's shape: its own classes and state, and the fields in it. The tag it is written with, its text's role and what
+ * it holds (an arrow or none) are uses of one component. */
+function controlShapeOf(html: string, at: number) {
+	const [own, ...inside] = shapeOf(html, at).split('\n')
+	const look = own.split(' ').slice(1)
+	return [
+		look.filter((c) => !c.startsWith('text-')).join(' '),
+		...inside.filter((line) => /^(input|textarea|select) /.test(line)),
+	].join('\n')
+}
+
+/** One use of each shape, with the other pages that have it. */
+function kindsOf(uses: (Omit<Example, 'also'> & { shape: string })[]): Example[] {
+	const kinds = new Map<string, Example>()
+	for (const { page, nth, shape } of uses) {
+		// Two component files on the same page give the same address: once is enough
+		if ([...kinds.values()].some((k) => k.page === page && k.nth === nth)) continue
+		const kind = kinds.get(shape)
+		if (!kind) kinds.set(shape, { page, nth, also: [] })
+		else if (page !== kind.page && !kind.also.includes(page)) kind.also.push(page)
+	}
+	return [...kinds.values()]
 }
 
 /** The parts DESIGN.md lists under Components (or Patterns) that the project's pages use: the essential controls, and
@@ -90,37 +169,42 @@ export function partsOf(id: string): Part[] {
 		const kind = rank(name) < 0 ? 'sections' : 'components'
 		if (!isPattern && (!classes || kind === 'sections')) continue
 
+		const isField = /^field$/i.test(name)
 		const tag = kind === 'sections' ? 'section' : ''
-		const selector = isPattern ? `${tag}[data-pattern="${name}"]` : `.${classes!.join('.')}`
+		const selector = isPattern
+			? `${tag}[data-pattern="${name}"]`
+			: `.${classes!.join('.')}${isField ? ':not(:has(.select, .upload))' : ''}`
 		const opening = new RegExp(`<${tag || '\\w+'}\\b[^>]*\\sdata-pattern="${name}"`, 'g')
-		const uses = files.flatMap(({ page, html }) => {
-			const count = isPattern
-				? [...html.matchAll(opening)].length
-				: [...html.matchAll(/class="([^"]*)"/g)].filter(([, value]) =>
+		const uses = files.flatMap(({ page, html, shared }) => {
+			const found = isPattern
+				? [...html.matchAll(opening)]
+				: [...html.matchAll(/<\w+\b[^>]*?\sclass="([^"]*)"/g)].filter(([, value]) =>
 						classes!.every((c) => value.split(/\s+/).includes(c)),
-					).length
-			// Every use of a pattern; one of a control on each page
-			return Array.from({ length: isPattern ? count : Math.min(count, 1) }, (_, nth) => ({
+					)
+			// A field around a select or an upload is that control, not an input
+			const all = isField ? found.filter((m) => !INSIDE_FIELD.test(shapeOf(html, m.index))) : found
+			// Where the nav's or the footer's come among the page's own is not known: their first stands for them
+			const own = shared && !isPattern ? all.slice(0, 1) : all
+			return own.map((m, nth) => ({
 				page,
 				nth,
+				shape: (isPattern ? shapeOf : controlShapeOf)(html, m.index),
 			}))
 		})
-		// Two component files on the same page give the same address: once is enough
-		const examples = uses.filter(
-			(u, i) => uses.findIndex((o) => o.page === u.page && o.nth === u.nth) === i,
-		)
+		const examples = kindsOf(uses)
 		if (!examples.length) continue
 
 		const words = isPattern ? name.slice(2).replaceAll('-', ' ').toLowerCase() : name
-		const label =
-			name === 'Head'
-				? 'Section head'
-				: (words[0].toUpperCase() + words.slice(1)).replace(/\bcta\b/i, 'CTA')
+		const common =
+			COMMON.find(([test]) => test.test(name))?.[1] ??
+			(words[0].toUpperCase() + words.slice(1)).replace(/\bcta\b/i, 'CTA')
+		// Two parts with one common name (Language and Dropdown): the second keeps DESIGN.md's
+		const label = parts.some((p) => p.kind === kind && p.label === common) ? name : common
 		parts.push({
 			kind,
 			name,
 			label,
-			slug: words.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-'),
+			slug: slugOf(label),
 			selector,
 			small: !isPattern,
 			examples,
@@ -136,7 +220,15 @@ export function partsOf(id: string): Part[] {
 			slug: 'select',
 			selector: '.field:has(.select)',
 			small: true,
-			examples: selects.map(({ page }) => ({ page, nth: 0 })),
+			examples: kindsOf(
+				selects.flatMap(({ page, html }) =>
+					[...html.matchAll(/<\w+\b[^>]*?\sclass="select[ "]/g)].map((m, nth) => ({
+						page,
+						nth,
+						shape: shapeOf(html, m.index),
+					})),
+				),
+			),
 		})
 
 	// Two entries for one element: the shorter name is the element's own
@@ -146,7 +238,75 @@ export function partsOf(id: string): Part[] {
 	)
 	const components = own.filter((p) => p.kind === 'components')
 	components.sort((a, b) => rank(a.name) - rank(b.name))
-	return [...components, ...own.filter((p) => p.kind === 'sections')]
+	return [
+		...together(components, /button/i, 'Buttons'),
+		...own.filter((p) => p.kind === 'sections'),
+	]
+}
+
+/** The parts of one family as one, where the first of them was. */
+function together(parts: Part[], family: RegExp, label: string): Part[] {
+	const variants = parts.filter((p) => family.test(p.name))
+	if (variants.length < 2) return parts
+	const one: Part = {
+		...variants[0],
+		name: variants.map((v) => v.name).join(', '),
+		label,
+		slug: label.toLowerCase(),
+		variants,
+	}
+	return parts.flatMap((p) => (p === variants[0] ? [one] : variants.includes(p) ? [] : [p]))
+}
+
+/** What belongs together in the sidebar, by the parts' labels: small controls first, then a page from its top to its end.
+ * Inside a family, parts are in the order of its patterns. */
+const FAMILIES: [string, RegExp[]][] = [
+	['Actions', [/^button/i, /^link$/i]],
+	[
+		'Forms',
+		[
+			/^input/i,
+			/^text ?area/i,
+			/^select/i,
+			/^(checkbox|radio|switch|toggle)/i,
+			/upload/i,
+			/form$/i,
+		],
+	],
+	['Navigation', [/^navigation/i, /^dropdown/i, /^footer/i]],
+	['Heroes', [/^hero home/i, /^hero/i]],
+	[
+		'Text and media',
+		[/^centred head/i, /^split head/i, /^split/i, /^narrow/i, /^story/i, /^quote/i, /^photo/i],
+	],
+	[
+		'Lists',
+		[
+			/^feature/i,
+			/^listing/i,
+			/^tiles/i,
+			/^(value )?cards/i,
+			/^people/i,
+			/^(fund|facts|numbers|downloads|row)/i,
+		],
+	],
+	['Next step', [/^cta/i, /^next steps/i, /^contact/i]],
+]
+export function familiesOf(parts: Part[]) {
+	const place = ({ label }: Part) => {
+		for (const [family, tests] of FAMILIES) {
+			const at = tests.findIndex((t) => t.test(label))
+			if (at >= 0) return { family, at }
+		}
+	}
+	const known = FAMILIES.map(([label]) => ({
+		label,
+		parts: parts
+			.filter((p) => place(p)?.family === label)
+			.sort((a, b) => place(a)!.at - place(b)!.at),
+	}))
+	const rest = parts.filter((p) => !place(p))
+	return [...known, { label: 'Other', parts: rest }].filter((f) => f.parts.length)
 }
 
 /** The first table with these columns under a heading of DESIGN.md, a record per row. */
@@ -173,43 +333,157 @@ function tableOf(id: string, heading: string, needs: string[]) {
 	return { head, rows }
 }
 
-/** Each role's size at the design widths. */
-export function typeSizes(id: string) {
-	const table = tableOf(id, 'Typography', ['Role', 'Desktop'])
-	if (!table) return
-	const widths = ['Mobile', 'Tablet', 'Desktop', 'Wide'].filter((w) => table.head.includes(w))
-	return { widths, sizes: new Map(table.rows.map((r) => [r.Role, widths.map((w) => r[w])])) }
+/** A short paragraph from the project's own pages, to set the text roles in: a few lines, plain text. */
+export function paragraphOf(id: string) {
+	for (const { html } of sources(id))
+		for (const [, inner] of html.matchAll(/<p\b[^>]*>([^<{]+)<\/p\s*>/g)) {
+			const text = inner
+				.replaceAll(/\s+/g, ' ')
+				.trim()
+				.replaceAll('&amp;', '&')
+				.replaceAll(/&(nbsp|#160);/g, '\u00a0')
+			// Not one still to be written: [EUR XXXm]
+			if (text.length >= 120 && text.length <= 240 && !/[[\]]|&\w+;/.test(text)) return text
+		}
 }
 
-/** What each colour is for, by its token's name. */
-export const colorUses = (id: string) =>
-	new Map(
-		tableOf(id, 'Colors', ['Variable', 'Use'])?.rows.map((r) => [
-			r.Variable.replace('--', ''),
-			r.Use,
-		]),
-	)
-
-/** The custom properties the project's CSS declares. */
-export function cssNames(id: string) {
+interface RootBlock {
+	/** The widths it applies at, in px */
+	min: number
+	max: number
+	vars: [string, string][]
+}
+/** The project's CSS without its comments, in the order index.css imports the files. */
+function cssOf(id: string) {
 	const dir = projectPath(id, 'src', 'styles')
-	if (!existsSync(dir)) return new Set<string>()
-	const css = readdirSync(dir, { recursive: true, encoding: 'utf8' })
-		.filter((f) => f.endsWith('.css'))
-		.map((f) => read(`${dir}/${f}`))
+	if (!existsSync(dir)) return ''
+	const files = readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((f) =>
+		f.endsWith('.css'),
+	)
+	const imported = [...read(`${dir}/index.css`).matchAll(/@import\s+['"]\.\/([^'"]+)['"]/g)].map(
+		(m) => m[1],
+	)
+	return [...new Set([...imported, ...files])]
+		.map((f) => read(`${dir}/${f}`).replaceAll(/\/\*[\s\S]*?\*\//g, ''))
 		.join('\n')
-	return new Set([...css.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]))
 }
 
-/** WCAG 2 contrast of two #rrggbb colours. */
-export function contrast(a: string, b: string) {
-	const light = (hex: string) => {
-		const [r, g, bl] = [1, 3, 5].map((i) => {
-			const c = parseInt(hex.slice(i, i + 2), 16) / 255
-			return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+/** The case a role's class sets (.text-label is uppercase): DESIGN.md's format has no field for it. */
+export function caseOf(id: string, name: string) {
+	for (const [, selector, body] of cssOf(id).matchAll(/([^{};]+)\{([^{}]*)\}/g))
+		if (selector.split(',').some((s) => s.trim() === `.text-${name}`)) {
+			const found = body.match(/text-transform\s*:\s*([\w-]+)/)
+			if (found) return found[1]
+		}
+}
+
+/** The :root blocks of the project's CSS. A block inside anything but a width query (reduced motion, print) is left out. */
+function rootBlocks(id: string): RootBlock[] {
+	const css = cssOf(id)
+	const named = new Map(
+		[...css.matchAll(/@custom-media\s+(--[\w-]+)\s+([^;]+);/g)].map((m) => [m[1], m[2]]),
+	)
+	const px = (n: string, unit: string) => Number(n) * (unit === 'px' ? 1 : 16)
+
+	const blocks: RootBlock[] = []
+	const open: string[] = []
+	// Each step: the text before the next brace, then the brace
+	for (const [, text, brace] of css.matchAll(/([^{}]*)([{}])/g)) {
+		if (brace === '{') {
+			open.push(text.slice(text.lastIndexOf(';') + 1).trim())
+			continue
+		}
+		const selector = open.pop()
+		if (selector !== ':root') continue
+		const queries = open
+			.filter((o) => !o.startsWith('@layer'))
+			.map((o) => o.replaceAll(/\((--[\w-]+)\)/g, (all, name) => named.get(name) ?? all))
+		if (queries.some((q) => !/^@media (\((min|max)-width: [\d.]+(px|rem|em)\)( and )?)+$/.test(q)))
+			continue
+		const limits = [...queries.join(' ').matchAll(/(min|max)-width: ([\d.]+)(px|rem|em)/g)]
+		const at = (end: string) => limits.filter((l) => l[1] === end).map((l) => px(l[2], l[3]))
+		blocks.push({
+			min: Math.max(0, ...at('min')),
+			max: Math.min(Infinity, ...at('max')),
+			vars: [...text.matchAll(/(--[\w-]+)\s*:\s*([^;]+)/g)].map((m) => [m[1], m[2].trim()]),
 		})
-		return 0.2126 * r + 0.7152 * g + 0.0722 * bl
 	}
-	const [hi, lo] = [light(a), light(b)].sort((x, y) => y - x)
-	return (hi + 0.05) / (lo + 0.05)
+	return blocks
+}
+
+/** The custom properties the project's CSS sets on :root, each with the value it is first given: the tokens come before what
+ * overrides them (a breakpoint, a wireframe). */
+export function cssVars(id: string) {
+	const vars = new Map<string, string>()
+	for (const block of rootBlocks(id))
+		for (const [name, value] of block.vars) if (!vars.has(name)) vars.set(name, value)
+	return vars
+}
+
+/** A length in px at a window's width: 1rem, or clamp(1rem, 0.5rem + 2vw, 3rem). */
+function pxAt(value: string | undefined, width: number) {
+	if (!value) return
+	const sum = (terms: string) => {
+		let total = 0
+		for (const [, sign, n, unit] of terms.matchAll(/([+-]?)\s*([\d.]+)(rem|px|vw)/g))
+			total +=
+				(sign === '-' ? -1 : 1) * Number(n) * { rem: 16, px: 1, vw: width / 100 }[unit as 'rem']
+		return total
+	}
+	if (/^[\d.]+(rem|px)$/.test(value)) return sum(value)
+	const clamp = value.match(/^clamp\(([^,()]+),([^,()]+),([^,()]+)\)$/)
+	if (!clamp) return
+	const [low, fluid, high] = clamp.slice(1).map(sum)
+	return Math.max(low, Math.min(fluid, high))
+}
+
+/** Each device's widths, from its design width or the start of its range to its end (AGENTS.md). */
+const RANGE = { mobile: [390, 767], tablet: [768, 1279], desktop: [1280, 1920] } as const
+export type Device = keyof typeof RANGE
+export interface TypeRole {
+	/** What the sample is set in, in px: the start of the device's range, or 1920 on desktop */
+	sample: number
+	/** 16px, or 16 → 20px where it is fluid */
+	size: string
+	line: string
+	tracking: string
+}
+
+/** A role on each device, from the project's CSS (--fs-h1, --lh-h1, --ls-h1); DESIGN.md's values where the CSS has none. */
+export function typeOn(
+	id: string,
+	name: string,
+	role: Record<string, string | number>,
+): Record<Device, TypeRole> {
+	const blocks = rootBlocks(id)
+	const varAt = (key: string, width: number) =>
+		blocks
+			.filter((b) => b.min <= width && width <= b.max)
+			.flatMap((b) => b.vars)
+			.findLast(([n]) => n === `--${key}-${name}`)?.[1]
+	const written = tableOf(id, 'Typography', ['Role', 'Desktop'])?.rows.find((r) => r.Role === name)
+	const on = (device: Device): TypeRole => {
+		const [from, to] = RANGE[device]
+		const column = { mobile: 'Mobile', tablet: 'Tablet', desktop: 'Desktop' }[device]
+		const fallback = parseFloat(written?.[column] ?? String(role.fontSize))
+		const start = Math.round(pxAt(varAt('fs', from), from) ?? fallback)
+		const end = Math.round(pxAt(varAt('fs', to), to) ?? fallback)
+		const at = device === 'desktop' ? to : from
+		const tracking = varAt('ls', at) ?? String(role.letterSpacing)
+		return {
+			sample: device === 'desktop' ? end : start,
+			size: start === end ? `${start}px` : `${start} → ${end}px`,
+			line: varAt('lh', at) ?? String(role.lineHeight),
+			tracking: tracking === '0' ? '0em' : tracking,
+		}
+	}
+	return { mobile: on('mobile'), tablet: on('tablet'), desktop: on('desktop') }
+}
+
+/** The primitive a semantic colour points at (brand-700). Pure black and white have no ramp: they go by their name. */
+export function primitiveOf(vars: Map<string, string>, name: string) {
+	const value = vars.get(`--${name}`) ?? ''
+	if (/^#(000|000000)$/.test(value)) return 'black'
+	if (/^#(fff|ffffff)$/i.test(value)) return 'white'
+	return value.match(/^var\(--([\w-]+)\)$/)?.[1]
 }

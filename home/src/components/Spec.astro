@@ -1,70 +1,72 @@
 ---
-// The styleguide's one table: a specimen, the name to copy, then its numbers in columns. Read down to compare.
-import Copy from '@/components/Copy.astro'
+// The type roles: each set in itself, then its numbers on the chosen device (scripts/type.ts).
+import type { Device, TypeRole } from '@/lib/system'
 
-export interface Row {
-	/** What the row shows of itself: text set in a role, a colour, a length or a corner */
-	sample: {
-		text?: string
-		style?: Record<string, string | number>
-		fill?: string
-		bar?: number
-		corner?: string
-		/** In place of a specimen */
-		note?: string
-	}
-	name: string
-	copy: string
-	values: (string | number)[]
-}
 interface Props {
 	label: string
-	/** The heading over the names */
-	names: string
-	columns: string[]
-	rows: Row[]
-	/** A value column's width, in rem */
-	width?: number
-	/** The most value columns of any table on the page: the names line up across them all */
-	most?: number
+	rows: {
+		label: string
+		/** Set in a paragraph instead of its own name */
+		text?: string
+		family: string
+		weight: string | number
+		transform?: string
+		on: Record<Device, TypeRole>
+	}[]
 }
-const { label, names, columns, rows, width = 4.75, most = columns.length } = Astro.props
+const { label, rows } = Astro.props
+const DEVICES: Device[] = ['mobile', 'tablet', 'desktop']
+const COLUMNS = [
+	{ label: 'Size', key: 'size' },
+	{ label: 'Line', key: 'line' },
+	{ label: 'Tracking', key: 'tracking' },
+] as const
 ---
 
-<section
-	class="spec"
-	data-many={columns.length > 3 ? '' : undefined}
-	style={{
-		'--n': columns.length,
-		'--m': Math.min(3, columns.length),
-		'--w': `${width}rem`,
-		'--name': `${8.5 + (most - columns.length) * width}rem`,
-	}}
->
+<section class="spec">
 	<div class="spec-head">
 		<h2>{label}</h2>
 		<div class="spec-columns" aria-hidden="true">
-			<span>{names}</span>
-			{columns.map((c) => <span>{c}</span>)}
+			{COLUMNS.map((c) => <span>{c.label}</span>)}
+			<span>Weight</span>
 		</div>
 	</div>
 	<ul>
-		{rows.map(({ sample, name, copy, values }) => <li data-type={sample.style ? '' : undefined}>
-			{sample.style && <p class="sample" style={sample.style}>{sample.text}</p>}
-			{sample.fill && <div class="color">
-				<span class="color-fill" style={{ background: sample.fill }} />
-				{sample.text && <p>{sample.text}</p>}
-			</div>}
-			{sample.note && <p class="note">{sample.note}</p>}
-			{sample.bar !== undefined && <div class="space" style={{ width: `${sample.bar}px` }} />}
-			{sample.corner && <div class="corner" style={{ 'border-radius': sample.corner }} />}
-			<Copy text={copy} class="token" label={`${name}, copy ${copy}`}>{name}</Copy>
+		{rows.map(({ label, text, family, weight, transform, on }) => <li>
+			<div>
+				{text && <p class="sample-name">{label}</p>}
+				<p
+					class="sample"
+					style={{
+						'font-family': family,
+						'font-weight': weight,
+						'text-transform': transform,
+						...Object.fromEntries(
+							DEVICES.flatMap((d) => [
+								[`--${d}-size`, `${on[d].sample / 16}rem`],
+								[`--${d}-line`, on[d].line],
+								[`--${d}-tracking`, on[d].tracking],
+							]),
+						),
+					}}
+				>
+					{text ?? label}
+				</p>
+			</div>
 			<dl>
-				{values.map((v, i) => <div>
-					<dt>{columns[i]}</dt>
-					<dd>{v}</dd>
+				{COLUMNS.map((c) => <div>
+					<dt>{c.label}</dt>
+					{DEVICES.map((d) => <dd data-on={d}>{on[d][c.key]}</dd>)}
 				</div>)}
+				<div>
+					<dt>Weight</dt>
+					<dd>{weight}</dd>
+				</div>
 			</dl>
 		</li>)}
 	</ul>
 </section>
+
+<script>
+	import '@/scripts/type'
+</script>

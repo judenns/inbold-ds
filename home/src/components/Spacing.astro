@@ -1,0 +1,89 @@
+---
+// The spacing, drawn where it is used: the grid of each device, then a page's sections. Blue is always the space itself.
+import Copy from '@/components/Copy.astro'
+import SpaceTable, { type Space } from '@/components/SpaceTable.astro'
+
+interface Props {
+	grid: Space[]
+	sections: Space[]
+}
+const { grid, sections } = Astro.props
+const px = (v?: string) => parseFloat(v ?? '') || 0
+
+// Every inbold grid has 4, 8 and 12 columns (AGENTS.md). The widths are the ones the margins are drawn against
+const DEVICES = [
+	{ device: 'Mobile', columns: 4, width: 390 },
+	{ device: 'Tablet', columns: 8, width: 1024 },
+	{ device: 'Desktop', columns: 12, width: 1280 },
+]
+const valueOf = (name: string, device: string) =>
+	px(grid.find((s) => s.name === name)?.values[device])
+const screens = DEVICES.map((d) => {
+	const margin = valueOf('margin', d.device)
+	return {
+		...d,
+		margin: `${(margin / d.width) * 100}%`,
+		gutter: `${(valueOf('gutter', d.device) / (d.width - margin * 2)) * 100}%`,
+	}
+}).filter((d) => valueOf('margin', d.device))
+
+// A page from top to bottom: a section on the page, then a band. A string is a space, the rest is what it separates
+const PAGE = [
+	{
+		band: false,
+		parts: ['section-gap', 'head', 'head-gap', 'body', 'subsection-gap', 'block', 'section-gap'],
+	},
+	{ band: true, parts: ['band-y', 'head', 'band-y'] },
+]
+const CONTENT: Record<string, string> = {
+	head: 'Section head',
+	body: 'Content',
+	block: 'Sub-section',
+}
+const drawn = new Set(PAGE.flatMap((s) => s.parts))
+const others = sections.filter((s) => !drawn.has(s.name))
+---
+
+<section class="spacing">
+	<h2>Grid</h2>
+	{screens.length > 0 && <div class="screens">
+		{screens.map(({ device, columns, width, margin, gutter }) => <figure
+			style={{ '--grow': width }}
+		>
+			<div
+				class="columns"
+				aria-hidden="true"
+				style={{
+					'padding-inline': margin,
+				}}
+			>
+				<div style={{ 'column-gap': gutter }}>
+					{Array.from({ length: columns }, () => <span />)}
+				</div>
+			</div>
+			<figcaption>{device} <span>{columns} columns</span></figcaption>
+		</figure>)}
+	</div>}
+	<SpaceTable label="Grid tokens" spaces={grid} />
+</section>
+
+{sections.length > 0 && <section class="spacing">
+	<div class="spacing-head">
+		<h2>Sections</h2>
+		<p>Desktop / mobile, drawn at half size</p>
+	</div>
+	<div class="page-map">
+		{PAGE.map(({ band, parts }) => <div data-band={band ? '' : undefined}>
+			{parts.map((part) => {
+				const space = sections.find((s) => s.name === part)
+				if (!space) return CONTENT[part] && <p class={`map-${part}`}>{CONTENT[part]}</p>
+				const { Desktop, Mobile } = space.values
+				return <div class="gap" style={{ 'min-height': `${px(Desktop) / 2}px` }}>
+					<Copy text={space.copy} class="token" label={`${part}, copy ${space.copy}`}>{part}</Copy>
+					<span>{[Desktop, Mobile].filter(Boolean).join(' / ')}</span>
+				</div>
+			})}
+		</div>)}
+	</div>
+	{others.length > 0 && <SpaceTable label="Other spaces" spaces={others} />}
+</section>}

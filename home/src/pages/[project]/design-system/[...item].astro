@@ -1,18 +1,28 @@
 ---
 // A project's design system. Everything is read from the project: its tokens and rules from DESIGN.md, its parts live from
 // its pages. Nothing is written here by hand.
+import Colors from '@/components/Colors.astro'
 import Copy from '@/components/Copy.astro'
+import Devices from '@/components/Devices.astro'
 import Preview from '@/components/Preview.astro'
 import Spec from '@/components/Spec.astro'
 import System from '@/layouts/System.astro'
 import { fontCssOf, getProjects } from '@/lib/projects'
-import { contrast, cssNames, partsOf, colorUses, typeSizes } from '@/lib/system'
+import {
+	caseOf,
+	cssVars,
+	familiesOf,
+	paragraphOf,
+	partsOf,
+	primitiveOf,
+	typeOn,
+} from '@/lib/system'
 
-const STYLEGUIDE = ['colors', 'typography', 'spacing', 'corners'] as const
+const STYLEGUIDE = ['colors', 'typography'] as const
 
 export const getStaticPaths = async () =>
 	(await getProjects()).flatMap((project) => [
-		...['colors', 'typography', 'spacing', 'corners'].map((name) => ({
+		...['colors', 'typography'].map((name) => ({
 			params: { project: project.id, item: name === 'colors' ? undefined : `styleguide/${name}` },
 			props: { project, guide: name, slug: '' },
 		})),
@@ -29,13 +39,6 @@ const part = parts.find((p) => `${p.kind}/${p.slug}` === slug)
 
 const base = `/${id}/design-system/`
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
-const links = (kind: string) =>
-	parts
-		.filter((p) => p.kind === kind)
-		.map((p) => ({
-			label: p.label,
-			href: `${base}${kind}/${p.slug}/`,
-		}))
 const groups = [
 	{
 		label: 'Styleguide',
@@ -44,73 +47,56 @@ const groups = [
 			href: s === 'colors' ? base : `${base}styleguide/${s}/`,
 		})),
 	},
-	{ label: 'Components', items: links('components') },
-	{ label: 'Sections', items: links('sections') },
-].filter((g) => g.items.length)
+	...familiesOf(parts).map((f) => ({
+		label: f.label,
+		items: f.parts.map((p) => ({ label: p.label, href: `${base}${p.kind}/${p.slug}/` })),
+	})),
+]
 
-const names = cssNames(id)
+const names = cssVars(id)
 /** What to paste: the token where the CSS has it, else the value */
 const token = (name: string, value: string | number) =>
 	names.has(`--${name}`) ? `var(--${name})` : String(value)
 
-const page = data.colors['bg-default'] ?? '#ffffff'
-const brand = data.colors['bg-brand'] ?? data.colors.primary
-const isHex = (s?: string) => /^#[\da-f]{6}$/i.test(s ?? '')
-/** A text colour's contrast on the page, or on the brand colour when it is made for that */
-function onSurface(name: string, hex: string) {
-	if (!name.startsWith('txt-') || !isHex(hex) || !isHex(page)) return
-	const onPage = contrast(hex, page)
-	const onBrand = isHex(brand) ? contrast(hex, brand) : 0
-	const light = onPage < 3 && onBrand > onPage
-	return { ratio: (light ? onBrand : onPage).toFixed(1), on: light ? 'brand' : 'page' }
-}
-const uses = colorUses(id)
+// DESIGN.md's format calls the brand's fill primary; the pages call it by its token
+const tokens = Object.entries(data.colors).map(([name, hex]): [string, string] => [
+	name === 'primary' && names.has('--bg-brand') ? 'bg-brand' : name,
+	hex,
+])
 const colors = [
-	{ label: 'Text', test: (n: string) => n.startsWith('txt-'), columns: ['Value', 'Contrast'] },
+	{ label: 'Text', test: (n: string) => n.startsWith('txt-') },
 	{ label: 'Background', test: (n: string) => n.startsWith('bg-') },
 	{ label: 'Border', test: (n: string) => n.startsWith('bd-') },
 	{ label: 'Other', test: (n: string) => !/^(txt|bg|bd)-/.test(n) },
 ]
-	.map(({ label, test, columns = ['Value'] }) => ({
+	.map(({ label, test }) => ({
 		label,
-		columns,
-		rows: Object.entries(data.colors)
-			// DESIGN.md's format calls the brand's fill primary; the pages call it by its token
-			.map(([n, hex]) => [n === 'primary' && names.has('--bg-brand') ? 'bg-brand' : n, hex])
+		rows: tokens
 			.filter(([n]) => test(n))
 			.map(([name, hex]) => {
-				const c = onSurface(name, hex)
 				return {
-					sample: { fill: hex, text: cap(uses.get(name) || name) },
 					name,
 					copy: token(name, hex),
-					values: [hex, ...(columns.length > 1 ? [c ? `${c.ratio}:1 on ${c.on}` : '–'] : [])],
+					primitive: primitiveOf(names, name),
+					hex: hex.toLowerCase(),
 				}
 			}),
 	}))
 	.filter((g) => g.rows.length)
 
-// Typography: the role set in itself, then its numbers in columns
-const table = typeSizes(id)
-const widths = table?.widths ?? ['Size']
-const columns = [...widths, 'Line', 'Tracking', 'Weight']
+// Typography: the role set in itself, then its numbers on each device
 const NAMES: Record<string, string> = { lg: 'Large', sm: 'Small' }
 const isHeading = (n: string) => n === 'display' || /^h[1-6]$/.test(n)
+const paragraph = guide === 'typography' ? paragraphOf(id) : undefined
 const roles = Object.entries(data.typography).map(([name, role]) => ({
-	sample: {
-		text: cap(NAMES[name] ?? name.replace(/^h(?=[1-6]$)/, 'heading ')),
-		style: role,
-	},
-	name: `text-${name}`,
-	copy: `text-${name}`,
+	// Running text is read in lines: a paragraph shows its line height
+	text: isHeading(name) || name === 'label' ? undefined : paragraph,
+	label: cap(NAMES[name] ?? name.replace(/^h(?=[1-6]$)/, 'heading ')),
+	family: String(role.fontFamily),
+	weight: role.fontWeight,
+	transform: caseOf(id, name),
 	heading: isHeading(name),
-	values: [
-		...(table?.sizes.get(name) ??
-			widths.map((w) => (/Size|Desktop/.test(w) ? role.fontSize : '–'))),
-		role.lineHeight,
-		role.letterSpacing,
-		role.fontWeight,
-	],
+	on: typeOn(id, name, role),
 }))
 const type = [
 	{ label: 'Headings', rows: roles.filter((r) => r.heading) },
@@ -123,67 +109,32 @@ const families = [
 		),
 	),
 ]
-const px = (v: string | number) => parseFloat(String(v))
 
-// Spacing: one row per space, its value on each device in columns (gutter-mobile and gutter-desktop are one gutter).
-// A name with no device is the desktop's
-const spaces = new Map<string, Record<string, string>>()
-for (const [name, value] of Object.entries(data.spacing)) {
-	const [, stem, device] = name.match(/^(.+?)(?:-(mobile|tablet|desktop|wide))?$/)!
-	spaces.set(stem, { ...spaces.get(stem), [cap(device ?? 'desktop')]: String(value) })
-}
-const onEveryDevice = (stem: string) =>
-	`${stem}-desktop` in data.spacing || !(`${stem}-mobile` in data.spacing)
-const spacing = [
-	{ label: 'Grid', test: onEveryDevice },
-	{ label: 'Sections', test: (s: string) => !onEveryDevice(s) },
-]
-	.map(({ label, test }) => {
-		const list = [...spaces].filter(([stem]) => test(stem))
-		const columns = ['Mobile', 'Tablet', 'Desktop', 'Wide'].filter((d) =>
-			list.some(([, v]) => v[d]),
-		)
-		return {
-			label,
-			columns,
-			rows: list.map(([name, v]) => {
-				const value = v.Desktop ?? Object.values(v)[0]
-				return {
-					// Drawn at its real size; a container is wider than the page
-					sample: px(value) <= 200 ? { bar: px(value) } : { note: 'Wider than this page' },
-					name,
-					copy: token(name, value),
-					values: columns.map((d) => v[d] ?? '–'),
-				}
-			}),
-		}
-	})
-	.filter((g) => g.rows.length)
-const most = (tables: { columns: string[] }[]) => Math.max(...tables.map((t) => t.columns.length))
-const corners = Object.entries(data.rounded).map(([name, value]) => ({
-	sample: { corner: String(value) },
-	name,
-	copy: token(`radius-${name}`, value),
-	values: [value],
-}))
 const title = part?.label ?? cap(guide)
 ---
 
 <System title={title} project={project} groups={groups} fontCss={fontCssOf(id)}>
 	{/* A part has no visible title: the sidebar names it, and the preview starts at the top */}
-	<h1 class:list={{ sr: part }}>{title}</h1>
+	{part && <h1 class="sr">{title}</h1>}
 
-	{part && url && <Preview part={part} server={url} />}
+	{part && url && <Preview part={part} server={url} colors={tokens} />}
 	{part && !url && <div class="empty">
 		<p class="empty-title">{project.title} is not running</p>
 		<p>Previews come live from its dev server. Stop this one, then start both:</p>
 		<Copy text={`pnpm dev ${id}`} class="chip">pnpm dev {id}</Copy>
 	</div>}
 
-	{guide === 'colors' &&
-		colors.map((g) => <Spec {...g} names="Token" width={7.5} most={most(colors)} />)}
-	{guide === 'typography' && <p class="lede">{families.join(', ')}</p>}
-	{guide === 'typography' && type.map((g) => <Spec {...g} names="Class" columns={columns} />)}
-	{guide === 'spacing' && spacing.map((g) => <Spec {...g} names="Token" most={most(spacing)} />)}
-	{guide === 'corners' && <Spec label="Radius" names="Name" columns={['Value']} rows={corners} />}
+	{guide && <div
+		class="guide"
+		data-wide={guide === 'typography' ? '' : undefined}
+		data-device={guide === 'typography' ? 'desktop' : undefined}
+	>
+		<div class="guide-head">
+			<h1>{title}</h1>
+			{guide === 'typography' && <Devices chosen="desktop" />}
+		</div>
+		{guide === 'colors' && colors.map((g) => <Colors {...g} />)}
+		{guide === 'typography' && <p class="lede">{families.join(', ')}</p>}
+		{guide === 'typography' && type.map((g) => <Spec {...g} />)}
+	</div>}
 </System>

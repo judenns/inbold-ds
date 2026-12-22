@@ -2,6 +2,10 @@
 // index.mjs. It does nothing unless the page is in a frame and its address has ?ui-only=<selector>.
 // - ui-nth: which match (0 is the first)
 // - ui-centre: a small control (a button, a field), centred with nothing around it
+// - ui-first: a hero, as the first view of its page: the nav over it and what follows, in a frame as tall as a window
+//   (the frame sets that height, so nothing is hidden and 100svh is the real one)
+// - ui-token: a custom property for the page, --name:value, as often as needed. The design system sends DESIGN.md's colours,
+//   so a part looks as documented even where the project shows itself in others (Foreman's wireframe greys)
 // The rest of the page is hidden, not removed: the part keeps the CSS its place on the page gives it.
 {
 	const query = new URLSearchParams(location.search)
@@ -11,13 +15,61 @@
 		const root = document.documentElement
 		root.style.visibility = 'hidden'
 		const set = (el, name, value) => el.style.setProperty(name, value, 'important')
+		for (const token of query.getAll('ui-token')) {
+			const [, name, value] = token.match(/^(--[\w-]+):(.+)$/) ?? []
+			if (name) set(root, name, value)
+		}
+
+		// The frame is as tall as the part, so a part sized by the window (min-height: 100svh) would follow its own frame.
+		// Every vh in the page's CSS becomes px of a window FOLD tall instead: a height never depends on the frame's.
+		const VH = /(-?[\d.]+)[sdl]?vh\b/g
+		const untie = (style) => {
+			for (const name of [...style]) {
+				const value = style.getPropertyValue(name)
+				const fixed = value.replace(VH, (_, n) => `${(n * FOLD) / 100}px`)
+				if (fixed !== value) style.setProperty(name, fixed, style.getPropertyPriority(name))
+			}
+		}
+		const untieRules = (rules) => {
+			for (const rule of rules) {
+				if (rule.style) untie(rule.style)
+				if (rule.cssRules) untieRules(rule.cssRules)
+			}
+		}
+		const untieAll = () => {
+			for (const sheet of document.styleSheets) {
+				try {
+					untieRules(sheet.cssRules)
+				} catch {
+					// Another site's stylesheet cannot be read
+				}
+			}
+		}
 
 		document.addEventListener('DOMContentLoaded', () => {
 			const matches = [...document.querySelectorAll(only)]
 			let part = matches[Number(query.get('ui-nth')) || 0]
 			// One the page hides at this width (the nav's language button on a phone): another that shows, if there is one
 			if (part && !part.getClientRects().length) part = matches.find((el) => el.getClientRects().length) ?? part
-			if (!part) return parent.postMessage({ type: 'ui-preview', missing: true }, '*')
+			// Asked again by a design system that was not listening yet (home/src/scripts/preview.ts)
+			let report = () => parent.postMessage({ type: 'ui-preview', missing: true }, '*')
+			addEventListener('message', (e) => e.source === parent && e.data?.type === 'ui-report' && report())
+			if (!part) return report()
+
+			if (query.has('ui-first')) {
+				const style = document.createElement('style')
+				style.textContent = 'astro-dev-toolbar { display: none !important; } html { overflow: hidden !important; scrollbar-gutter: auto !important; }'
+				document.head.append(style)
+				report = () => parent.postMessage({ type: 'ui-preview', first: true }, '*')
+				report()
+				root.style.visibility = ''
+				return
+			}
+
+			untieAll()
+			for (const el of document.querySelectorAll('[style*="vh"]')) untie(el.style)
+			// The dev server replaces a stylesheet when its file is saved
+			new MutationObserver(untieAll).observe(document.head, { childList: true, subtree: true, characterData: true })
 
 			const centre = query.has('ui-centre')
 			const style = document.createElement('style')
@@ -55,17 +107,7 @@
 					set(document.body, 'grid-template-columns', 'minmax(0, 30rem)')
 			} else set(block, 'margin-top', '0')
 
-			// A part as tall as the window (min-height: 100svh) would follow its own frame, so it gets a window's height
-			// instead. One with a fixed min-height that happens to match is found out as soon as the frame changes.
-			const fixed = new Map()
-			const untie = (el) => {
-				el.style.removeProperty('min-height')
-				const follows = Math.abs(parseFloat(getComputedStyle(el).minHeight) - innerHeight) < 2
-				if (!follows) fixed.set(el, innerWidth)
-				else if (fixed.get(el) !== innerWidth) set(el, 'min-height', `${FOLD}px`)
-			}
-			const report = () => {
-				if (!centre) new Set([block, part]).forEach(untie)
+			report = () => {
 				let height = Math.ceil((centre ? part : block).getBoundingClientRect().height)
 				if (centre) height = Math.max(240, height + 48)
 				// An open menu or dialog needs a window around it
@@ -73,8 +115,7 @@
 				parent.postMessage({ type: 'ui-preview', height }, '*')
 			}
 			document.addEventListener('toggle', report, true)
-			addEventListener('message', (e) => e.source === parent && e.data?.type === 'ui-report' && report())
-			new ResizeObserver(report).observe(centre ? part : block)
+			new ResizeObserver(() => report()).observe(centre ? part : block)
 			report()
 			root.style.visibility = ''
 		})
