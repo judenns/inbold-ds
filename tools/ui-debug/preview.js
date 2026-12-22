@@ -1,5 +1,5 @@
-// One part of a page on its own, for the design system's previews (home/): dev server only, put in every page's <head> by
-// index.mjs. It does nothing unless the page is in a frame and its address has ?ui-only=<selector>.
+// One part of a page on its own, for the design system's previews (home/): put in every page's <head> by index.mjs, on the
+// dev server and in pnpm ship <name>. It does nothing unless the page is in a frame and its address has ?ui-only=<selector>.
 // - ui-nth: which match (0 is the first)
 // - ui-centre: a small control (a button, a field), centred with nothing around it
 // - ui-first: a hero, as the first view of its page: the nav over it and what follows, in a frame as tall as a window
@@ -46,7 +46,10 @@
 			}
 		}
 
-		document.addEventListener('DOMContentLoaded', () => {
+		document.addEventListener('DOMContentLoaded', async () => {
+			// A built page's stylesheets may still be on their way, and what follows reads them
+			const links = [...document.querySelectorAll('link[rel="stylesheet"]')].filter((link) => !link.sheet)
+			await Promise.all(links.map((link) => new Promise((done) => (link.onload = link.onerror = done))))
 			const matches = [...document.querySelectorAll(only)]
 			let part = matches[Number(query.get('ui-nth')) || 0]
 			// One the page hides at this width (the nav's language button on a phone): another that shows, if there is one

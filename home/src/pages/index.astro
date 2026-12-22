@@ -6,8 +6,8 @@ const projects = (await getProjects()).map(({ id, title, url }) => ({
 	id,
 	title,
 	links: [
-		// Demo and UI debug: only while the project's dev server runs
-		...(url ? [{ label: 'Demo', href: `${url}/` }] : []),
+		// Demo and UI debug: only while the project's dev server runs, or where it is deployed
+		...(url ? [{ label: 'Demo', href: `${url}/?demo` }] : []),
 		{ label: 'Design system', href: `/${id}/design-system/` },
 		{ label: 'DESIGN.md', href: `/${id}/DESIGN.md` },
 		...(url ? [{ label: 'UI debug', href: `${url}/__ui-debug` }] : []),

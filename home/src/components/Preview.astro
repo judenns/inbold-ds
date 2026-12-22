@@ -1,5 +1,5 @@
 ---
-// One part of the project, live from its dev server, on a canvas (scripts/preview.ts): every look it has, one under the
+// One part of the project, live from its dev server (or its deployed site), on a canvas (scripts/preview.ts): every look it has, one under the
 // other, each in a window. A family (the buttons) shows each of its parts instead.
 // Either edge resizes them all from the middle; the blue line measures them, and its number is a field.
 import Devices from '@/components/Devices.astro'
@@ -12,6 +12,7 @@ interface Props {
 	colors: [string, string][]
 }
 const { part, server, colors } = Astro.props
+const { DEV } = import.meta.env
 
 const src = (part: Part, page: string, nth: number) => {
 	const query = new URLSearchParams({ 'ui-only': part.selector, 'ui-nth': String(nth) })
@@ -99,11 +100,14 @@ const views = (part.variants ?? [part])
 			<p>Check its <code>data-pattern</code> in the project.</p>
 		</div>
 		<div class="empty" id="stale" hidden>
-			<p class="empty-title">Restart the dev server to see this part</p>
-			<p>
+			<p class="empty-title">
+				{DEV ? 'Restart the dev server to see this part' : 'The preview did not load'}
+			</p>
+			{!DEV && <p>The project's site is not answering. Reload the page to try again.</p>}
+			{DEV && <p>
 				The project's server is not answering, or started before previews were added. Stop it with
 				Ctrl+C, then run <code>pnpm dev</code> again.
-			</p>
+			</p>}
 		</div>
 	</div>
 </section>
