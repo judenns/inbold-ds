@@ -82,18 +82,6 @@ const json = data && JSON.stringify(data).replace(/</g, '\\u003c')
 				-webkit-font-smoothing: antialiased;
 				-webkit-text-size-adjust: 100%;
 			}
-			[data-range='mobile'] {
-				--rc: #0d9488;
-			}
-			[data-range='desktop'] {
-				--rc: #2563eb;
-			}
-			[data-range='tablet'] {
-				--rc: #d97706;
-			}
-			[data-range='tablet-wide'] {
-				--rc: #7c3aed;
-			}
 			*,
 			*::before,
 			*::after {
@@ -279,49 +267,41 @@ const json = data && JSON.stringify(data).replace(/</g, '\\u003c')
 				font-variant-numeric: tabular-nums;
 			}
 			.tb-label b {
+				flex-shrink: 0;
 				font-weight: 600;
 			}
-			.tb-chip {
-				display: inline-flex;
-				align-items: center;
-				gap: 6px;
-				height: 20px;
-				padding-inline: 8px;
-				border-radius: 999px;
-				background: color-mix(in oklab, var(--rc) 10%, white);
-				color: color-mix(in oklab, var(--rc) 75%, black);
-				font-weight: 500;
-			}
-			.tb-chip i {
-				width: 6px;
-				height: 6px;
-				border-radius: 50%;
-				background: var(--rc);
-			}
-			.tb-label b,
-			.tb-chip {
-				flex-shrink: 0;
-			}
-			/* the device's name gives way first: the width and the range always show */
+			/* The device's name gives way first: the size always shows */
 			.tb-label span:last-child {
 				min-width: 0;
 				overflow: hidden;
 				text-overflow: ellipsis;
 				color: var(--muted);
 			}
+			/* A double border: white around the viewport (its width and corners: lib/devices.mjs), a hairline on each side of it */
 			.tb-sizer {
 				position: relative;
-				overflow: hidden;
+				border-radius: var(--body-radius);
+				background: #fff;
+				box-shadow:
+					0 0 0 1px oklch(0 0 0 / 0.08),
+					0 1px 2px oklch(0 0 0 / 0.04),
+					0 8px 24px -8px oklch(0 0 0 / 0.1);
+			}
+			.tb-sizer::after {
+				content: '';
+				position: absolute;
+				inset: var(--bezel);
+				border-radius: calc(var(--body-radius) - var(--bezel));
+				box-shadow: 0 0 0 1px oklch(0 0 0 / 0.08);
+				pointer-events: none;
 			}
 			.tb-frame {
 				position: absolute;
-				inset: 0 auto auto 0;
+				inset: var(--bezel) auto auto var(--bezel);
 				transform-origin: 0 0;
+				overflow: hidden;
+				border-radius: var(--screen-radius);
 				background: #fff;
-				box-shadow:
-					0 0 0 1px oklch(0 0 0 / 0.06),
-					0 2px 4px oklch(0 0 0 / 0.04),
-					0 12px 32px -8px oklch(0 0 0 / 0.12);
 			}
 			.tb-frame iframe {
 				display: block;

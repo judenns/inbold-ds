@@ -1,6 +1,6 @@
 // UI debug: one page at the popular widths of a device (mobile, tablet, desktop: lib/devices.mjs) side by side, scrolled
 // together section by section. For debugging a layout across the widths of a range.
-import { DEVICES, RANGES, rangeOf } from './lib/devices.mjs'
+import { DEVICES } from './lib/devices.mjs'
 
 const $ = (s) => document.querySelector(s)
 const ui = {
@@ -35,16 +35,14 @@ let frames = []
 function build() {
 	const device = DEVICES[state.device]
 	frames = device.frames.map(({ w, h, note }) => {
-		const range = rangeOf(w)
 		const col = document.createElement('section')
 		col.className = 'tb-col'
 		col.setAttribute('aria-label', `${w} by ${h} pixels`)
 		const label = document.createElement('p')
 		label.className = 'tb-label'
-		label.innerHTML = `<b>${w}×${h}</b><span class="tb-chip" data-range="${range}"><i></i></span><span></span>`
-		label.querySelector('.tb-chip').append(RANGES[range])
+		label.innerHTML = `<b>${w}×${h}</b><span></span>`
 		label.lastChild.textContent = note
-		label.title = `${w}×${h}, ${RANGES[range]}, ${note}`
+		label.title = `${w}×${h}, ${note}`
 		const sizer = document.createElement('div')
 		sizer.className = 'tb-sizer'
 		const frame = document.createElement('div')
@@ -83,8 +81,13 @@ const LABEL = 28 // a label's line and the 8 under it
  * at which they all show whole in the room given. */
 function scaleFor(per, width, height) {
 	const rows = Math.ceil(frames.length / per)
-	const cols = Array.from({ length: per }, (_, j) => Math.max(0, ...frames.filter((_, i) => i % per === j).map((f) => f.w)))
-	const tall = Array.from({ length: rows }, (_, r) => Math.max(...frames.slice(r * per, r * per + per).map((f) => f.h)))
+	const edge = 2 * DEVICES[state.device].bezel
+	const cols = Array.from({ length: per }, (_, j) =>
+		Math.max(0, ...frames.filter((_, i) => i % per === j).map((f) => f.w + edge)),
+	)
+	const tall = Array.from({ length: rows }, (_, r) =>
+		Math.max(...frames.slice(r * per, r * per + per).map((f) => f.h + edge)),
+	)
 	const w = cols.reduce((n, c) => n + c, 0)
 	const h = tall.reduce((n, t) => n + t, 0)
 	return Math.min(1, (width - GAP * (per - 1)) / w, (height - LABEL * rows - GAP * (rows - 1)) / h)
@@ -112,14 +115,19 @@ function fit() {
 		s = Math.max(0.05, s)
 	}
 	ui.board.style.gridTemplateColumns = `repeat(${per}, max-content)`
+	const { bezel, radius } = DEVICES[state.device]
+	ui.board.style.setProperty('--bezel', `${bezel * s}px`)
+	ui.board.style.setProperty('--body-radius', `${(bezel + radius) * s}px`)
+	// Inside the scaled frame, so not scaled here
+	ui.board.style.setProperty('--screen-radius', `${radius}px`)
 	for (const f of frames) {
-		const w = Math.floor(f.w * s)
+		const w = (f.w + 2 * bezel) * s
 		f.frame.style.width = f.w + 'px'
 		f.frame.style.height = f.h + 'px'
 		f.frame.style.transform = `scale(${s})`
 		f.col.style.width = w + 'px'
 		f.sizer.style.width = w + 'px'
-		f.sizer.style.height = Math.floor(f.h * s) + 'px'
+		f.sizer.style.height = (f.h + 2 * bezel) * s + 'px'
 	}
 	for (const b of ui.zoom) b.setAttribute('aria-pressed', String(b.dataset.zoom === state.zoom))
 }

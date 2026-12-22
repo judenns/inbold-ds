@@ -41,6 +41,15 @@
 	line-height: 1.1;
 	letter-spacing: -0.01em;
 }
+/* In the bar the name gives way first on a narrow phone, as the logo does: the menu button stays inside the margin */
+.nav-inner > a:has(.logo-text) {
+	min-inline-size: 0;
+}
+.nav-logo.logo-text {
+	max-inline-size: 100%;
+	/* What the buttons leave (254px is theirs, with the margins), over the name's width in em */
+	font-size: clamp(0.625rem, (100vw - 254px) / 7.5, 1.125rem);
+}
 .ft-logo.logo-text {
 	font-size: 1.5rem;
 }

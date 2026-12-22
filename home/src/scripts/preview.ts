@@ -1,14 +1,13 @@
 // The preview's width: presets, the number on the blue line, either edge (a pointer), or the right one (the keyboard).
 // The window stays centred, so an edge moves half as far as the width changes: a drag counts twice.
 // Scale: 1920 always fits the canvas, so every width from 375 up can be dragged to on any screen, and the scale never changes mid-drag:
-// the edge stays under the pointer. A small control opens narrower and at its real size; past the canvas's width the edge
-// stays at the canvas's side and the page scales down instead.
+// the edge stays under the pointer. Every part opens at the desktop width. A small control shows at its real size where it fits;
+// past the canvas's width the edge stays at the canvas's side and the page scales down instead.
 import { rangeOf, RANGES } from '@inbold/ui-debug/devices'
 
 const MIN = 375
 const MAX = 1920
 const DESKTOP = 1440
-const SMALL = 720
 /** The first and the last width of each range: a drag catches on them (hold Alt to pass) */
 const CATCH = [375, 390, 767, 768, 1023, 1024, 1279, 1280, 1440, 1920]
 const CATCH_WITHIN = 8
@@ -36,13 +35,13 @@ const field = $<HTMLInputElement>('width')
 const presets = [...root.querySelectorAll<HTMLButtonElement>('.seg button')]
 const small = 'small' in root.dataset
 
-const KEY = small ? 'design-system-width-small' : 'design-system-width'
+const KEY = 'design-system-width'
 const clamp = (n: number) => Math.round(Math.min(MAX, Math.max(MIN, n)))
 const stored = Number(
 	new URLSearchParams(location.hash.slice(1)).get('w') ?? sessionStorage.getItem(KEY),
 )
 const phone = matchMedia('(max-width: 47.99rem)')
-let width = stored ? clamp(stored) : phone.matches ? MIN : small ? SMALL : DESKTOP
+let width = stored ? clamp(stored) : phone.matches ? MIN : DESKTOP
 for (const v of views) v.height = small ? 240 : 800
 let scale = 1
 
