@@ -135,6 +135,18 @@ function controlShapeOf(html: string, at: number) {
 	].join('\n')
 }
 
+/** A section's layout: the columns its blocks start on and the patterns inside it. What else a page changes (its own class
+ * for a photo's crop or shade, the text's length) is a use of one layout. A section with neither is compared whole. */
+function layoutOf(html: string, at: number) {
+	const markup = markupOf(html, at)
+	const inside = markup.slice(markup.indexOf('>'))
+	const all = (test: RegExp) =>
+		[...new Set([...inside.matchAll(test)].map(([, value]) => value))].sort()
+	const columns = all(/\sdata-col="(\d+)/g)
+	const patterns = all(/\sdata-pattern="([^"]+)"/g)
+	return columns.length || patterns.length ? [...columns, ...patterns].join(' ') : shapeOf(html, at)
+}
+
 /** One use of each shape, with the other pages that have it. */
 function kindsOf(uses: (Omit<Example, 'also'> & { shape: string })[]): Example[] {
 	const kinds = new Map<string, Example>()
@@ -178,6 +190,14 @@ export function partsOf(id: string): Part[] {
 			? `${tag}[data-pattern="${name}"]`
 			: `.${classes!.join('.')}${isField ? ':not(.upload, :has(.select, .upload))' : ''}`
 		const opening = new RegExp(`<${tag || '\\w+'}\\b[^>]*\\sdata-pattern="${name}"`, 'g')
+		const shapeIn = (html: string, at: number) => {
+			if (isPattern) return tag ? layoutOf(html, at) : shapeOf(html, at)
+			// Every text link is one component: with an arrow, without, or pointing back
+			if (/^text link$/i.test(name)) return ''
+			const shape = controlShapeOf(html, at)
+			// A field's own classes (the first line) only place it in its form
+			return isField ? shape.split('\n').slice(1).join('\n') : shape
+		}
 		const uses = files.flatMap(({ page, html, shared }) => {
 			const found = isPattern
 				? [...html.matchAll(opening)]
@@ -191,10 +211,7 @@ export function partsOf(id: string): Part[] {
 			return own.map((m, nth) => ({
 				page,
 				nth,
-				// A field's own classes (the first line) only place it in its form
-				shape: isField
-					? controlShapeOf(html, m.index).split('\n').slice(1).join('\n')
-					: (isPattern ? shapeOf : controlShapeOf)(html, m.index),
+				shape: shapeIn(html, m.index),
 			}))
 		})
 		const examples = kindsOf(uses)
