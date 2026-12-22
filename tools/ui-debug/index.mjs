@@ -1,6 +1,6 @@
 // UI debug: an Astro integration, active on the dev server, and in an export build (pnpm ship <name>).
 // - /__ui-debug: the board (board.astro): one page at the popular widths of a device (mobile, tablet, desktop), side by side,
-//   scrolled together section by section
+//   scrolled together section by section, as layout alone: no colour, motion or hover (plain.js)
 // - ?ui-only=<selector> on any page: that part alone (preview.js)
 // - /__ui-debug/api/state: the project's name and pages, read only
 // An export build (INBOLD_EXPORT=ui-debug, from pnpm ship <name>) keeps /__ui-debug, with its pages written into it, and ?ui-only,
@@ -58,13 +58,15 @@ export default function uiDebug() {
 		name: '@inbold/ui-debug',
 		hooks: {
 			'astro:config:setup': ({ command, config, injectRoute, injectScript, updateConfig, addWatchFile }) => {
-				const preview = () =>
-					injectScript('head-inline', readFileSync(new URL('./preview.js', import.meta.url), 'utf8'))
+				const inject = () => {
+					for (const file of ['./preview.js', './plain.js'])
+						injectScript('head-inline', readFileSync(new URL(file, import.meta.url), 'utf8'))
+				}
 				// pnpm ship <name>: the board, built with the site; board.astro reads the project from INBOLD_ROOT
 				if (command === 'build' && process.env.INBOLD_EXPORT === 'ui-debug') {
 					process.env.INBOLD_ROOT = fileURLToPath(config.root)
 					injectRoute({ pattern: ROUTE, entrypoint: '@inbold/ui-debug/board.astro', prerender: true })
-					preview()
+					inject()
 					return
 				}
 				if (command !== 'dev') return
@@ -75,7 +77,9 @@ export default function uiDebug() {
 				injectRoute({ pattern: ROUTE, entrypoint: '@inbold/ui-debug/board.astro' })
 				// ?ui-only: one part of a page on its own, for the design system's previews (home/)
 				addWatchFile(new URL('./preview.js', import.meta.url))
-				preview()
+				// The board's frames: layout alone
+				addWatchFile(new URL('./plain.js', import.meta.url))
+				inject()
 				updateConfig({ vite: { plugins: [api(() => root)] } })
 			},
 			'astro:server:start': ({ address, logger }) => {

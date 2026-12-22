@@ -1,18 +1,23 @@
 ---
+import Photo from '@/components/Photo.astro'
+import ContactForm from '@/components/ContactForm.astro'
 import Page from '@/layouts/Page.astro'
 ---
 
-<Page title="Investment criteria · Foreman Capital">
-	<!-- P-HERO-PAGE with the title only -->
-	<section class="hero" data-pattern="P-HERO-PAGE">
+<Page
+	title="Investment criteria | Foreman Capital"
+	description="EBITDA of EUR 2.5 to 25m, across Western and Northern Europe. What we buy, add-on mandates and who to call."
+>
+	<!-- P-HERO-PAGE, the title alone -->
+	<section class="hero hero-ic" data-pattern="P-HERO-PAGE">
+		<Photo class="hero-img" width={2560} height={1440} alt="" />
 		<div class="site-container site-grid">
 			<h1 data-col="1-6" class="end">What we buy</h1>
 		</div>
 	</section>
 
-	<!-- What we buy (page, SP-1): a centred head (eyebrow and h2, no intro) over six fact cards, 3 a row, a content icon each;
-		   a rule; P-CONTACT: the contact block on 1–5 beside the large form on 7–12 -->
-	<section class="section" data-pattern="P-CONTACT">
+	<!-- What we buy: a centred statement (cols 3–10) over P-FACTS boxed (3 a row), then a rule -->
+	<section class="section ic-what" data-pattern="P-CENTRED-HEAD">
 		<div class="site-container">
 			<div class="site-grid">
 				<div class="head centred" data-col="3-10">
@@ -25,12 +30,49 @@ import Page from '@/layouts/Page.astro'
 			</div>
 			<dl class="row after-head" data-per-row="3" data-pattern="P-FACTS">
 				<div class="fact boxed">
-					<dt class="text-label">
-						<span
-							class="content-icon wf-icon"
-							style="aspect-ratio: 48 / 48"
+					<dt class="text-sm">
+						<svg
+							class="content-icon"
+							viewBox="0 0 64 64"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.25333"
+							stroke-linecap="round"
+							stroke-linejoin="round"
 							aria-hidden="true"
-						></span
+						>
+							<path
+								class="face"
+								d="M32.0017 10.668L41.2417 16.0013V34.668L32.0017 40.0013L22.7617 34.668V16.0013L32.0017 10.668Z"
+							/>
+							<path
+								class="inner"
+								d="M32.0017 21.3333L41.2417 16M32.0017 21.3333L22.7617 16M32.0017 21.3333V40"
+							/>
+							<path
+								class="face"
+								d="M43.5486 26.668L52.7886 32.0013V41.3346L43.5486 46.668L34.3086 41.3346V32.0013L43.5486 26.668Z"
+							/>
+							<path
+								class="inner"
+								d="M43.5486 37.3333L52.7886 32M43.5486 37.3333L34.3086 32M43.5486 37.3333V46.6667"
+							/>
+							<path
+								class="face"
+								d="M20.4548 22.668L29.6948 28.0013V41.3346L20.4548 46.668L11.2148 41.3346V28.0013L20.4548 22.668Z"
+							/>
+							<path
+								class="inner"
+								d="M20.4548 33.3333L29.6948 28M20.4548 33.3333L11.2148 28M20.4548 33.3333V46.6667"
+							/>
+							<path
+								class="face accent"
+								d="M32.0017 26.668L41.2417 32.0013V48.0013L32.0017 53.3346L22.7617 48.0013V32.0013L32.0017 26.668Z"
+							/>
+							<path
+								class="inner accent"
+								d="M32.0017 37.3333L41.2417 32M32.0017 37.3333L22.7617 32M32.0017 37.3333V53.3333"
+							/></svg
 						>Kind of business
 					</dt>
 					<dd class="text-lg">
@@ -38,177 +80,195 @@ import Page from '@/layouts/Page.astro'
 					</dd>
 				</div>
 				<div class="fact boxed">
-					<dt class="text-label">
-						<span
-							class="content-icon wf-icon"
-							style="aspect-ratio: 48 / 48"
+					<dt class="text-sm">
+						<svg
+							class="content-icon"
+							viewBox="0 0 64 64"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.25333"
+							stroke-linecap="round"
+							stroke-linejoin="round"
 							aria-hidden="true"
-						></span
+						>
+							<path
+								class="face"
+								d="M36.1341 51.9987C45.7071 51.9987 53.4674 44.2383 53.4674 34.6654C53.4674 25.0924 45.7071 17.332 36.1341 17.332C26.5612 17.332 18.8008 25.0924 18.8008 34.6654C18.8008 44.2383 26.5612 51.9987 36.1341 51.9987Z"
+							/>
+							<path
+								class="inner"
+								d="M18.8008 34.6654C18.8008 36.4123 20.627 38.0876 23.8776 39.3228C27.1282 40.5581 31.537 41.252 36.1341 41.252C40.7312 41.252 45.14 40.5581 48.3906 39.3228C51.6413 38.0876 53.4674 36.4123 53.4674 34.6654M36.1341 17.332C34.3872 17.332 32.7119 19.1582 31.4766 22.4088C30.2414 25.6595 29.5474 30.0683 29.5474 34.6654C29.5474 39.2625 30.2414 43.6713 31.4766 46.9219C32.7119 50.1725 34.3872 51.9987 36.1341 51.9987"
+							/>
+							<path
+								class="face accent"
+								d="M17.4685 12L24.4018 16V24L17.4685 28L10.5352 24V16L17.4685 12Z"
+							/>
+							<path
+								class="inner accent"
+								d="M17.4685 20L24.4018 16M17.4685 20L10.5352 16M17.4685 20V28"
+							/></svg
 						>Countries
 					</dt>
 					<dd class="text-lg">Western and Northern Europe</dd>
 				</div>
 				<div class="fact boxed">
-					<dt class="text-label">
-						<span
-							class="content-icon wf-icon"
-							style="aspect-ratio: 48 / 48"
+					<dt class="text-sm">
+						<svg
+							class="content-icon"
+							viewBox="0 0 64 64"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.25333"
+							stroke-linecap="round"
+							stroke-linejoin="round"
 							aria-hidden="true"
-						></span
+						>
+							<path
+								class="face"
+								d="M16.08 35.668L24.16 40.3346V51.0013L16.08 55.668L8 51.0013V40.3346L16.08 35.668Z"
+							/>
+							<path
+								class="inner"
+								d="M16.08 45.0026L24.16 40.3359M16.08 45.0026L8 40.3359M16.08 45.0026V55.6693"
+							/>
+							<path
+								class="face"
+								d="M32.08 22.332L40.16 26.9987V45.6654L32.08 50.332L24 45.6654V26.9987L32.08 22.332Z"
+							/>
+							<path
+								class="inner"
+								d="M32.08 31.6667L40.16 27M32.08 31.6667L24 27M32.08 31.6667V50.3333"
+							/>
+							<path
+								class="face accent"
+								d="M48.08 9L56.16 13.6667V40.3333L48.08 45L40 40.3333V13.6667L48.08 9Z"
+							/>
+							<path
+								class="inner accent"
+								d="M48.08 18.3346L56.16 13.668M48.08 18.3346L40 13.668M48.08 18.3346V45.0013"
+							/></svg
 						>Company size
 					</dt>
 					<dd class="text-lg">EBITDA EUR 2.5–25m</dd>
 				</div>
 				<div class="fact boxed">
-					<dt class="text-label">
-						<span
-							class="content-icon wf-icon"
-							style="aspect-ratio: 48 / 48"
+					<dt class="text-sm">
+						<svg
+							class="content-icon"
+							viewBox="0 0 64 64"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.25333"
+							stroke-linecap="round"
+							stroke-linejoin="round"
 							aria-hidden="true"
-						></span
+						>
+							<path
+								class="face"
+								d="M27.16 15L43.32 24.3333V40.3333L27.16 49.6667L11 40.3333V24.3333L27.16 15Z"
+							/>
+							<path
+								class="inner"
+								d="M27.16 33.6654L43.32 24.332M27.16 33.6654L11 24.332M27.16 33.6654V49.6654"
+							/>
+							<path
+								class="face accent"
+								d="M46.2536 33.668L53.187 37.668V45.668L46.2536 49.668L39.3203 45.668V37.668L46.2536 33.668Z"
+							/>
+							<path
+								class="inner accent"
+								d="M46.2536 41.668L53.187 37.668M46.2536 41.668L39.3203 37.668M46.2536 41.668V49.668"
+							/></svg
 						>Add-on size
 					</dt>
 					<dd class="text-lg">From EUR [N]m EBITDA, for an existing platform</dd>
 				</div>
 				<div class="fact boxed">
-					<dt class="text-label">
-						<span
-							class="content-icon wf-icon"
-							style="aspect-ratio: 48 / 48"
+					<dt class="text-sm">
+						<svg
+							class="content-icon"
+							viewBox="0 0 64 64"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.25333"
+							stroke-linecap="round"
+							stroke-linejoin="round"
 							aria-hidden="true"
-						></span
+						>
+							<path
+								class="face accent"
+								d="M31.9999 12L42.3866 18V31.3333L31.9999 37.3333L21.6133 31.3333V18L31.9999 12Z"
+							/>
+							<path
+								class="inner accent"
+								d="M31.9999 24L42.3866 18M31.9999 24L21.6133 18M31.9999 24V37.3333"
+							/>
+							<path
+								class="face accent"
+								d="M44.7086 19.332L55.0953 25.332V38.6654L44.7086 44.6654L34.3086 38.6654V25.332L44.7086 19.332Z"
+							/>
+							<path
+								class="inner accent"
+								d="M44.7086 31.332L55.0953 25.332M44.7086 31.332L34.3086 25.332M44.7086 31.332V44.6654"
+							/>
+							<path
+								class="face"
+								d="M19.2929 19.332L29.6929 25.332V38.6654L19.2929 44.6654L8.90625 38.6654V25.332L19.2929 19.332Z"
+							/>
+							<path
+								class="inner"
+								d="M19.2929 31.332L29.6929 25.332M19.2929 31.332L8.90625 25.332M19.2929 31.332V44.6654"
+							/>
+							<path
+								class="face accent"
+								d="M31.9999 26.668L42.3866 32.668V46.0013L31.9999 52.0013L21.6133 46.0013V32.668L31.9999 26.668Z"
+							/>
+							<path
+								class="inner accent"
+								d="M31.9999 38.668L42.3866 32.668M31.9999 38.668L21.6133 32.668M31.9999 38.668V52.0013"
+							/></svg
 						>Stake
 					</dt>
 					<dd class="text-lg">A majority, or a controlling minority</dd>
 				</div>
 				<div class="fact boxed">
-					<dt class="text-label">
-						<span
-							class="content-icon wf-icon"
-							style="aspect-ratio: 48 / 48"
+					<dt class="text-sm">
+						<svg
+							class="content-icon"
+							viewBox="0 0 64 64"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.62771"
+							stroke-linecap="round"
+							stroke-linejoin="round"
 							aria-hidden="true"
-						></span
+						>
+							<path
+								class="face"
+								d="M32 14.9297L56 28.7825V42.6353L32 56.4881L8 42.6353V28.7825L32 14.9297Z"
+							/>
+							<path class="inner" d="M32 42.638L56 28.7852M32 42.638L8 28.7852M32 42.638V56.4908" />
+							<path
+								class="face accent"
+								d="M32.0039 8L44.0039 14.9264V28.7792L32.0039 35.7056L20.0039 28.7792V14.9264L32.0039 8Z"
+							/>
+							<path
+								class="inner accent"
+								d="M32.0039 21.8522L44.0039 14.9258M32.0039 21.8522L20.0039 14.9258M32.0039 21.8522V35.705"
+							/></svg
 						>Situations
 					</dt>
 					<dd class="text-lg">Succession, growth, buy-out, carve-out</dd>
 				</div>
 			</dl>
-			<hr class="rule" />
-			<div class="site-grid" id="contact">
-				<div class="contact-block" data-col="1-5">
-					<h2>Let's get this conversation started. Use the form or send us an email.</h2>
-					<ul class="contacts">
-						<li>
-							<a class="contact" href="mailto:info@foremancapital.nl"
-								><span class="contact-icon mail"></span
-								><span class="contact-text"
-									><span class="text-sm">Email Address</span
-									><span class="text-h5">info@foremancapital.nl</span></span
-								></a
-							>
-						</li>
-						<li>
-							<a class="contact" href="tel:+31204706944"
-								><span class="contact-icon phone"></span
-								><span class="contact-text"
-									><span class="text-sm">Phone Number</span
-									><span class="text-h5">+31 (0)20 470 69 44</span></span
-								></a
-							>
-						</li>
-					</ul>
-				</div>
-				<form
-					class="form-lg"
-					data-col="7-12"
-					action="#"
-					method="post"
-					enctype="multipart/form-data"
-					data-pattern="P-FORM"
-				>
-					<div class="row" data-per-row="2">
-						<div class="field">
-							<label class="text-base" for="ic-name">Your Name</label
-							><input
-								class="input input-lg text-base"
-								id="ic-name"
-								name="name"
-								type="text"
-								autocomplete="name"
-								placeholder="John Doe"
-								required=""
-							/>
-						</div>
-						<div class="field">
-							<label class="text-base" for="ic-firm">Firm</label
-							><input
-								class="input input-lg text-base"
-								id="ic-firm"
-								name="firm"
-								type="text"
-								autocomplete="organization"
-								placeholder="ex. Law Firm"
-								required=""
-							/>
-						</div>
-						<div class="field">
-							<label class="text-base" for="ic-email">Email Address</label
-							><input
-								class="input input-lg text-base"
-								id="ic-email"
-								name="email"
-								type="email"
-								autocomplete="email"
-								placeholder="johdoe@gmail.com"
-								required=""
-							/>
-						</div>
-						<div class="field">
-							<p class="text-base field-label" id="file-label">Upload file</p>
-							<div class="upload">
-								<input
-									class="upload-input"
-									type="file"
-									id="file"
-									name="file"
-									accept=".pdf,.docx"
-									aria-labelledby="file-label file-hint"
-								/><span class="upload-tile"
-									><span class="wf-icon" style="inline-size: 24px" aria-hidden="true"></span></span
-								><span class="upload-text"
-									><span class="text-base upload-title">Upload new file</span
-									><span class="text-sm" id="file-hint"
-										>Support PDF, DOCX file ( under 10mb)</span
-									></span
-								>
-							</div>
-						</div>
-					</div>
-					<div class="form-foot">
-						<button class="btn btn-solid btn-lg text-label" type="submit">
-							Submit<span class="arrow" aria-hidden="true"
-								><span
-									><svg class="icon" viewBox="0 0 16 16" fill="none">
-										<path
-											d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-											stroke="currentColor"
-											stroke-width="1.5"
-										></path></svg
-									><svg class="icon" viewBox="0 0 16 16" fill="none">
-										<path
-											d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-											stroke="currentColor"
-											stroke-width="1.5"
-										></path></svg></span
-							></span>
-						</button>
-						<p class="text-sm">
-							Treated as confidential. We do not share it outside the deal team, and we will sign
-							your NDA on request.
-						</p>
-					</div>
-				</form>
-			</div>
+		</div>
+	</section>
+
+	<!-- Let's get this conversation started: P-CONTACT (the same block as the Contact dialog), under a rule -->
+	<section class="section ct-section" data-pattern="P-CONTACT">
+		<div class="site-container">
+			<hr class="rule ct-rule" />
+			<ContactForm id="ic" />
 		</div>
 	</section>
 </Page>

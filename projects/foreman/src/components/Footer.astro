@@ -1,4 +1,5 @@
 ---
+import Photo from '@/components/Photo.astro'
 // P-FOOTER (DESIGN.md)
 ---
 
@@ -6,51 +7,55 @@
 	<div class="site-container">
 		<div class="site-grid">
 			<div class="ft-brand">
-				<a href="/" aria-label="Foreman Capital, home"
-					><span class="ft-logo wf-logo">Foreman Capital</span></a
-				>
+				<a href="/"><span class="ft-logo logo-text">Foreman Capital</span></a>
 				<ul class="ft-contact text-base">
 					<li>
 						<a href="tel:+31204706944"
 							><span class="ft-icon"
-								><span class="wf-icon" style="inline-size: 16px" aria-hidden="true"></span></span
+								><img src="/icons/phone.svg" width="16" height="16" alt="" /></span
 							>+31 (0)20 470 69 44</a
 						>
 					</li>
 					<li>
 						<a href="mailto:info@foremancapital.nl"
 							><span class="ft-icon"
-								><span class="wf-icon" style="inline-size: 16px" aria-hidden="true"></span></span
+								><img src="/icons/mail.svg" width="16" height="16" alt="" /></span
 							>info@foremancapital.nl</a
 						>
 					</li>
 					<li>
-						<a href="https://www.linkedin.com/company/foreman-capital/"
+						<a
+							href="https://www.linkedin.com/company/foreman-capital/"
+							target="_blank"
+							rel="noopener"
 							><span class="ft-icon"
-								><span class="wf-icon" style="inline-size: 16px" aria-hidden="true"></span></span
+								><img src="/icons/linkedin.svg" width="16" height="16" alt="" /></span
 							>LinkedIn</a
 						>
 					</li>
 				</ul>
-				<button
-					class="lang text-sm"
-					type="button"
-					popovertarget="lang-footer"
-					aria-label="EN: choose a language"
-				>
-					EN<svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-						<path
-							d="M13 6 8 11 3 6"
-							stroke="currentColor"
-							stroke-width="1.5"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-						></path>
-					</svg>
-				</button>
-				<div class="lang-list text-sm" id="lang-footer" popover="">
-					<a href="#" hreflang="nl" lang="nl">NL</a><a href="#" hreflang="de" lang="de">DE</a
-					><a href="#" hreflang="da" lang="da">DA</a>
+				<div class="lang-dd">
+					<button
+						class="lang text-sm"
+						type="button"
+						aria-expanded="false"
+						aria-controls="lang-footer"
+						aria-label="EN: choose a language"
+					>
+						EN<svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+							<path
+								d="M13 6 8 11 3 6"
+								stroke="currentColor"
+								stroke-width="1.5"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+						</svg>
+					</button>
+					<div class="lang-list text-sm" id="lang-footer" hidden>
+						<a href="#" hreflang="nl" lang="nl">NL</a><a href="#" hreflang="de" lang="de">DE</a
+						><a href="#" hreflang="da" lang="da">DA</a>
+					</div>
 				</div>
 			</div>
 			<ul class="ft-list text-label">
@@ -67,27 +72,18 @@
 				<li><a href="#">Privacy policies</a></li>
 			</ul>
 			<div class="ft-office">
-				<span
-					class="wf-img"
-					style="aspect-ratio: 930 / 523; inline-size: min(930px, 100%)"
-					role="img"
-					aria-label="WTC Amsterdam"
-				></span>
+				<Photo width={930} height={523} alt="WTC Amsterdam" />
 				<p class="text-h5">Netherlands</p>
 				<address class="text-sm">
 					WTC Amsterdam Tower One<br />24th floor Zuidplein 202<br />1077 XV Amsterdam
 				</address>
 			</div>
 			<div class="ft-office">
-				<span
-					class="wf-img"
-					style="aspect-ratio: 930 / 821; inline-size: min(930px, 100%)"
-					role="img"
-					aria-label="Copenhagen office"
-				></span>
+				<Photo width={930} height={821} alt="Copenhagen office" />
 				<p class="text-h5">Denmark</p>
 				<address class="text-sm">
-					Foreman Capital ApS<br />Zieglers Gaard<br />Nybrogade 12<br />1203 Copenhagen K
+					Foreman Capital ApS<br />Zieglers Gaard <br class="br-desk" />Nybrogade 12<br />1203
+					Copenhagen K
 				</address>
 			</div>
 		</div>

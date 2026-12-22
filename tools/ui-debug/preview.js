@@ -5,7 +5,7 @@
 // - ui-first: a hero, as the first view of its page: the nav over it and what follows, in a frame as tall as a window
 //   (the frame sets that height, so nothing is hidden and 100svh is the real one)
 // - ui-token: a custom property for the page, --name:value, as often as needed. The design system sends DESIGN.md's colours,
-//   so a part looks as documented even where the project shows itself in others (Foreman's wireframe greys)
+//   so a part looks as documented even where the project shows itself in others
 // The rest of the page is hidden, not removed: the part keeps the CSS its place on the page gives it.
 {
 	const query = new URLSearchParams(location.search)

@@ -1,5 +1,5 @@
 /*
- * Foreman's tokens and parts are in foreman.css (foreman-ds's base.css, unchanged).
+ * Foreman's tokens and parts are in foreman.css and site.css (the staging site's base.css and site.css).
  * This file keeps the breakpoints as custom media and maps the template's token names
  * onto Foreman's, so global.css and the layout work on both.
  */
@@ -11,7 +11,8 @@
 @custom-media --motion (prefers-reduced-motion: no-preference);
 
 :root {
-	--font-sans: 'Switzer', ui-sans-serif, system-ui, sans-serif;
+	--font-sans: 'Switzer', Arial, Helvetica, sans-serif;
+	--bg-white: #fff; /* DESIGN.md's name; staging writes the value */
 	--txt-on-brand: var(--txt-white);
 	--txt-muted: var(--txt-light);
 	--header-h: 84px;

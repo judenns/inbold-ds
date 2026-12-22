@@ -1,0 +1,2248 @@
+/* The staging site's site.css (built from its src/site.css), copied as it is but for the font files (fonts.css). */
+/* Foreman Capital – site.css: ONLY what base.css (the designer's stylesheet, loaded first, never edited) does not have.
+   The designer's three approved pages (Home, Portfolio, Case) need nothing from this file: they are built from base.css alone.
+   Everything here is on base.css's tokens and follows its rules: mobile first, hover only
+   @media (hover: hover) and (min-width: 80rem).
+
+   Contents
+   1. Font files and the font fallback
+   2. Small helpers for the other pages (a column of blocks 40 apart)
+   3. Nav: the current section on a CMS item page, the current page in the menu
+   4. Kept as they were (Known gaps, "keep current design"): contact cards, team grid, team member page, back link
+   5. Contact dialog (the nav's Contact)
+   6. ESG page (Figma "ESG"): the full-width photo, the SFDR split, the document rows
+   7. Language dropdown (our own: replaces base.css's popover and anchor positioning, which iOS Safari misplaced)
+*/
+
+/* ---------- 2. Helpers ---------- */
+/* a column of blocks 40 apart (a head over its form, a fund's title over its facts) */
+.stack {
+	display: grid;
+	gap: 40px;
+	align-content: start;
+	justify-items: start;
+}
+.stack > * {
+	max-width: 100%;
+}
+.stack > :is(.row, .head, .prose, .form-foot, form) {
+	justify-self: stretch;
+}
+
+/* ---------- 3. Nav ---------- */
+/* a CMS item page (a company, a team member) underlines its section in the bar. In Webflow the current link gets the class
+   w--current (Webflow adds it itself); it takes the same underline as base.css's aria-current="page" */
+.nav-link:is(.is-section, .w--current) {
+	background-size: 100% 2px;
+}
+/* the menu (below desktop): the current page underlined, so it is not shown by position alone */
+.nav-menu-links a:is([aria-current='page'], .is-section, .w--current) {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 6px;
+}
+
+/* ---------- 4. Kept as they were (Known gaps) ---------- */
+/* contact cards (Investors, "Who to call"): photo and details; on hover a red fill and white text */
+.ct-card {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	align-items: flex-start;
+	gap: 20px;
+	padding: 20px;
+	overflow: hidden;
+	border: 1px solid var(--bd-default);
+	color: var(--txt-strong);
+	background-color: var(--bg-default);
+	transition: border-color 312ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ct-card::before {
+	content: '';
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: 0;
+	z-index: -1;
+	width: 72px;
+	background-color: var(--bg-brand);
+	opacity: 0;
+	transition:
+		width 312ms cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 312ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ct-photo {
+	flex: 0 0 38%;
+	width: 38%;
+	aspect-ratio: 223 / 319;
+	object-fit: cover;
+	outline: 1px solid rgb(0 0 0 / 0.1);
+	outline-offset: -1px;
+}
+.ct-body {
+	display: grid;
+	gap: 20px;
+	min-width: 0;
+	padding-block-end: 48px;
+}
+.ct-name {
+	color: var(--txt-brand);
+}
+.ct-meta {
+	display: grid;
+	gap: 12px;
+	color: var(--txt-default);
+}
+.ct-meta b {
+	display: block;
+	font-weight: 500;
+	color: var(--txt-strong);
+}
+.ct-links {
+	display: flex;
+	gap: 16px;
+	color: var(--txt-brand);
+}
+.ct-corner {
+	position: absolute;
+	inset-inline-end: 0;
+	inset-block-end: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	border-block-start: 1px solid var(--bd-default);
+	border-inline-start: 1px solid var(--bd-default);
+	color: var(--txt-brand);
+}
+.ct-corner .icon {
+	transform: rotate(-45deg);
+	transition: transform 312ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ct-name,
+.ct-meta,
+.ct-meta b,
+.ct-links,
+.ct-corner {
+	transition: color 312ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 80rem) {
+	.ct-card {
+		gap: clamp(20px, -40px + 4.6875vw, 36px);
+		padding: 32px 24px;
+	}
+	.ct-photo {
+		flex-basis: 41%;
+		width: 41%;
+	}
+}
+@media (hover: hover) and (min-width: 80rem) {
+	.ct-card:hover {
+		border-color: var(--bd-brand);
+	}
+	.ct-card:hover::before {
+		width: 100%;
+		opacity: 1;
+	}
+	.ct-card:hover .ct-name,
+	.ct-card:hover .ct-meta,
+	.ct-card:hover .ct-meta b,
+	.ct-card:hover .ct-links,
+	.ct-card:hover .ct-corner {
+		color: var(--txt-white);
+	}
+	.ct-card:hover .ct-corner .icon {
+		transform: none;
+	}
+}
+
+/* team grid (Team, Figma 2026-12-18): 4:5 photos, four a row on desktop (20 apart, rows 100 apart), one on a phone (60 apart);
+   16 under the photo the text row: the name (h5) over the role line (Text Light, its words 9 apart), 16 under them Email and
+   LinkedIn (underlined), a 24 arrow 40 in from the right. On hover (kept from before, Figma has none) a red bar under the text */
+.tm-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 60px var(--grid-gutter);
+}
+@media (min-width: 48rem) {
+	.tm-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (min-width: 64rem) {
+	.tm-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+@media (min-width: 80rem) {
+	.tm-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 100px 20px;
+	}
+}
+.tm-card {
+	display: flex;
+	flex-direction: column;
+	color: var(--txt-strong);
+}
+.tm-card .media {
+	display: block;
+	overflow: hidden;
+	outline: 0;
+}
+.tm-card .photo {
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	outline: 0;
+	transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tm-text {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding-block-start: 16px;
+	padding-inline-end: 40px;
+}
+.tm-info {
+	display: grid;
+	gap: 16px;
+}
+.tm-id {
+	display: grid;
+	gap: 8px;
+}
+.tm-bar {
+	position: absolute;
+	inset-block: 0 -12px;
+	inset-inline-start: 0;
+	width: 100%;
+	background-color: var(--bg-brand);
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 312ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tm-text > :not(.tm-bar) {
+	position: relative;
+	transition:
+		color 312ms cubic-bezier(0.22, 1, 0.36, 1),
+		transform 312ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tm-role {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 9px;
+	color: var(--txt-light);
+	text-transform: uppercase;
+}
+.tm-text .ct-links {
+	gap: 16px;
+	color: var(--txt-brand);
+}
+.tm-text .ct-links > span {
+	text-decoration: underline;
+	text-decoration-thickness: 10%;
+	text-underline-offset: 20%;
+}
+.tm-arrow {
+	flex-shrink: 0;
+	width: 24px;
+	height: 24px;
+	color: var(--txt-brand);
+}
+@media (hover: hover) and (min-width: 80rem) {
+	.tm-card:hover .tm-bar {
+		transform: scaleX(1);
+	}
+	.tm-card:hover .tm-text > :not(.tm-bar),
+	.tm-card:hover .tm-role,
+	.tm-card:hover .ct-links {
+		color: var(--txt-white);
+	}
+	.tm-card:hover .tm-info {
+		transform: translateX(8px);
+	}
+	.tm-card:hover .photo {
+		transform: scale(1.05);
+	}
+}
+/* Round 2 — team grid on mobile (Figma 2407:12061): a 148×185 photo beside the text, 20 apart,
+   rows 40 apart; name and role at the top, links + arrow pinned to the photo's bottom edge */
+@media (max-width: 47.99rem) {
+	.tm-grid {
+		gap: 40px;
+	}
+	.tm-grid .tm-card {
+		flex-direction: row;
+		align-items: stretch;
+		gap: 20px;
+	}
+	.tm-grid .tm-card .media {
+		flex: 0 0 148px;
+	}
+	.tm-grid .tm-text {
+		flex: 1 1 auto;
+		min-width: 0;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 24px;
+		padding: 0;
+	}
+	.tm-grid .tm-info {
+		flex: 1 1 auto;
+		align-content: space-between;
+		gap: 16px;
+	}
+	.tm-grid .tm-role {
+		flex-direction: column;
+		gap: 4px;
+		line-height: 1.3;
+		text-transform: none;
+	}
+	.tm-grid .tm-bar {
+		display: none;
+	}
+	.tm-grid .tm-arrow {
+		width: 20px;
+		height: 20px;
+	}
+}
+/* the section: 160 from the hero and to the footer (the section gap, not the band's 120) */
+.hero + .section.tm-section {
+	padding-block: var(--section-gap);
+}
+
+/* Team member page (redesigned 21 Dec 2026, Figma 2548:8320 desktop / 2549:3791 mobile).
+   Phone: back link, 40, the 4:5 portrait the whole width, 20, the name (H3) 8 over the office line, 32, Email and LinkedIn;
+   60 to a rule, 60 to Background (H4, 20, the text), 60 to the deals (rows 16 + 16 apart, a hairline under all but the last).
+   Tablet (768–1279, the 21 Dec brief): the back link over the rest; the portrait on half the width, the name 64 beside it,
+   centred on it; the rest on the whole width (768) or columns 2–7 (1024); text at most 65ch.
+   Desktop: the back link on 1–3 beside the rest on 4–9, the portrait 3 of those 6 columns; 80 between the blocks. */
+.section.member {
+	padding-block: clamp(2.5rem, 1.544rem + 3.922vw, 6.25rem) var(--section-gap);
+} /* 40 under the bar at 390, 100 at 1920 */
+.member .site-grid {
+	row-gap: 0;
+	align-items: start;
+}
+.link.link-back {
+	justify-self: start;
+	margin-block-end: 40px;
+}
+.link-back .icon {
+	transform: rotate(180deg);
+}
+.tmd-body {
+	display: grid;
+	min-width: 0;
+}
+.tmd-profile {
+	display: grid;
+	gap: 20px;
+}
+.tmd-photo {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	outline: 1px solid rgb(0 0 0 / 0.1);
+	outline-offset: -1px;
+}
+.tmd-info {
+	display: grid;
+	gap: 32px;
+	align-content: center;
+	justify-items: start;
+}
+.tmd-id {
+	display: grid;
+	gap: 8px;
+}
+.tmd-meta {
+	color: var(--txt-default);
+}
+.tmd-links {
+	display: flex;
+	gap: 16px;
+	color: var(--txt-brand);
+}
+.tmd-links a {
+	text-decoration: underline;
+	text-decoration-thickness: 10%;
+	text-underline-offset: 20%;
+}
+.tmd-rule {
+	height: 0;
+	margin: 60px 0;
+	border: 0;
+	border-block-start: 1px solid var(--bd-default);
+}
+.tmd-sec {
+	display: grid;
+	gap: 20px;
+}
+.tmd-bg p {
+	color: var(--txt-default);
+}
+.tmd-deals {
+	margin-block-start: 60px;
+}
+.tmd-deal-list {
+	display: grid;
+	gap: 16px;
+}
+.tmd-deal {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+	padding-block: 16px;
+	border-block-end: 1px solid rgb(0 0 0 / 0.1);
+	color: var(--txt-default);
+	transition: color 150ms ease;
+}
+.tmd-deal:last-child {
+	border-block-end: 0;
+}
+@media (min-width: 48rem) {
+	.tmd-profile {
+		grid-template-columns: calc(50% - var(--grid-gutter) / 2) minmax(0, 1fr);
+		column-gap: 64px;
+	}
+	.tmd-info {
+		align-self: center;
+	}
+}
+@media (min-width: 48rem) and (max-width: 79.99rem) {
+	.member .site-grid > .link-back {
+		grid-column: 1 / -1;
+	}
+	.tmd-bg p {
+		max-inline-size: 65ch;
+	}
+}
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+	.member .site-grid > .tmd-body {
+		grid-column: 2 / 8;
+	}
+}
+@media (min-width: 80rem) {
+	.member .site-grid > .link-back {
+		grid-column: 1 / 4;
+		grid-row: 1;
+		margin-block-end: 0;
+	}
+	.member .site-grid > .tmd-body {
+		grid-column: 4 / 10;
+		grid-row: 1;
+	}
+	.tmd-rule {
+		margin-block: 80px;
+	}
+	.tmd-deals {
+		margin-block-start: 80px;
+	}
+}
+@media (hover: hover) and (min-width: 80rem) {
+	.link-back:hover {
+		animation: link-redraw 1655ms infinite;
+	}
+	.tmd-links a:hover,
+	.tmd-deal:hover {
+		color: var(--txt-brand-hover, var(--txt-brand));
+	}
+	.tmd-deal:hover {
+		color: var(--txt-brand);
+	}
+}
+
+/* ---------- 5. Contact dialog (the nav's Contact, the menu's Contact, "Start a conversation") ---------- */
+.contact-dialog {
+	width: calc(100% - 24px);
+	max-width: 76rem;
+	max-height: calc(100% - 24px);
+	margin: auto;
+	padding: 0;
+	border: 0;
+	color: var(--txt-default);
+	background-color: var(--bg-default);
+}
+.contact-dialog::backdrop {
+	background-color: rgb(0 0 0 / 0.6);
+}
+.contact-inner {
+	position: relative;
+	display: grid;
+	gap: 40px;
+	padding: 48px 20px 32px;
+}
+@media (min-width: 48rem) {
+	.contact-inner {
+		padding: 56px 40px 48px;
+	}
+}
+.dialog-close {
+	position: absolute;
+	inset-block-start: 8px;
+	inset-inline-end: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	color: var(--txt-strong);
+	background: none;
+	cursor: pointer;
+}
+.dialog-close .icon {
+	width: 20px;
+	height: 20px;
+}
+@media (hover: hover) and (min-width: 80rem) {
+	.dialog-close:hover {
+		color: var(--txt-brand);
+	}
+}
+
+/* ---------- 6. ESG page ---------- */
+/* the title: "Environment," is 5.5em wide, wider than a phone's column at the h1 size; it scales down just enough to stay whole */
+.esg-title {
+	font-size: min(var(--fs-h1), calc((100vw - 2 * var(--grid-margin)) / 5.6));
+}
+/* the full-width photo: 16:9, portrait (350:467) on a phone, under a 10% shade as in the design */
+.esg-photo {
+	aspect-ratio: 350 / 467;
+	filter: brightness(0.9);
+}
+@media (min-width: 48rem) {
+	.esg-photo {
+		aspect-ratio: 16 / 9;
+	}
+}
+/* SFDR: on a phone the head, the photo, then the documents, --subsection-gap apart (60 at 390); on desktop the square photo on 1–6
+   over both rows, the head at the foot of the first row and the documents at the top of the second, so the text sits centred on
+   the photo with 100 between head and documents */
+.sfdr {
+	row-gap: var(--subsection-gap);
+}
+@media (min-width: 80rem) {
+	.sfdr > .photo {
+		grid-row: 1 / span 2;
+		align-self: center;
+	}
+	.sfdr > .head {
+		grid-row: 1;
+		align-self: end;
+	}
+	.sfdr > .docs {
+		grid-row: 2;
+		align-self: start;
+	}
+}
+/* the documents: rows 16 above and below, a 1px rule between them (none under the last); a red file icon, the name (h6) and a
+   download icon at the end. On hover a white (--bg-default) fill slides in from the start and reaches 16 past the row's ends */
+.docs {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.docs li + li {
+	border-block-start: 1px solid var(--bd-default);
+}
+.doc {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding-block: 16px;
+	color: var(--txt-brand);
+}
+.doc > span {
+	flex: 1;
+	min-width: 0;
+}
+.doc-file {
+	flex-shrink: 0;
+	width: 24px;
+	height: 24px;
+}
+.doc-dl {
+	flex-shrink: 0;
+	width: 20px;
+	height: 20px;
+}
+.doc::before {
+	content: '';
+	position: absolute;
+	inset-block: 0;
+	inset-inline: -16px;
+	z-index: -1;
+	background-color: var(--bg-default);
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.doc:focus-visible {
+	outline-offset: 0;
+}
+@media (min-width: 80rem) {
+	.doc {
+		gap: 16px;
+	}
+	.doc-file {
+		width: 32px;
+		height: 32px;
+	}
+	.doc-dl {
+		width: 24px;
+		height: 24px;
+	}
+}
+@media (hover: hover) and (min-width: 80rem) {
+	.doc:hover::before {
+		transform: scaleX(1);
+	}
+}
+
+/* ---------- 7. Language dropdown ----------
+   base.css opens the language list as a popover placed with anchor positioning; iOS Safari stretched it over the screen.
+   As before the design guide (Webflow's Dropdown): the button and its list share a wrapper, .lang-dd, and the list hangs from
+   it (under the button in the bar, over it in the menu and the footer), hugging its links with 5px at the sides; the colours
+   stay base.css's (red with white links; white with red links in the menu). foreman-ui.js opens and closes it
+   (aria-expanded and hidden; a click outside or Escape closes it). In Webflow: the native Dropdown element. */
+.lang-dd {
+	position: relative;
+	display: flex;
+} /* flex: the button sits on no text line, so the list meets its edge exactly */
+.lang-dd .lang-list {
+	position: absolute;
+	inset-block-start: 100%;
+	inset-inline-start: 0;
+	z-index: 60;
+	display: grid;
+	min-width: 100%;
+	padding-inline: 5px;
+	opacity: 1;
+	translate: none;
+}
+.lang-dd .lang-list[hidden] {
+	display: none;
+}
+:is(.footer, .nav-menu) .lang-dd .lang-list {
+	inset-block: auto 100%;
+	translate: none;
+} /* beats base.css's closed-popover nudge */
+.lang[aria-expanded='true'] .icon {
+	transform: rotate(180deg);
+	transition-duration: 150ms;
+}
+.nav[data-hidden]:has(.lang[aria-expanded='true']) {
+	translate: none;
+} /* the bar stays while its list is open */
+/* the wrapper takes the button's place in the layouts base.css gives the button */
+.ft-brand .lang-dd {
+	margin-block-start: auto;
+}
+@media (max-width: 79.99rem) {
+	.nav-util .lang-dd {
+		display: none;
+	}
+	.nav-menu .lang-dd {
+		align-self: flex-start;
+		margin-block-start: auto;
+	}
+}
+@media (max-width: 47.99rem) {
+	.footer .lang-dd {
+		order: 5;
+		align-self: flex-start;
+		margin-block-start: -12px;
+	}
+	.footer .lang-dd .lang {
+		margin-block-start: 0;
+	}
+} /* base.css's 12 pull-up moves to the wrapper, so the list starts at the button */
+
+/* ---------- 8. Redesign 2026-12-18 (Figma section 2434:3538) ----------
+   The designer's changes on top of base.css, page by page. */
+
+/* Home: hero. On a phone the intro alone (no eyebrow) */
+@media (max-width: 47.99rem) {
+	.hero-home .hero-side > .text-sm {
+		display: none;
+	}
+}
+
+/* Home: track record. Desktop: the text block 600 wide (563 on 8–11), the two number columns 287 wide and spread.
+   Phone: the head, the photo, the numbers, 60 apart; numbers Medium, 8 over a 16/1.4 label */
+@media (min-width: 80rem) {
+	.track .site-grid > div.center {
+		width: calc(100% * 600 / 563);
+		max-width: 600px;
+	}
+	.track .row:has(> .stat) {
+		grid-template-columns: repeat(2, minmax(0, 287px));
+		justify-content: space-between;
+	}
+	.track .stat {
+		gap: 0;
+	} /* the label sits right under the number (2026-12-18 round 2) */
+}
+@media (max-width: 47.99rem) {
+	.track .site-grid {
+		row-gap: 60px;
+	}
+	.track .site-grid > div.center {
+		display: contents;
+	}
+	.track .site-grid > div.center > * {
+		grid-column: 1 / -1;
+	}
+	.track .site-grid > .photo {
+		order: 2;
+	}
+	.track .row:has(> .stat) {
+		order: 3;
+		margin-block-start: 0;
+	}
+	.track .stat {
+		gap: 8px;
+	}
+	.track .stat .text-display {
+		font-weight: 500;
+	}
+	.track .stat > .text-sm {
+		max-width: none;
+		font-size: 16px;
+		line-height: 1.4;
+	}
+}
+
+/* Home: how we build value. The title on the full 852, the cards 40 apart (desktop); phone: the number 20, 60 around each rule */
+.cta[data-col] > .head {
+	max-width: none;
+}
+@media (min-width: 80rem) {
+	.row:has(> .value-card) {
+		column-gap: 40px;
+	}
+}
+@media (max-width: 47.99rem) {
+	.value-card .num {
+		font-size: 20px;
+		line-height: 1.4;
+		letter-spacing: -0.02em;
+	}
+	.row:has(> .value-card) {
+		row-gap: 60px;
+	}
+	.value-card + .value-card {
+		padding-block-start: 60px;
+	}
+}
+
+/* Home: portfolio preview. The case cards 20 apart (desktop); the button 60 under them on a phone */
+@media (min-width: 80rem) {
+	.row:has(> .case-card) {
+		column-gap: 20px;
+	}
+}
+@media (max-width: 47.99rem) {
+	.more {
+		margin-block-start: 60px;
+	}
+}
+
+/* Footer. Desktop: the wordmark's top on the links' first line (the hammer rises 26 above it); the two offices 30 apart
+   across x1171–1820 at 1920 (649, or cols 8–12 when narrower). Phone: the Danish address on three lines */
+@media (min-width: 80rem) {
+	.ft-logo {
+		margin-block-start: -26px;
+	}
+	.footer .site-grid > .ft-office {
+		grid-row: 1;
+		grid-column: 8 / 13;
+		justify-self: end;
+		width: calc((min(649px, 100%) - 30px) / 2);
+	}
+	.footer .site-grid > .ft-office:nth-child(4) {
+		margin-inline-end: calc((min(649px, 100%) - 30px) / 2 + 30px);
+	}
+}
+@media (max-width: 47.99rem) {
+	br.br-desk {
+		display: none;
+	}
+}
+
+/* Page heroes (every page): the title and side text 80 above the foot on desktop (60 before) */
+@media (min-width: 80rem) {
+	.hero:not(.hero-home) {
+		padding-block-end: 80px;
+	}
+}
+/* A page hero that runs on under its photo on a phone (Team, Investors, a case): the photo fills the top --hero-photo of a black
+   block and fades into it; the title overlaps the photo's foot, the intro sits on the black, 60 above the hero's foot */
+@media (max-width: 47.99rem) {
+	.hero.hero-fade {
+		--hero-photo: 174.36vw;
+		min-height: calc(var(--hero-photo) + 132px);
+		padding-block: 104px 60px;
+	} /* 812 at 390: the text at the foot, over the photo's fade */
+	.hero-fade .hero-img,
+	.hero-fade::after {
+		inset: 0 0 auto;
+		height: var(--hero-photo);
+	}
+	.hero.hero-fade::after {
+		background-image:
+			linear-gradient(180deg, rgb(0 0 0 / 0) 45.44%, rgb(0 0 0) 91.84%),
+			linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.1));
+	}
+}
+@media (min-width: 48rem) {
+	.hero-team .hero-side > .text-lg {
+		line-height: 1.3;
+	}
+}
+
+/* Boxed facts (Investment criteria, Our approach's How we invest), Figma 2026-12-18 round 2: everything from the top, so the
+   labels and values line up across a row: the 64 icon, 40, the label (uppercase, Label), 16, the value (Body Large 1.3);
+   from tablet 320 tall, padded 48 60 (60 round on Our approach); on a phone 32 round, the icon 32 over the label, 8 to the value */
+.fact.boxed dt {
+	font-size: var(--fs-label);
+	line-height: 1;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--txt-strong);
+}
+.fact.boxed dd {
+	line-height: 1.3;
+}
+.fact.boxed {
+	align-content: start;
+	padding: 32px;
+}
+.fact.boxed .content-icon {
+	display: block;
+	width: 64px;
+	height: 64px;
+	margin-block-end: 32px;
+}
+@media (min-width: 48rem) {
+	.fact.boxed {
+		min-height: 320px;
+		gap: 16px;
+		padding: 48px 60px;
+	}
+	.fact.boxed .content-icon {
+		margin-block-end: 40px;
+	}
+	.ap-invest .fact.boxed {
+		padding: 60px;
+	}
+}
+
+/* Investment criteria (Figma 2026-12-18): the hero is the title alone; the statement 160 under it (80 on a phone), the cards 100
+   under the statement (60), the rule 160 under them, the contact block 160 under the rule and 160 over the footer */
+@media (max-width: 47.99rem) {
+	.hero.hero-ic {
+		padding-block-end: 60px;
+	}
+}
+.hero + .section.ic-what {
+	padding-block: var(--section-gap) 0;
+}
+.ic-what .head h2 {
+	text-wrap: balance;
+}
+.ic-what .after-head {
+	margin-block-start: clamp(60px, 47.4px + 3.24vw, 100px);
+}
+.section.ct-section {
+	padding-block: var(--section-gap);
+}
+.ct-rule {
+	margin: 0 0 var(--section-gap);
+}
+
+/* P-CONTACT: the heading and the contact list beside the form (stacked on a phone, 60 apart) */
+.ct-block {
+	row-gap: 60px;
+	align-items: start;
+}
+.ct-title {
+	max-width: 565px;
+	text-wrap: wrap;
+} /* the Figma breaks: "…conversation / started. Use the form or / send us an email." */
+.ct-list {
+	display: grid;
+	gap: clamp(24px, 21.5px + 0.64vw, 32px);
+	margin-block-start: clamp(60px, 53.7px + 1.62vw, 80px);
+}
+.ct-list a {
+	display: inline-flex;
+	align-items: center;
+	gap: clamp(16px, 14.7px + 0.32vw, 20px);
+	color: inherit;
+}
+.ct-ic {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 48px;
+	height: 48px;
+	border: 0.5px solid var(--bd-brand);
+	border-radius: 50%;
+	color: var(--txt-brand);
+	background-color: transparent;
+	transition:
+		background-color 200ms ease-out,
+		color 200ms ease-out,
+		box-shadow 200ms ease-out;
+}
+.ct-ic svg {
+	width: 16px;
+	height: 16px;
+}
+.ct-line {
+	display: grid;
+	gap: 2px;
+}
+.ct-line > .text-sm {
+	color: var(--txt-default);
+}
+.ct-line > .text-h5 {
+	font-weight: 500;
+	color: var(--txt-brand);
+	text-decoration: underline 1px transparent;
+	text-underline-offset: 0.2em;
+	transition: text-decoration-color 150ms linear;
+}
+/* round 2 hover (Figma "Hover"): the circle fills brand red with a white icon (a faint white inner edge), the value underlines */
+@media (hover: hover) and (min-width: 80rem) {
+	.ct-list a:hover .text-h5 {
+		text-decoration-color: currentColor;
+	}
+	.ct-list a:hover .ct-ic {
+		color: var(--txt-white);
+		background-color: var(--bg-brand);
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+	}
+}
+
+/* the form: fields 40 apart (24 on a phone), name and firm side by side from tablet; labels Body bold, black, 4 over a 64 white
+   field (56 on a phone) with a light edge; a full-width Submit with the note centred 16 under it */
+.ct-form {
+	display: grid;
+	gap: clamp(24px, 19px + 1.3vw, 40px);
+}
+.ct-fields {
+	display: grid;
+	gap: clamp(24px, 19px + 1.3vw, 40px) 16px;
+}
+@media (min-width: 48rem) {
+	.ct-fields {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.ct-wide {
+		grid-column: 1 / -1;
+	}
+}
+.ct-form .field {
+	gap: 4px;
+}
+.ct-form .field label {
+	color: var(--txt-strong);
+}
+.ct-form .input {
+	min-height: clamp(56px, 53.5px + 0.64vw, 64px);
+	padding: 16px;
+	border-color: var(--bd-default);
+	background-color: #fff;
+}
+.ct-form .input::placeholder {
+	color: var(--txt-light);
+	opacity: 1;
+}
+/* round 2 hover: a field's edge turns brand red; the upload zone fills Brand Muted and its plus tile turns white */
+.ct-form .input {
+	transition: border-color 150ms ease;
+}
+@media (hover: hover) and (min-width: 80rem) {
+	.ct-form .input:hover {
+		border-color: var(--bd-brand);
+	}
+	.up-zone:hover .up-plus {
+		background-color: #fff;
+	}
+}
+.ct-submit {
+	display: grid;
+	gap: 16px;
+	text-align: center;
+}
+.ct-submit .btn {
+	justify-content: center;
+	width: 100%;
+	min-height: clamp(44px, 37.7px + 1.62vw, 64px);
+}
+/* a solid button while it works (Uploading...): the fill at half strength, no arrow, no hover */
+.btn-solid:disabled {
+	color: var(--txt-white);
+	background-color: color-mix(in srgb, var(--bg-brand) 50%, #fff);
+	background-image: none;
+	border-color: transparent;
+	cursor: default;
+} /* Figma: the button at 50% on white (#C68C8E) */
+.btn:disabled .arrow {
+	display: none;
+}
+
+/* the upload (Default: a dashed zone; Uploading: a file card filling 5% red as it goes; Done: the size, a green check, a bin) */
+.up-zone {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	min-height: clamp(72px, 69.5px + 0.64vw, 80px);
+	padding: 12px 16px;
+	border: 1px dashed var(--bd-brand);
+	background-color: #fff;
+	transition: background-color 150ms ease;
+}
+.up-input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	cursor: pointer;
+}
+.up-zone:has(.up-input:focus-visible) {
+	outline: 2px solid var(--bd-brand);
+	outline-offset: 2px;
+}
+@media (hover: hover) and (min-width: 80rem) {
+	.up-zone:hover {
+		background-color: var(--bg-brand-muted);
+	}
+}
+.up-plus {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 56px;
+	height: 56px;
+	border-radius: 2px;
+	color: var(--txt-brand);
+	background-color: var(--bg-brand-muted);
+	transition: background-color 150ms ease;
+}
+.up-plus svg {
+	width: 24px;
+	height: 24px;
+}
+.up-text {
+	display: grid;
+	gap: 4px;
+}
+.up-text > .bold {
+	color: var(--txt-brand);
+}
+.up-text > .text-sm {
+	color: var(--txt-default);
+}
+.up-card {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 16px;
+	border: 1px solid var(--bd-default);
+	border-radius: 8px;
+	overflow: hidden;
+	background-color: #fff;
+}
+.up-card[hidden],
+.up-zone[hidden] {
+	display: none;
+}
+.up-fill {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: 0;
+	width: var(--progress, 0%);
+	background-color: rgb(141 25 29 / 0.05);
+	transition: width 120ms linear;
+}
+.up-doc {
+	position: relative;
+	flex-shrink: 0;
+	display: flex;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	color: var(--bg-brand-light);
+}
+.up-doc svg {
+	width: 32px;
+	height: 40px;
+}
+.up-ext {
+	position: absolute;
+	inset-block-end: 6px;
+	inset-inline: 0;
+	font-size: 9px;
+	font-weight: 700;
+	line-height: 1;
+	text-align: center;
+	color: #fff;
+}
+.up-meta {
+	position: relative;
+	display: grid;
+	min-width: 0;
+}
+.up-name {
+	overflow: hidden;
+	color: var(--txt-brand);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.up-info {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--txt-default);
+}
+.up-check {
+	width: 16px;
+	height: 16px;
+	color: var(--txt-success);
+}
+.up-remove {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 32px;
+	height: 32px;
+	margin-inline-start: auto;
+	padding: 0;
+	border: 0;
+	color: var(--txt-light);
+	background: none;
+	cursor: pointer;
+}
+.up-remove svg {
+	width: 32px;
+	height: 32px;
+}
+@media (hover: hover) and (min-width: 80rem) {
+	.up-remove:hover {
+		color: var(--txt-brand);
+	}
+}
+[data-upload]:not([data-state='done']) :is(.up-check, .up-remove) {
+	display: none;
+}
+[data-upload][data-state='done'] .up-status {
+	display: none;
+}
+/* round 2: the upload in motion. Uploading: the card rises in, the red wash fills behind a soft moving sheen and the status
+   breathes; Done: the wash fades out, the green check pops in and the bin fades in. Off when the visitor asks for less motion.
+   In Webflow: the same CSS in the page's custom code (the script sets data-state), or an Interaction per state. */
+.up-fill {
+	transition:
+		width 120ms linear,
+		opacity 400ms ease 150ms;
+	overflow: hidden;
+}
+.up-fill::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background-image: linear-gradient(
+		90deg,
+		rgb(141 25 29 / 0),
+		rgb(141 25 29 / 0.08),
+		rgb(141 25 29 / 0)
+	);
+	transform: translateX(-100%);
+}
+[data-upload][data-state='uploading'] .up-card {
+	animation: up-rise 240ms ease-out both;
+}
+[data-upload][data-state='uploading'] .up-fill::after {
+	animation: up-sheen 1.1s ease-in-out infinite;
+}
+[data-upload][data-state='uploading'] .up-status {
+	animation: up-breathe 900ms ease-in-out infinite alternate;
+}
+[data-upload][data-state='done'] .up-fill {
+	opacity: 0;
+}
+[data-upload][data-state='done'] .up-check {
+	animation: up-pop 360ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+[data-upload][data-state='done'] .up-remove {
+	animation: up-fade 240ms ease-out 120ms both;
+}
+@keyframes up-rise {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+@keyframes up-sheen {
+	to {
+		transform: translateX(100%);
+	}
+}
+@keyframes up-breathe {
+	to {
+		opacity: 0.45;
+	}
+}
+@keyframes up-pop {
+	from {
+		opacity: 0;
+		transform: scale(0.3);
+	}
+}
+@keyframes up-fade {
+	from {
+		opacity: 0;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	[data-upload] :is(.up-card, .up-fill::after, .up-status, .up-check, .up-remove) {
+		animation: none !important;
+	}
+	[data-upload][data-state] .up-fill::after {
+		animation: none !important;
+	}
+}
+
+/* the Contact dialog holds the same block: a little more air at the sides */
+.contact-dialog {
+	outline: 0;
+} /* opened, the dialog itself takes focus: no ring around the whole box (its controls keep theirs) */
+@media (min-width: 80rem) {
+	.contact-inner {
+		padding: 80px 60px 60px;
+	}
+}
+@media (min-width: 80rem) {
+	[data-col='3-10'] {
+		--col: 3 / 11;
+	}
+} /* the grid's spans (base.css) plus the redesign's centred statement */
+.up-zone {
+	padding: 11px 12px;
+}
+@media (max-width: 47.99rem) {
+	.ct-form .input {
+		padding-block: 15px;
+	}
+	.up-plus {
+		width: 48px;
+		height: 48px;
+	}
+}
+@media (min-width: 80rem) {
+	[data-col='1-3'] {
+		--col: 1 / 4;
+	}
+	[data-col='5-12'] {
+		--col: 5 / 13;
+	}
+}
+
+/* Investors (Figma 2026-12-18) */
+.hero-inv .hero-side {
+	align-self: center;
+} /* the intro centred on the title */
+/* Investor portal: the photo (3:2) on 1–6, the text on 8–11: h2, 60, the text, 32, the button; on a phone the text first, 60 over the photo */
+.inv-portal-text {
+	display: grid;
+	justify-items: start;
+	gap: 32px;
+}
+.inv-portal-text h2 {
+	margin-block-end: 28px;
+} /* 60 to the text */
+.inv-portal-text p {
+	color: var(--txt-default);
+}
+.inv-portal .photo {
+	aspect-ratio: 3 / 2;
+}
+@media (max-width: 47.99rem) {
+	.inv-portal .site-grid {
+		row-gap: 60px;
+	}
+	.inv-portal .photo {
+		order: 2;
+	}
+	.inv-portal-text h2 {
+		margin-block-end: 0;
+	}
+	.inv-portal-text p {
+		font-size: var(--fs-lg);
+		line-height: 1.3;
+	}
+}
+/* the rule 160 under the portal and 160 over Who to call; the funds band 160 under the cards */
+.section.inv-call {
+	padding-block: 0 var(--section-gap);
+}
+.inv-rule {
+	margin: 0 0 var(--section-gap);
+}
+.inv-portal.section {
+	padding-block-end: var(--section-gap);
+}
+.inv-call .site-grid {
+	row-gap: 60px;
+	align-items: start;
+}
+.inv-call-side {
+	display: grid;
+	justify-items: start;
+	gap: 32px;
+}
+.inv-call-side .head {
+	margin-block-end: 28px;
+} /* 60 to the text */
+.inv-call-side > p {
+	color: var(--txt-default);
+}
+@media (max-width: 47.99rem) {
+	.inv-call-side .head {
+		margin-block-end: 0;
+	}
+}
+/* the cards: the Team card three a row, 20 apart; the name in h4, the arrow 16 in from the right */
+.inv-cards {
+	display: grid;
+	gap: 20px;
+}
+@media (min-width: 48rem) {
+	.inv-cards {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+.inv-card .tm-text {
+	padding-inline-end: 16px;
+}
+/* round 2: from tablet the name is H5 (24/1.2, -2%), the arrow 32 in from the card's edge on desktop */
+@media (min-width: 48rem) {
+	.inv-card .text-h4 {
+		font-size: var(--fs-h5);
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+	}
+}
+@media (min-width: 80rem) {
+	.inv-card .tm-text {
+		padding-inline-end: 32px;
+	}
+}
+/* the funds: band (60 on a phone), the head centred, 100 over four white cards (60 on a phone) */
+@media (max-width: 47.99rem) {
+	.band.inv-funds {
+		padding-block: 60px;
+	}
+}
+.inv-funds .head > p {
+	max-width: 765px;
+	color: var(--txt-default);
+}
+.inv-funds .head {
+	row-gap: 24px;
+}
+.inv-funds .after-head {
+	margin-block-start: clamp(60px, 47.4px + 3.24vw, 100px);
+}
+.inv-funds .row {
+	gap: 12px var(--grid-gutter);
+}
+.fund-card {
+	display: grid;
+	align-content: start;
+	gap: clamp(20px, 18.7px + 0.32vw, 24px);
+	padding: clamp(16px, 14.7px + 0.32vw, 20px);
+	border: 1px solid var(--bd-default);
+	background-color: #fff;
+}
+.fund-head {
+	display: flex;
+	align-items: center;
+	gap: clamp(10px, 9.4px + 0.16vw, 12px);
+}
+.fund-head h3 {
+	font-weight: 500;
+	color: var(--txt-strong);
+}
+.fund-ic {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: clamp(40px, 38.7px + 0.32vw, 44px);
+	height: clamp(40px, 38.7px + 0.32vw, 44px);
+	border-radius: 50%;
+	color: var(--txt-brand);
+	background-color: var(--bg-brand-muted);
+}
+.fund-ic svg {
+	width: clamp(20px, 18.7px + 0.32vw, 24px);
+	height: clamp(20px, 18.7px + 0.32vw, 24px);
+}
+.fund-facts {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(20px, 18.7px + 0.32vw, 24px);
+}
+.fund-wide {
+	grid-column: 1 / -1;
+}
+.fund-fact {
+	display: grid;
+	gap: clamp(8px, 10.6px - 0.16vw, 10px);
+}
+.fund-fact dt {
+	color: var(--txt-light);
+}
+.fund-fact dd {
+	color: var(--txt-strong);
+}
+@media (max-width: 47.99rem) {
+	.fund-fact dt {
+		font-weight: 400;
+	}
+	.fund-fact dd {
+		font-size: var(--fs-sm);
+		line-height: 1.3;
+	}
+}
+
+/* Our approach (Figma 2026-12-18) */
+@media (min-width: 80rem) {
+	[data-col='1-4'] {
+		--col: 1 / 5;
+	}
+}
+
+/* track record: the photo on 1–6, the head and text centred on 8–11 (head, 100, text); the numbers 120 under, 160 to the band.
+   Phone: head, photo, text, numbers, 60 apart; the text Body Large 1.3; numbers Medium */
+.hero + .section.ap-track {
+	padding-block: var(--band-y) var(--section-gap);
+}
+.ap-track-text {
+	display: grid;
+	gap: clamp(60px, 47.4px + 3.24vw, 100px);
+}
+.ap-track-text .prose {
+	color: var(--txt-default);
+}
+.ap-track-text .prose p + p {
+	margin-block-start: 28px;
+}
+.ap-stats {
+	margin-block-start: var(--band-y);
+}
+@media (max-width: 47.99rem) {
+	.ap-track .site-grid {
+		row-gap: 60px;
+	}
+	.ap-track-text {
+		display: contents;
+	}
+	.ap-track-text > * {
+		grid-column: 1 / -1;
+	}
+	.ap-track .site-grid > .photo {
+		order: 2;
+	}
+	.ap-track-text .prose {
+		order: 3;
+		font-size: var(--fs-lg);
+		line-height: 1.3;
+	}
+	.ap-stats {
+		margin-block-start: 60px;
+	}
+	.ap-stats .stat .text-display {
+		font-weight: 500;
+	}
+}
+/* how we invest: the forest under 20% black, white text; 160 over (80 on a phone), 120 under (80); the cards 100 under the text */
+.section.band.ap-invest {
+	position: relative;
+	isolation: isolate;
+	padding-block: var(--section-gap) var(--band-y);
+	color: var(--txt-white);
+}
+.ap-invest-img {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 100%;
+}
+.ap-invest::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-color: rgb(0 0 0 / 0.2);
+}
+.ap-invest :is(.eyebrow, h2) {
+	color: var(--txt-white);
+}
+.ap-invest h2 {
+	max-width: 470px;
+	text-wrap: balance;
+}
+.ap-invest-text {
+	display: grid;
+	gap: 32px;
+	font-size: var(--fs-base);
+	line-height: var(--lh-base, 1.4);
+}
+@media (min-width: 48rem) {
+	.ap-invest-text {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 24px;
+	}
+}
+.ap-facts {
+	margin-block-start: clamp(80px, 75px + 1.3vw, 100px);
+}
+.ap-invest .fact.boxed {
+	background-color: #fff;
+	color: var(--txt-strong);
+}
+.ap-invest .fact.boxed .face {
+	fill: #fff;
+}
+@media (max-width: 47.99rem) {
+	.section.band.ap-invest {
+		padding-block: 80px;
+	}
+}
+/* four situations: the cards 48 apart; each case under a rule 40 below the text: a 96 thumbnail, 20, the line (16/1.4) and the link */
+.ap-values .head > .text-lg {
+	color: var(--txt-default);
+}
+.ap-value-row {
+	margin-block-start: clamp(60px, 47.4px + 3.24vw, 100px);
+}
+@media (min-width: 80rem) {
+	.row.ap-value-row {
+		column-gap: 48px;
+	}
+}
+.ap-values .value-text {
+	max-width: 360px;
+	margin-block-end: 40px;
+}
+.value-case.ap-case {
+	display: flex;
+	align-items: flex-start;
+	gap: 20px;
+	padding-block-start: 40px;
+}
+.ap-thumb {
+	flex-shrink: 0;
+	width: 96px;
+	height: 96px;
+	object-fit: cover;
+}
+.ap-case-text {
+	display: grid;
+	justify-items: start;
+	gap: 12px;
+	max-width: 250px;
+}
+.ap-case-text > p {
+	color: var(--txt-default);
+}
+@media (max-width: 47.99rem) {
+	.ap-values .value-text {
+		margin-block-end: 32px;
+	}
+	.value-case.ap-case {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+} /* round 2: no rule over the case on a phone, 32 under the text */
+
+/* pathways: the meeting photo (the corners to black, 20% over all), two cards on 7–12, 16 apart, 850 tall on desktop */
+.ap-paths {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	align-items: center;
+	min-height: 850px;
+	padding-block: 62px 52px;
+}
+.ap-paths > .site-container {
+	width: calc(100% - 2 * var(--grid-margin));
+}
+.ap-paths-img {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 16% 0;
+}
+.ap-paths::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image:
+		radial-gradient(1920px 850px at 50% 0, rgb(0 0 0 / 0) 60%, rgb(0 0 0) 100%),
+		linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.1));
+}
+.ap-paths-cards {
+	display: grid;
+	gap: 16px;
+}
+.audience.path {
+	min-height: 360px;
+	padding: 40px;
+	backdrop-filter: none;
+} /* round 2: 40 all round, the cards on 8–12 */
+.path-top {
+	display: grid;
+	justify-items: start;
+	gap: 24px;
+}
+.path-ic {
+	width: 48px;
+	height: 48px;
+}
+.path .audience-title {
+	max-width: 640px;
+}
+.path .audience-arrow {
+	border-width: 1.5px;
+}
+@media (max-width: 79.99rem) {
+	.ap-paths {
+		min-height: 0;
+		padding-block: 160px 48px;
+	}
+	.audience.path {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 40px;
+		min-height: 0;
+		padding: 32px 24px;
+		border: 1px solid rgb(255 255 255 / 0.1);
+		border-radius: 8px;
+		background-color: rgb(0 0 0 / 0.6);
+		backdrop-filter: blur(30px);
+	}
+	.audience.path + .audience.path {
+		border-block-start: 1px solid rgb(255 255 255 / 0.1);
+	}
+	.path-top {
+		gap: 16px;
+	}
+	.path-ic {
+		width: 32px;
+		height: 32px;
+	}
+	.path .audience-title {
+		font-size: var(--fs-h3);
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+	}
+	.path .audience-foot .text-label {
+		display: block;
+	}
+	.path .audience-arrow {
+		border-width: 1.3px;
+	}
+	.ap-paths-cards {
+		gap: 8px;
+	}
+}
+@media (max-width: 47.99rem) {
+	/* round 2: the photo zoomed (177% wide) and raised 60 at 390, fading to black by 72% of the top 520 (133.33vw) */
+	.ap-paths {
+		padding-block: 205px 45px;
+		overflow: hidden;
+		background-color: #000;
+	}
+	.ap-paths-img {
+		inset: -15.38vw auto auto -38.72%;
+		width: 177.44%;
+		max-width: none;
+		height: auto;
+		object-fit: fill;
+	}
+	.ap-paths::after {
+		inset: 0 0 auto;
+		height: 133.33vw;
+		background-image:
+			linear-gradient(180deg, rgb(0 0 0 / 0) 39.52%, rgb(0 0 0) 72.3%),
+			linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.1));
+	}
+	.audience.path {
+		border-width: 2px;
+	}
+	.audience.path + .audience.path {
+		border-block-start-width: 2px;
+	}
+}
+@media (hover: hover) and (min-width: 80rem) {
+	.audience.path::before {
+		background-color: #fff;
+	}
+}
+
+/* ESG (Figma 2026-12-18): the policy 160 under the hero (80 on a phone); on a phone 32 around the intro, the title 60 above the
+   hero's foot, the statements band 60 and 32 under its title */
+.hero + .section.esg-policy {
+	padding-block-start: var(--section-gap);
+}
+@media (max-width: 47.99rem) {
+	.hero.hero-esg {
+		padding-block-end: 60px;
+	}
+	.esg-policy .site-grid {
+		row-gap: 32px;
+	}
+	.esg-policy .stack {
+		gap: 32px;
+	}
+	.band.esg-sfdr {
+		padding-block: 60px;
+	}
+	.esg-sfdr .head {
+		row-gap: 16px;
+	}
+	.esg-sfdr .head > .text-lg {
+		margin-block-start: 16px;
+		line-height: 1.3;
+	}
+}
+
+/* Page heroes on Portfolio and a case (Figma 2026-12-18): on desktop the photo starts under the 84 bar (the bar sits on the
+   hero's black), so the photo's top is not hidden */
+@media (min-width: 80rem) {
+	.hero-below .hero-img,
+	.hero-below::after {
+		inset: 84px 0 auto;
+		height: calc(100% - 84px);
+	}
+}
+.hero-pf::after {
+	background-image:
+		linear-gradient(180deg, rgb(0 0 0 / 0.2) 46.667%, rgb(0 0 0) 100%),
+		linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.1));
+}
+.hero-case::after {
+	background-image: linear-gradient(180deg, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0.8) 100%);
+}
+@media (min-width: 48rem) {
+	.hero-case .hero-side > .text-lg {
+		line-height: 1.3;
+		letter-spacing: 0;
+	}
+}
+/* a case on a phone: the photo the top 150vw of a black block, fading into it; the title over its foot, the intro on the black */
+@media (max-width: 47.99rem) {
+	.hero.hero-fade.hero-case {
+		--hero-photo: 150vw;
+		min-height: 0;
+		padding-block-start: calc(var(--hero-photo) - 153px);
+	}
+	.hero-case .hero-img {
+		object-position: 50% 0;
+	}
+	.hero.hero-case::after {
+		background-image: linear-gradient(180deg, rgb(0 0 0 / 0.2) 46.667%, rgb(0 0 0) 100%);
+	}
+}
+
+/* Tiles (P-TILES): the name Medium 1.4 on desktop, 8 under the photo; hover: the red panel butts against the photo (no white strip),
+   the text 12 and the arrow 16 to the right, both white; the photo 1.075 */
+.tile-body > .icon path,
+.link .icon path {
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+@media (min-width: 80rem) {
+	.tile {
+		gap: 8px;
+	}
+	.tile-name {
+		font-weight: 500;
+		line-height: 1.4;
+		letter-spacing: -0.02em;
+	}
+	.tile-body::before {
+		inset: -8px 0 0; /* Round 2: meets the photo, no white strip */
+	}
+	.tile-body > .icon {
+		transition:
+			color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+			transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+}
+@media (hover: hover) and (min-width: 80rem) {
+	.tile:hover .tile-body > .icon {
+		transform: translateX(16px);
+	}
+	.tile:hover .photo {
+		transform: scale(1.075);
+	}
+}
+/* the text link: its underline 4 under the text at every width */
+.link {
+	padding-block-end: 4px;
+}
+/* the filter caret: Figma's chevron, square ends, black */
+.select::after {
+	background-color: var(--txt-strong);
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13 6 8 11 3 6' fill='none' stroke='black' stroke-width='1.3' stroke-linecap='square'/%3E%3C/svg%3E");
+}
+/* numbers: Medium everywhere (the redesign's Display); 80 on a case's desktop */
+.stat .text-display {
+	font-weight: 500;
+}
+@media (min-width: 80rem) {
+	body:has(.hero-case) .stat .text-display {
+		font-size: min(var(--fs-display), 5rem);
+	}
+}
+
+/* Portfolio: the featured eyebrow grey; on a phone Type first in the facts, Status first in the filters (Market | Industry
+   under it), 4 tiles and "Show 12 more", 40 to the footer */
+.feature .eyebrow {
+	color: var(--txt-default);
+}
+.m-only {
+	display: none;
+}
+@media (max-width: 47.99rem) {
+	.pf-type {
+		order: -1;
+	}
+	.filters .field:nth-child(3) {
+		order: -1;
+		grid-column: 1 / -1;
+	}
+	.filters .field:nth-child(1) {
+		order: 1;
+	}
+	.filters .field:nth-child(2) {
+		order: 0;
+	}
+	.filters .field:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+	.pf-all .row:has(.tile) > li:nth-child(n + 5) {
+		display: none;
+	}
+	.pf-all .more .btn {
+		flex: 1;
+		justify-content: center;
+	}
+	.m-only {
+		display: inline;
+	}
+	.d-only {
+		display: none;
+	}
+	.section.pf-all {
+		padding-block-end: 40px;
+	}
+}
+
+/* Case: 20 under the Situation's and the Outcome's titles; the long story 1.5 with a blank line between paragraphs; the quote's
+   name Regular black; How it ended's rows 16 apart; the website's icon grey on desktop; Other companies 120 round */
+.quote-name {
+	color: var(--txt-strong);
+}
+.pairs {
+	gap: 16px;
+}
+.icon.ext {
+	color: var(--txt-brand);
+}
+@media (min-width: 80rem) {
+	.icon.ext {
+		color: var(--txt-default);
+	}
+	.narrow > .prose:first-child > h2 + p {
+		margin-block-start: 20px;
+	}
+	.narrow > .head:has(.stat) {
+		gap: 20px;
+	}
+	.narrow > .prose.text-pretty p {
+		line-height: 1.5;
+	}
+	.narrow > .prose.text-pretty p + p {
+		margin-block-start: 1.5em;
+	}
+}
+.section.other {
+	padding-block: var(--band-y);
+}
+/* What we did on a phone and tablet: the head, the photo, then the list, 40 apart */
+@media (max-width: 79.99rem) {
+	.wwd .site-grid {
+		row-gap: 40px;
+	}
+	.wwd .story-text {
+		display: contents;
+	}
+	.wwd .story-text > * {
+		grid-column: 1 / -1;
+	}
+	.wwd .story-text > .head {
+		order: 1;
+	}
+	.wwd .site-grid > .photo {
+		order: 2;
+	}
+	.wwd .numbered {
+		order: 3;
+	}
+}
+
+/* Home: the track record's numbers Regular from tablet up (Medium on a phone, as the Figma) */
+@media (min-width: 48rem) {
+	.track .stat .text-display {
+		font-weight: 400;
+	}
+}
+/* Home: a hero video that can't play is hidden, so the still behind it shows (foreman-ui.js) */
+.hero-video[hidden] {
+	display: none;
+}
+
+/* Round 2 (2026-12-18): the new hero photos. Desktop: each photo framed as in the Figma at 1920 (the hero runs 0–684, under the
+   84 bar; the Figma frames start under the bar, so their stops are mapped onto the 684). Phone: the photo fills the top 680
+   (the 585 hero on Investment criteria) and fades to black; Our approach and Investment criteria use a phone crop (<picture>). */
+.hero-ap .hero-img {
+	object-position: 50% 17.45%;
+} /* Deventer: the tower and the skyline */
+.hero-ap::after {
+	background-image:
+		linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.2)),
+		linear-gradient(180deg, rgb(0 0 0 / 0) 60.8%, rgb(0 0 0) 100%);
+}
+.hero-ic .hero-img {
+	object-position: 50% 39.4%;
+} /* Amsterdam, the Munttoren */
+.hero-ic::after {
+	background-image:
+		linear-gradient(180deg, rgb(0 0 0 / 0) 56.14%, rgb(0 0 0 / 0.8) 100%),
+		linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.1));
+}
+.hero-inv .hero-img {
+	object-position: 50% 23.7%;
+} /* the canal houses */
+.hero-team:not(.hero-inv) .hero-img {
+	object-position: 50% 53.4%;
+} /* the laptops */
+@media (min-width: 48rem) {
+	.hero-team::after {
+		background-image:
+			linear-gradient(180deg, rgb(0 0 0 / 0) 50.3%, rgb(0 0 0) 96.9%),
+			linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.1));
+	}
+	.hero-team.hero-inv::after {
+		background-image:
+			linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.1)),
+			linear-gradient(180deg, rgb(0 0 0 / 0) 44.96%, rgb(0 0 0) 93.02%);
+	}
+}
+@media (max-width: 47.99rem) {
+	.hero-ap .hero-img {
+		object-position: 50% 0;
+	}
+	.hero.hero-ap::after {
+		background-image:
+			linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.2)),
+			linear-gradient(180deg, rgb(0 0 0 / 0) 54.63%, rgb(0 0 0) 101.4%);
+	}
+	.hero-ic .hero-img {
+		object-position: 50% 100%;
+	}
+	.hero-ic::after {
+		background-image:
+			linear-gradient(180deg, rgb(0 0 0 / 0) 46.25%, rgb(0 0 0 / 0.8) 98.38%),
+			linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.1));
+	}
+	.hero-inv .hero-img {
+		object-position: 50% 0;
+	}
+	.hero.hero-fade.hero-inv::after {
+		background-image: linear-gradient(180deg, rgb(0 0 0 / 0) 28.54%, rgb(0 0 0) 89.55%);
+	}
+	.hero-team:not(.hero-inv) .hero-img {
+		object-position: 53% 0;
+	}
+	.hero.hero-fade.hero-team:not(.hero-inv)::after {
+		background-image: linear-gradient(180deg, rgb(0 0 0 / 0) 0%, rgb(0 0 0) 88.18%);
+	}
+}
+
+/* ---------- 8b. Tablet fixes 2026-12-18 (client notes, not in Figma): 768 up to desktop (48rem–79.99rem) ---------- */
+@media (min-width: 48rem) and (max-width: 79.99rem) {
+	/* Footer: the logo on its own row; the two link columns start level with the phone line; the language under the offices */
+	.footer .ft-brand {
+		display: contents;
+	}
+	.footer .ft-brand > a:first-child {
+		grid-row: 1;
+		grid-column: 1 / -1;
+		justify-self: start;
+		margin-block-end: -8px;
+	} /* 32 to the contact */
+	.footer .ft-contact {
+		grid-row: 2;
+		grid-column: 1 / 4;
+	}
+	.footer .site-grid > .ft-list {
+		grid-row: 2;
+	}
+	.footer .site-grid > .ft-office {
+		grid-row: 3;
+	}
+	.footer .lang-dd {
+		grid-row: 4;
+		grid-column: 1 / -1;
+		justify-self: start;
+		margin-block-start: -12px;
+	}
+	.footer .lang-dd .lang {
+		margin-block-start: 0;
+	}
+
+	/* Investors, Deal contacts: the cards on their own row under the text; the text left-aligned, at most 65ch (21 Dec: the canvas) */
+	.inv-call .site-grid:has(> [data-col]:nth-child(2):last-child) > [data-col] {
+		grid-column: 1 / -1;
+	}
+	.inv-call-side > p {
+		max-inline-size: 65ch;
+	}
+
+	/* Portfolio, Featured case: Turn over, Location and Type side by side (the values wrap) */
+	.feature dl.row[data-per-row='3'] {
+		--per-row: 3;
+	}
+
+	/* Case: the Situation's facts two a row; the Situation and the story left-aligned (21 Dec: the canvas, no longer centred) */
+	.narrow > dl.row:has(> .fact.plain) {
+		--per-row: 2;
+	}
+	/* What we did: the head, then the list beside the square photo */
+	.wwd .story-text > .head {
+		grid-row: 1;
+	}
+	.wwd .story-text > .numbered {
+		grid-row: 2;
+		grid-column: 1 / 5;
+		align-self: center;
+	}
+	.wwd .site-grid:has(> [data-col]) > .photo[data-col] {
+		grid-row: 2;
+		grid-column: 5 / -1;
+		aspect-ratio: 1;
+	}
+}
+
+/* ---------- 9. Tablet, 768 to 1279 (the layout canvas, 21 Dec 2026) ----------
+   Only between 48rem and 79.99rem: phones and desktop stay exactly as they are. Only inside the page's sections: the nav and the
+   footer stay exactly as they are at every width. */
+
+/* 768 to 1279 */
+@media (min-width: 48rem) and (max-width: 79.99rem) {
+	/* running text and intros stop at 65ch (about 90 characters), not 70ch; a hero's side block itself has no cap */
+	section .prose,
+	section .head > p:not(.eyebrow),
+	section .step > p,
+	section .hero-side > .text-lg,
+	section .site-grid > .head + .text-lg {
+		max-inline-size: 65ch;
+	}
+	section .hero-side {
+		max-inline-size: none;
+	}
+
+	/* value cards (Home, Our approach): side by side they share their rows, so the rules over the cases line up; rows of cards
+     --subsection-gap apart; 24 on each side of a card's rule */
+	section .value-card {
+		display: grid;
+		grid-row: span 4;
+		grid-template-rows: subgrid;
+		row-gap: 0;
+		justify-items: start;
+	}
+	section .row:has(> .value-card) {
+		row-gap: var(--subsection-gap);
+	}
+	section .value-text {
+		margin-block-end: 24px;
+	}
+	section :is(.value-case, .value-case.ap-case) {
+		padding-block-start: 24px;
+	}
+}
+
+/* 768 to 1023: blocks stacked */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+	/* Home hero: the title, the side text and the audience rows one block at the video's foot */
+	.hero-home .site-grid {
+		row-gap: 32px;
+	}
+	.hero-home .hero-side {
+		row-gap: 8px;
+	}
+	.hero-home .audiences {
+		margin-block-start: 32px;
+	}
+	.hero.hero-home {
+		padding-block-end: 40px;
+	}
+
+	/* a split's paragraph runs the whole content width, like the photo over it, 40 under its head */
+	.ap-track-text {
+		row-gap: 40px;
+	}
+	section .ap-track-text .prose,
+	section .esg-sfdr .head > .text-lg {
+		max-inline-size: none;
+	}
+	/* ESG, SFDR: the head, the photo and the documents 40 apart */
+	.sfdr {
+		row-gap: 40px;
+	}
+}
+
+/* 1024 to 1279: side by side on the 8 columns */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+	/* splits: a square photo beside the text */
+	:is(.track, .ap-track, .inv-portal) .site-grid > .photo {
+		aspect-ratio: 1 / 1;
+	}
+
+	/* Home, track record: the text as tall as the photo, the head at its top, the figures at its foot (at least 32 under the head) */
+	.track .site-grid:has(> .photo) > .center:not(.photo) {
+		display: flex;
+		flex-direction: column;
+		row-gap: 32px;
+		align-self: stretch;
+	}
+	.track .center > .row:has(> .stat) {
+		margin-block-start: auto;
+	}
+
+	/* Our approach, track record: the paragraph 32 under the head */
+	.ap-track-text {
+		row-gap: 32px;
+	}
+
+	/* ESG, SFDR: the square photo on 1–4 beside the head over the documents on 5–8, 64 between them */
+	.sfdr {
+		row-gap: 64px;
+	}
+	.sfdr > .photo {
+		grid-column: 1 / 5;
+		grid-row: 1 / span 2;
+		align-self: center;
+	}
+	.sfdr > .head,
+	.sfdr > .docs {
+		grid-column: 5 / 9;
+	}
+	.sfdr > .head {
+		grid-row: 1;
+		align-self: end;
+	}
+	.sfdr > .docs {
+		grid-row: 2;
+		align-self: start;
+	}
+
+	/* figures two a row: 24 between the lines */
+	section .row:has(> .stat) {
+		row-gap: 24px;
+	}
+
+	/* facts 2 a row; an odd count's last fact takes the row */
+	section .row:has(> .fact) {
+		--per-row: 2;
+	}
+	section .row:has(> .fact) > .fact:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+
+	/* value cards 4 a row, the illustration 8 over its number; a case's thumbnail over its line and link */
+	section .row:has(> .value-card) {
+		--per-row: 4;
+	}
+	section .value-head {
+		padding-block-start: 8px;
+	}
+	.value-case.ap-case {
+		flex-direction: column;
+		gap: 16px;
+	}
+	.ap-case-text {
+		max-width: none;
+	}
+
+	/* a case: its content on columns 2–7; a story's text and photo 3 and 3 */
+	section .site-grid > :is(.narrow, .story-end) {
+		grid-column: 2 / 8;
+	}
+	.story .site-grid:has(> [data-col]:nth-child(2):last-child) > [data-col]:first-child {
+		grid-column: 2 / 5;
+	}
+	.story .site-grid:has(> [data-col]:nth-child(2):last-child) > [data-col]:last-child {
+		grid-column: 5 / 8;
+	}
+
+	/* Investors, Who to call: the head above, the three cards across the page */
+	.inv-call .site-grid > [data-col] {
+		grid-column: 1 / -1;
+	}
+}
+
+/* ---------- 9b. The 18 Dec tablet fixes (8b) on the canvas's columns ----------
+   What we did (the list beside its photo, 8b) on the case's columns 2–7 from 1024, like the other story splits (9) */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+	.wwd .story-text > .head {
+		grid-column: 2 / 8;
+	}
+	.wwd .story-text > .numbered {
+		grid-column: 2 / 5;
+		align-self: start;
+	} /* the photo level with the list's top, as the canvas */
+}

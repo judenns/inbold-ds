@@ -1,0 +1,177 @@
+---
+// P-CONTACT's block (DESIGN.md): the heading and the contact lines beside the form. On Investment criteria and in the contact
+// dialog. The form is not connected: src/scripts/site.js shows the upload's states.
+interface Props {
+	/** Keeps the ids apart where a page has two */
+	id: string
+}
+const { id } = Astro.props
+---
+
+<div class="site-grid ct-block">
+	<div class="ct-side" data-col="1-5">
+		<h2 class="ct-title" id={`${id}-title`}>
+			Let's get this conversation started. Use the form or send us an email.
+		</h2>
+		<ul class="ct-list">
+			<li>
+				<a href="mailto:info@foremancapital.nl"
+					><span class="ct-ic"
+						><svg viewBox="0 0 16 16" aria-hidden="true">
+							<path
+								d="M14 3H2a.5.5 0 0 0-.5.5V12a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V3.5A.5.5 0 0 0 14 3Zm-.5 9h-11V4.637l5.162 4.732a.5.5 0 0 0 .676 0L13.5 4.637V12Z"
+								fill="currentColor"
+							/></svg></span
+					><span class="ct-line"
+						><span class="text-sm bold">Email Address</span
+						><span class="text-h5">info@foremancapital.nl</span></span
+					></a
+				>
+			</li>
+			<li>
+				<a href="tel:+31204706944"
+					><span class="ct-ic"
+						><svg viewBox="0 0 16 16" aria-hidden="true">
+							<path
+								d="M14.493 10.943A3.5 3.5 0 0 1 11 14C6.037 14 2 9.963 2 5a3.5 3.5 0 0 1 3.058-3.493 1 1 0 0 1 1.038.595l1.32 2.947v.008a1 1 0 0 1-.08.943l-.035.048L6 7.59c.468.952 1.463 1.938 2.427 2.407l1.521-1.294.047-.035a1 1 0 0 1 .948-.087l.008.003 2.945 1.32a1 1 0 0 1 .597 1.039Z"
+								fill="currentColor"
+							/></svg></span
+					><span class="ct-line"
+						><span class="text-sm bold">Phone Number</span
+						><span class="text-h5">+31 (0)20 470 69 44</span></span
+					></a
+				>
+			</li>
+		</ul>
+	</div>
+	<form
+		data-pattern="P-FORM"
+		class="ct-form"
+		data-col="7-12"
+		onsubmit="return false"
+		aria-labelledby={`${id}-title`}
+	>
+		<div class="ct-fields">
+			<div class="field">
+				<label class="text-base bold" for={`${id}-name`}>Your Name</label
+				><input
+					class="input text-base"
+					id={`${id}-name`}
+					name="name"
+					type="text"
+					autocomplete="name"
+					placeholder="John Doe"
+					required
+				/>
+			</div>
+			<div class="field">
+				<label class="text-base bold" for={`${id}-firm`}>Firm</label
+				><input
+					class="input text-base"
+					id={`${id}-firm`}
+					name="firm"
+					type="text"
+					autocomplete="organization"
+					placeholder="ex. Law Firm"
+					required
+				/>
+			</div>
+			<div class="field ct-wide">
+				<label class="text-base bold" for={`${id}-email`}>Email Address</label
+				><input
+					class="input text-base"
+					id={`${id}-email`}
+					name="email"
+					type="email"
+					autocomplete="email"
+					placeholder="johndoe@gmail.com"
+					required
+				/>
+			</div>
+			<div class="field ct-wide upload" data-upload>
+				<label class="text-base bold" for={`${id}-file`}>Upload file</label>
+				<div class="up-zone">
+					<input
+						class="up-input"
+						id={`${id}-file`}
+						name="file"
+						type="file"
+						accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+						aria-describedby={`${id}-file-hint`}
+					/>
+					<span class="up-plus" aria-hidden="true"
+						><svg viewBox="0 0 24 24">
+							<path
+								d="M12 2.25A9.75 9.75 0 1 0 21.75 12 9.76 9.76 0 0 0 12 2.25Zm3.75 10.5h-3v3a.75.75 0 1 1-1.5 0v-3h-3a.75.75 0 1 1 0-1.5h3v-3a.75.75 0 1 1 1.5 0v3h3a.75.75 0 1 1 0 1.5Z"
+								fill="currentColor"
+							/></svg
+					></span>
+					<span class="up-text"
+						><span class="text-base bold">Upload new file</span
+						><span class="text-sm" id={`${id}-file-hint`}
+							>Supports PDF or DOCX, under 10 MB</span
+						></span
+					>
+				</div>
+				<div class="up-card" hidden>
+					<span class="up-fill" aria-hidden="true"></span>
+					<span class="up-doc" aria-hidden="true"
+						><svg viewBox="0 0 32 40">
+							<path
+								d="M0 4a4 4 0 0 1 4-4h16l12 12v24a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4Z"
+								fill="currentColor"
+							/>
+							<path d="M20 0l12 12h-8a4 4 0 0 1-4-4V0Z" fill="#fff" opacity=".3" /></svg
+						><span class="up-ext">PDF</span></span
+					>
+					<span class="up-meta"
+						><span class="text-sm bold up-name"></span
+						><span class="text-sm up-info"
+							><span class="up-size"></span><span class="up-status" role="status">Uploading...</span
+							><svg class="up-check" viewBox="0 0 16 16" aria-label="Uploaded" role="img">
+								<path
+									d="M8 1.5A6.5 6.5 0 1 0 14.5 8 6.507 6.507 0 0 0 8 1.5Zm2.854 5.354-3.5 3.5a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 9.293l3.146-3.147a.5.5 0 0 1 .708.708Z"
+									fill="currentColor"
+								/></svg></span
+					></span>
+					<button type="button" class="up-remove" aria-label="Remove file">
+						<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+							<path
+								d="M27 7.5H5M13 13v8M19 13v8M25 7.5V26a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7.5M21 7.5v-3a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v3"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+						</svg>
+					</button>
+				</div>
+				<p class="text-sm field-error up-error" hidden></p>
+			</div>
+		</div>
+		<div class="ct-submit">
+			<button type="submit" class="btn btn-solid text-label">
+				<span class="btn-label">Submit</span
+				><span class="arrow" aria-hidden="true"
+					><span
+						><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+							<path
+								d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/></svg
+						><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+							<path
+								d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/></svg></span
+				></span>
+			</button>
+			<p class="text-sm">
+				Treated as confidential. We do not share it outside the deal team, and we will sign your NDA
+				on request.
+			</p>
+		</div>
+	</form>
+</div>

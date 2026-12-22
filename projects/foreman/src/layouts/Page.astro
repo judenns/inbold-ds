@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro'
+import ContactDialog from '@/components/ContactDialog.astro'
 import Footer from '@/components/Footer.astro'
 import Nav from '@/components/Nav.astro'
 
@@ -14,8 +15,15 @@ const {
 } = Astro.props
 ---
 
-<Base title={title} description={description} themeColor="#2b2b2b">
+<Base title={title} description={description} themeColor="#8d191d">
 	<Nav slot="header" />
 	<slot />
-	<Footer slot="footer" />
+	<Fragment slot="footer">
+		<Footer />
+		<ContactDialog />
+	</Fragment>
 </Base>
+
+<script>
+	import '@/scripts/site.js'
+</script>

@@ -1,10 +1,15 @@
 ---
+import Photo from '@/components/Photo.astro'
 import Page from '@/layouts/Page.astro'
 ---
 
-<Page title="Our approach · Foreman Capital">
-	<!-- P-HERO-PAGE: the title on 1–6, the side text (an intro alone, no eyebrow) on 9–12 -->
-	<section class="hero" data-pattern="P-HERO-PAGE">
+<Page
+	title="Our approach | Foreman Capital"
+	description="We buy companies from the people who built them, put our own money in alongside yours, and stay for as long as the plan takes."
+>
+	<!-- P-HERO-PAGE with side text: the bridge; on a phone hero-fade, the intro under the photo -->
+	<section class="hero hero-fade hero-ap" data-pattern="P-HERO-PAGE">
+		<Photo class="hero-img" width={1170} height={780} alt="" />
 		<div class="site-container site-grid">
 			<h1 data-col="1-6" class="end">How we invest</h1>
 			<div class="hero-side end" data-col="9-12">
@@ -16,23 +21,24 @@ import Page from '@/layouts/Page.astro'
 		</div>
 	</section>
 
-	<!-- Track record (page, SP-1): P-SPLIT, the 16:15 photo on 1–6 and its text on 8–11 (the head, --head-gap over the paragraphs),
-		   then P-NUMBERS as a full-width row of 4 under it (a sub-section) -->
-	<section class="section" data-pattern="P-SPLIT">
+	<!-- Track record: P-SPLIT (the photo on 1–6, the head and text on 8–11), then P-NUMBERS 4 a row (Home's numbers).
+     On a phone: the head, the photo, the text, the numbers, 60 apart -->
+	<section class="section ap-track" data-pattern="P-SPLIT">
 		<div class="site-container">
 			<div class="site-grid">
-				<div
-					class="photo r-16-15 center mock"
+				<Photo
+					class="photo r-16-15 center"
 					data-col="1-6"
-					role="img"
-					aria-label="A cross-section of a tree trunk carved with the Foreman Capital mark, a mallet beside it"
-				></div>
-				<div class="center" data-col="8-11">
+					width={1704}
+					height={1600}
+					alt="A slice of tree trunk carved with the Foreman Capital seal, a mallet beside it"
+				/>
+				<div class="ap-track-text center" data-col="8-11">
 					<div class="head">
-						<p class="text-label eyebrow">Track record</p>
+						<p class="text-label eyebrow">Our story</p>
 						<h2>Entrepreneurs investing what they built</h2>
 					</div>
-					<div class="prose after-head">
+					<div class="prose text-pretty">
 						<p>
 							Foreman started when a group of entrepreneurs decided to invest the capital they had
 							built themselves, rather than manage somebody else's. That choice is still the whole
@@ -47,37 +53,38 @@ import Page from '@/layouts/Page.astro'
 					</div>
 				</div>
 			</div>
-			<div class="row sub" data-per-row="4" data-pattern="P-NUMBERS">
+			<div class="row ap-stats" data-per-row="4" data-pattern="P-NUMBERS">
 				<div class="stat">
-					<p class="text-display">30</p>
-					<p class="text-sm">Global expansions facilitated</p>
+					<p class="text-display">2005</p>
+					<p class="text-sm">Founded</p>
 				</div>
 				<div class="stat">
-					<p class="text-display">10</p>
-					<p class="text-sm">Founder-led enterprise transitions completed</p>
+					<p class="text-display">26</p>
+					<p class="text-sm">Companies backed</p>
 				</div>
 				<div class="stat">
-					<p class="text-display">12</p>
-					<p class="text-sm">Successful exits managed</p>
+					<p class="text-display">2</p>
+					<p class="text-sm">Offices</p>
 				</div>
 				<div class="stat">
-					<p class="text-display">32</p>
-					<p class="text-sm">Add-on acquisitions carried out</p>
+					<p class="text-display">17</p>
+					<p class="text-sm">People</p>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- How we invest: P-PHOTO-BAND, the head on 1–5, the intro in two columns on 7–12 (Figma: 968px at 1920, column 7), then six
-		   fact cards on --bg-white, 3 a row, a content icon each -->
-	<section class="section photo-band" data-pattern="P-PHOTO-BAND">
+	<!-- How we invest: a full-bleed photo (the forest, 20% darker), the head on 1–4 and two paragraphs side by side on 7–12 in white,
+     then P-FACTS boxed (white cards, 3 a row) -->
+	<section class="section band ap-invest" data-pattern="P-PHOTO-BAND">
+		<Photo class="ap-invest-img" width={2400} height={1351} alt="" />
 		<div class="site-container">
 			<div class="site-grid">
-				<div class="head" data-col="1-5">
+				<div class="head" data-col="1-4">
 					<p class="text-label eyebrow">How we invest</p>
 					<h2>Our own money, and no fund clock</h2>
 				</div>
-				<div class="prose cols-2" data-col="7-12">
+				<div class="ap-invest-text" data-col="7-12">
 					<p>
 						We invest primarily our own capital, alongside a select group of entrepreneurs who have
 						built and sold businesses themselves. Because we are not spending a fund on somebody
@@ -86,83 +93,230 @@ import Page from '@/layouts/Page.astro'
 					<p>
 						Every one of us puts personal money into every company we buy. We share in the downs
 						exactly as we share in the ups, which is the simplest way we know of staying honest
-						about risk
+						about risk.
 					</p>
 				</div>
 			</div>
-			<dl class="row after-head" data-per-row="3" data-pattern="P-FACTS">
+			<dl class="row ap-facts" data-per-row="3" data-pattern="P-FACTS">
 				<div class="fact boxed">
-					<dt class="text-label">
-						<span
-							class="content-icon wf-icon"
-							style="aspect-ratio: 48 / 48"
+					<dt class="text-sm">
+						<svg
+							class="content-icon"
+							viewBox="0 0 64 64"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.25"
+							stroke-linecap="round"
+							stroke-linejoin="round"
 							aria-hidden="true"
-						></span
+						>
+							<path
+								class="face accent"
+								d="M27.5 25.7812L50 38.7763V48.0585L27.5 61.0535L5 48.0585V38.7763L27.5 25.7812Z"
+							/>
+							<path
+								class="inner accent"
+								d="M27.5 51.7724L50 38.7773M27.5 51.7724L5 38.7773M27.5 51.7724V61.0546"
+							/>
+							<path
+								class="face accent"
+								d="M27.5 14.6445L50 27.6396V36.9218L27.5 49.9168L5 36.9218V27.6396L27.5 14.6445Z"
+							/>
+							<path
+								class="inner accent"
+								d="M27.5 40.6318L50 27.6367M27.5 40.6318L5 27.6367M27.5 40.6318V49.9139"
+							/>
+							<path
+								class="face"
+								d="M27.5 3.5L50 16.495V25.7772L27.5 38.7723L5 25.7772V16.495L27.5 3.5Z"
+							/>
+							<path
+								class="inner"
+								d="M27.5 29.4951L50 16.5M27.5 29.4951L5 16.5M27.5 29.4951V38.7772"
+							/></svg
 						>What we take
 					</dt>
 					<dd class="text-lg">A majority, or a controlling minority</dd>
 				</div>
 				<div class="fact boxed">
-					<dt class="text-label">
-						<span
-							class="content-icon wf-icon"
-							style="aspect-ratio: 48 / 48"
+					<dt class="text-sm">
+						<svg
+							class="content-icon"
+							viewBox="0 0 64 64"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.25"
+							stroke-linecap="round"
+							stroke-linejoin="round"
 							aria-hidden="true"
-						></span
+						>
+							<path
+								class="face accent"
+								d="M27.3536 7.03516L34.9898 11.4407V34.9369L14.6363 46.6849L7 42.2794V18.7832L27.3536 7.03516Z"
+							/>
+							<path
+								class="inner accent"
+								d="M14.6363 23.1895L34.9898 11.4414M14.6363 23.1895L7 18.784M14.6363 23.1895V46.6857"
+							/>
+							<path
+								class="face"
+								d="M34.9903 11.4414L52.7886 21.721V45.2171L32.4351 56.9652L14.6367 46.6857V23.1895L34.9903 11.4414Z"
+							/>
+							<path
+								class="inner"
+								d="M32.4351 33.4668L52.7886 21.7188M32.4351 33.4668L14.6367 23.1873M32.4351 33.4668V56.963"
+							/></svg
 						>What you keep
 					</dt>
 					<dd class="text-lg">Founders often stay on as substantial minority shareholders</dd>
 				</div>
 				<div class="fact boxed">
-					<dt class="text-label">
-						<span
-							class="content-icon wf-icon"
-							style="aspect-ratio: 48 / 48"
+					<dt class="text-sm">
+						<svg
+							class="content-icon"
+							viewBox="0 0 64 64"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.25"
+							stroke-linecap="round"
+							stroke-linejoin="round"
 							aria-hidden="true"
-						></span
+						>
+							<path
+								class="face"
+								d="M23.4977 23.0859L56 41.8517V47.4815L36.5023 58.7409L4 39.9751V34.3454L23.4977 23.0859Z"
+							/>
+							<path
+								class="inner"
+								d="M36.5023 53.1134L56 41.854M36.5023 53.1134L4 34.3477M36.5023 53.1134V58.7432"
+							/>
+							<path
+								class="face accent"
+								d="M21.8684 5.25781L31.6266 10.8875V33.4065L21.8684 39.0362L12.1289 33.4065V10.8875L21.8684 5.25781Z"
+							/>
+							<path
+								class="inner accent"
+								d="M21.8684 16.5165L31.6266 10.8867M21.8684 16.5165L12.1289 10.8867M21.8684 16.5165V39.0354"
+							/>
+							<path
+								class="face accent"
+								d="M38.1144 14.6445L47.8727 20.2743V42.7932L38.1144 48.423L28.375 42.7932V20.2743L38.1144 14.6445Z"
+							/>
+							<path
+								class="inner accent"
+								d="M38.1144 25.9032L47.8727 20.2734M38.1144 25.9032L28.375 20.2734M38.1144 25.9032V48.4221"
+							/></svg
 						>Who decides
 					</dt>
 					<dd class="text-lg">Our own partners [confirm exact wording]</dd>
 				</div>
 				<div class="fact boxed">
-					<dt class="text-label">
-						<span
-							class="content-icon wf-icon"
-							style="aspect-ratio: 48 / 48"
+					<dt class="text-sm">
+						<svg
+							class="content-icon"
+							viewBox="0 0 64 64"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.25"
+							stroke-linecap="round"
+							stroke-linejoin="round"
 							aria-hidden="true"
-						></span
+						>
+							<path
+								class="face"
+								d="M10 27.632C10 24.2673 12.3179 21.0404 16.4437 18.6611C20.5695 16.2819 26.1652 14.9453 32 14.9453C37.8348 14.9453 43.4305 16.2819 47.5564 18.6611C51.6822 21.0404 54 24.2673 54 27.632V36.432C54 39.7967 51.6822 43.0236 47.5564 45.4028C43.4305 47.782 37.8348 49.1186 32 49.1186C26.1652 49.1186 20.5695 47.782 16.4437 45.4028C12.3179 43.0236 10 39.7967 10 36.432V27.632Z"
+							/>
+							<path
+								d="M10 27.6367C10 31.0014 12.3179 34.2283 16.4437 36.6075C20.5695 38.9868 26.1652 40.3234 32 40.3234C37.8348 40.3234 43.4305 38.9868 47.5563 36.6075C51.6822 34.2283 54 31.0014 54 27.6367"
+							/>
+							<path class="accent" d="M32 20.2969V27.6302L42.2667 30.5635" /></svg
 						>How long we stay
 					</dt>
 					<dd class="text-lg">As long as the plan takes</dd>
 				</div>
 				<div class="fact boxed">
-					<dt class="text-label">
-						<span
-							class="content-icon wf-icon"
-							style="aspect-ratio: 48 / 48"
+					<dt class="text-sm">
+						<svg
+							class="content-icon"
+							viewBox="0 0 64 64"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.25"
+							stroke-linecap="round"
+							stroke-linejoin="round"
 							aria-hidden="true"
-						></span
+						>
+							<path
+								class="face"
+								d="M35.75 51.5C47.4861 51.5 57 41.9861 57 30.25C57 18.514 47.4861 9 35.75 9C24.014 9 14.5 18.514 14.5 30.25C14.5 41.9861 24.014 51.5 35.75 51.5Z"
+							/>
+							<path
+								class="inner"
+								d="M14.5 30.25C14.5 32.4176 16.7388 34.4965 20.724 36.0293C24.7091 37.562 30.1142 38.4231 35.75 38.4231C41.3859 38.4231 46.7909 37.562 50.776 36.0293C54.7612 34.4965 57 32.4176 57 30.25M35.75 9C33.5824 9 31.5035 11.2388 29.9708 15.224C28.438 19.2091 27.5769 24.6142 27.5769 30.25C27.5769 35.8859 28.438 41.2909 29.9708 45.276C31.5035 49.2612 33.5824 51.5 35.75 51.5"
+							/>
+							<path
+								class="face accent"
+								d="M13.9643 37.9219L20.9286 41.9428V49.9847L13.9643 54.0057L7 49.9847V41.9428L13.9643 37.9219Z"
+							/>
+							<path
+								class="inner accent"
+								d="M13.9643 45.9624L20.9286 41.9414M13.9643 45.9624L7 41.9414M13.9643 45.9624V54.0043"
+							/></svg
 						>Where we invest
 					</dt>
 					<dd class="text-lg">Western and Northern Europe</dd>
 				</div>
 				<div class="fact boxed">
-					<dt class="text-label">
-						<span
-							class="content-icon wf-icon"
-							style="aspect-ratio: 48 / 48"
+					<dt class="text-sm">
+						<svg
+							class="content-icon"
+							viewBox="0 0 64 64"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.25"
+							stroke-linecap="round"
+							stroke-linejoin="round"
 							aria-hidden="true"
-						></span
+						>
+							<path
+								class="face"
+								d="M8.05469 33.737C8.05469 31.1525 9.83443 28.6739 13.0024 26.8464C16.1704 25.0189 20.467 23.9922 24.9472 23.9922C29.4274 23.9922 33.7241 25.0189 36.892 26.8464C40.06 28.6739 41.8397 31.1525 41.8397 33.737V39.4827C41.8397 42.0672 40.06 44.5458 36.892 46.3734C33.7241 48.2009 29.4274 49.2275 24.9472 49.2275C20.467 49.2275 16.1704 48.2009 13.0024 46.3734C9.83443 44.5458 8.05469 42.0672 8.05469 39.4827V33.737Z"
+							/>
+							<path
+								d="M8.05469 33.7383C8.05469 36.3228 9.83443 38.8014 13.0024 40.6289C16.1704 42.4564 20.467 43.4831 24.9472 43.4831C29.4274 43.4831 33.7241 42.4564 36.892 40.6289C40.06 38.8014 41.8397 36.3228 41.8397 33.7383"
+							/>
+							<path
+								class="face"
+								d="M8.05469 27.987C8.05469 25.4025 9.83443 22.9239 13.0024 21.0964C16.1704 19.2689 20.467 18.2422 24.9472 18.2422C29.4274 18.2422 33.7241 19.2689 36.892 21.0964C40.06 22.9239 41.8397 25.4025 41.8397 27.987V33.7327C41.8397 36.3172 40.06 38.7958 36.892 40.6234C33.7241 42.4509 29.4274 43.4775 24.9472 43.4775C20.467 43.4775 16.1704 42.4509 13.0024 40.6234C9.83443 38.7958 8.05469 36.3172 8.05469 33.7327V27.987Z"
+							/>
+							<path
+								d="M8.05469 27.9883C8.05469 30.5728 9.83443 33.0514 13.0024 34.8789C16.1704 36.7064 20.467 37.7331 24.9472 37.7331C29.4274 37.7331 33.7241 36.7064 36.892 34.8789C40.06 33.0514 41.8397 30.5728 41.8397 27.9883"
+							/>
+							<path
+								class="face"
+								d="M8.05469 22.2448C8.05469 19.6603 9.83443 17.1817 13.0024 15.3542C16.1704 13.5267 20.467 12.5 24.9472 12.5C29.4274 12.5 33.7241 13.5267 36.892 15.3542C40.06 17.1817 41.8397 19.6603 41.8397 22.2448V27.9906C41.8397 30.575 40.06 33.0537 36.892 34.8812C33.7241 36.7087 29.4274 37.7353 24.9472 37.7353C20.467 37.7353 16.1704 36.7087 13.0024 34.8812C9.83443 33.0537 8.05469 30.575 8.05469 27.9906V22.2448Z"
+							/>
+							<path
+								d="M8.05469 22.2461C8.05469 24.8306 9.83443 27.3092 13.0024 29.1367C16.1704 30.9642 20.467 31.9909 24.9472 31.9909C29.4274 31.9909 33.7241 30.9642 36.892 29.1367C40.06 27.3092 41.8397 24.8306 41.8397 22.2461"
+							/>
+							<path
+								class="face accent"
+								d="M45.5585 32.5L55.9585 38.5V50.5L45.5585 56.5L35.1719 50.5V38.5L45.5585 32.5Z"
+							/>
+							<path
+								class="inner accent"
+								d="M45.5585 44.5L55.9585 38.5M45.5585 44.5L35.1719 38.5M45.5585 44.5V56.5"
+							/></svg
 						>Besides money
 					</dt>
-					<dd class="text-lg">A majority, or a controlling minority</dd>
+					<dd class="text-lg">[FOREMAN TO SUPPLY]</dd>
 				</div>
 			</dl>
 		</div>
 	</section>
 
-	<!-- How we build value (page): P-CENTRED-HEAD on 4–9 over P-VALUE-CARDS, each case with its photo (value card with a case) -->
-	<section class="section" data-pattern="P-CENTRED-HEAD">
+	<!-- Four situations: P-CENTRED-HEAD over P-VALUE-CARDS (Home's four), each with a case: a rule, a 96 thumbnail, a line and a link. -->
+	<section class="section ap-values" data-pattern="P-CENTRED-HEAD">
 		<div class="site-container">
 			<div class="site-grid">
 				<div class="head centred" data-col="4-9">
@@ -174,104 +328,295 @@ import Page from '@/layouts/Page.astro'
 					</p>
 				</div>
 			</div>
-			<ol class="row after-head" data-per-row="4" data-pattern="P-VALUE-CARDS">
+			<ol class="row ap-value-row" data-per-row="4" data-pattern="P-VALUE-CARDS">
 				<li class="value-card">
-					<span class="ill wf-img" style="aspect-ratio: 200 / 200" aria-hidden="true"></span>
+					<svg
+						class="ill"
+						width="200"
+						height="200"
+						viewBox="0 0 200 200"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.5"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<g>
+							<g>
+								<g>
+									<g>
+										<g>
+											<g>
+												<path
+													class="face"
+													d="M55.35 99.5344C56.25 99.0094 57.15 99.0094 58.05 99.5344L72.6625 107.972C73.5708 108.489 74.025 109.268 74.025 110.309V132.184C74.025 133.226 73.5708 134.009 72.6625 134.534L58.05 142.972C57.15 143.489 56.25 143.489 55.35 142.972L40.7375 134.534C39.8292 134.009 39.375 133.226 39.375 132.184V110.309C39.375 109.268 39.8292 108.489 40.7375 107.972L55.35 99.5344Z"
+												/>
+												<path
+													class="inner"
+													d="M39.375 108.75L56.7 118.75M56.7 118.75L74.025 108.75M56.7 118.75V143.75"
+												/>
+											</g>
+											<path
+												class="face"
+												d="M98.6508 79.5344C99.5508 79.0094 100.451 79.0094 101.351 79.5344L115.963 87.9719C116.872 88.4885 117.326 89.2677 117.326 90.3094V132.184C117.326 133.226 116.872 134.009 115.963 134.534L101.351 142.972C100.451 143.489 99.5508 143.489 98.6508 142.972L84.0383 134.534C83.13 134.009 82.6758 133.226 82.6758 132.184V90.3094C82.6758 89.2677 83.13 88.4885 84.0383 87.9719L98.6508 79.5344Z"
+											/>
+											<path
+												class="inner"
+												d="M82.6758 88.75L100.001 98.75M100.001 98.75L117.326 88.75M100.001 98.75V143.75"
+											/>
+											<path
+												class="face accent"
+												d="M141.952 57.0344C142.852 56.5094 143.752 56.5094 144.652 57.0344L159.264 65.4719C160.172 65.9885 160.627 66.7677 160.627 67.8094V132.184C160.627 133.226 160.172 134.009 159.264 134.534L144.652 142.972C143.752 143.489 142.852 143.489 141.952 142.972L127.339 134.534C126.431 134.009 125.977 133.226 125.977 132.184V67.8094C125.977 66.7677 126.431 65.9885 127.339 65.4719L141.952 57.0344Z"
+											/>
+											<path
+												class="inner accent"
+												d="M125.977 66.25L143.302 76.25M143.302 76.25L160.627 66.25M143.302 76.25V143.75"
+											/>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</svg>
 					<div class="value-head">
 						<p class="text-h6 num">01</p>
 						<h3 class="text-h4">Growth</h3>
 					</div>
 					<p class="value-text">We fund the first real sales team and the systems behind it.</p>
-					<div class="value-case has-media">
-						<div class="value-case-media">
-							<span
-								class="wf-img"
-								style="aspect-ratio: 96 / 96; inline-size: min(96px, 100%)"
-								aria-hidden="true"
-							></span>
-							<div>
-								<p class="text-sm">
-									Forty data specialists in Amsterdam in 2021. Now 150 people across three
-									countries.
-								</p>
-								<a class="link text-label" href="#">View Xomnia</a>
-							</div>
+					<div class="value-case ap-case">
+						<Photo class="ap-thumb" width={96} height={96} alt="" />
+						<div class="ap-case-text">
+							<p class="text-sm">
+								Forty data specialists in Amsterdam in 2021. Now 150 people across three countries.
+							</p>
+							<a href="/case" class="link text-label">View Xomnia</a>
 						</div>
 					</div>
 				</li>
 				<li class="value-card">
-					<span class="ill wf-img" style="aspect-ratio: 200 / 200" aria-hidden="true"></span>
+					<svg
+						class="ill"
+						width="200"
+						height="200"
+						viewBox="0 0 200 200"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.5"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<g>
+							<g>
+								<g>
+									<g>
+										<g>
+											<g>
+												<path
+													class="face"
+													d="M98.6508 69.5344C99.5508 69.0094 100.451 69.0094 101.351 69.5344L163.601 105.472C164.501 105.989 164.951 106.768 164.951 107.809V112.184C164.951 113.226 164.501 114.009 163.601 114.534L101.351 150.472C100.451 150.989 99.5508 150.989 98.6508 150.472L36.4008 114.534C35.5008 114.009 35.0508 113.226 35.0508 112.184V107.809C35.0508 106.768 35.5008 105.989 36.4008 105.472L98.6508 69.5344Z"
+												/>
+												<path
+													class="inner"
+													d="M35.0508 106.25L100.001 143.75M100.001 143.75L164.951 106.25M100.001 143.75V151.25"
+												/>
+											</g>
+											<path
+												class="face accent"
+												d="M98.6492 64.5344C99.5492 64.0094 100.449 64.0094 101.349 64.5344L111.637 70.4719C112.537 70.9885 112.987 71.7677 112.987 72.8094V84.6844C112.987 85.726 112.537 86.5094 111.637 87.0344L101.349 92.9719C100.449 93.4885 99.5492 93.4885 98.6492 92.9719L88.3617 87.0344C87.4617 86.5094 87.0117 85.726 87.0117 84.6844V72.8094C87.0117 71.7677 87.4617 70.9885 88.3617 70.4719L98.6492 64.5344Z"
+											/>
+											<path
+												class="inner accent"
+												d="M87.0117 71.25L99.9992 78.75M99.9992 78.75L112.987 71.25M99.9992 78.75V93.75"
+											/>
+											<path
+												class="face accent"
+												d="M133.286 84.5344C134.186 84.0094 135.09 84.0094 135.998 84.5344L146.273 90.4719C147.182 90.9885 147.636 91.7677 147.636 92.8094V104.684C147.636 105.726 147.182 106.509 146.273 107.034L135.998 112.972C135.09 113.489 134.186 113.489 133.286 112.972L122.998 107.034C122.098 106.509 121.648 105.726 121.648 104.684V92.8094C121.648 91.7677 122.098 90.9885 122.998 90.4719L133.286 84.5344Z"
+											/>
+											<path
+												class="inner accent"
+												d="M121.648 91.25L134.636 98.75M134.636 98.75L147.636 91.25M134.636 98.75V113.75"
+											/>
+											<path
+												class="face accent"
+												d="M64.0008 84.5344C64.9091 84.0094 65.8133 84.0094 66.7133 84.5344L77.0008 90.4719C77.9008 90.9885 78.3508 91.7677 78.3508 92.8094V104.684C78.3508 105.726 77.9008 106.509 77.0008 107.034L66.7133 112.972C65.8133 113.489 64.9091 113.489 64.0008 112.972L53.7258 107.034C52.8174 106.509 52.3633 105.726 52.3633 104.684V92.8094C52.3633 91.7677 52.8174 90.9885 53.7258 90.4719L64.0008 84.5344Z"
+											/>
+											<path
+												class="inner accent"
+												d="M52.3633 91.25L65.3633 98.75M65.3633 98.75L78.3508 91.25M65.3633 98.75V113.75"
+											/>
+											<path
+												class="face accent"
+												d="M98.6492 104.534C99.5492 104.009 100.449 104.009 101.349 104.534L111.637 110.472C112.537 110.989 112.987 111.768 112.987 112.809V124.684C112.987 125.726 112.537 126.509 111.637 127.034L101.349 132.972C100.449 133.489 99.5492 133.489 98.6492 132.972L88.3617 127.034C87.4617 126.509 87.0117 125.726 87.0117 124.684V112.809C87.0117 111.768 87.4617 110.989 88.3617 110.472L98.6492 104.534Z"
+											/>
+											<path
+												class="inner accent"
+												d="M87.0117 111.25L99.9992 118.75M99.9992 118.75L112.987 111.25M99.9992 118.75V133.75"
+											/>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</svg>
 					<div class="value-head">
 						<p class="text-h6 num">02</p>
 						<h3 class="text-h4">Buy and build</h3>
 					</div>
 					<p class="value-text">We back the platform, then the acquisitions.</p>
-					<div class="value-case has-media">
-						<div class="value-case-media">
-							<span
-								class="wf-img"
-								style="aspect-ratio: 96 / 96; inline-size: min(96px, 100%)"
-								aria-hidden="true"
-							></span>
-							<div>
-								<p class="text-sm">
-									Regional in 2017. Eleven acquisitions later, nationwide from 22 depots with 1,400
-									people.
-								</p>
-								<a class="link text-label" href="#">View DLG</a>
-							</div>
+					<div class="value-case ap-case">
+						<Photo class="ap-thumb" width={96} height={96} alt="" />
+						<div class="ap-case-text">
+							<p class="text-sm">
+								Regional in 2017. Eleven acquisitions later, nationwide from 22 depots with 1,400
+								people.
+							</p>
+							<a href="/case" class="link text-label">View DLG</a>
 						</div>
 					</div>
 				</li>
 				<li class="value-card">
-					<span class="ill wf-img" style="aspect-ratio: 200 / 200" aria-hidden="true"></span>
+					<svg
+						class="ill"
+						width="200"
+						height="200"
+						viewBox="0 0 200 200"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.5"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<g>
+							<g>
+								<g>
+									<g>
+										<g>
+											<path
+												class="inner"
+												d="M165 110C165 100.054 158.152 90.5161 145.962 83.4835C133.772 76.4509 117.239 72.5 100 72.5C82.7609 72.5 66.2279 76.4509 54.0381 83.4835C41.8482 90.5161 35 100.054 35 110"
+											/>
+											<path
+												class="face"
+												d="M100 145C119.33 145 135 129.33 135 110C135 90.67 119.33 75 100 75C80.67 75 65 90.67 65 110C65 129.33 80.67 145 100 145Z"
+											/>
+											<g id="Group" opacity="0.35">
+												<path
+													d="M65 110C65 115.357 68.6875 120.495 75.2513 124.284C81.815 128.072 90.7174 130.2 100 130.2C109.283 130.2 118.185 128.072 124.749 124.284C131.313 120.495 135 115.357 135 110"
+												/>
+												<path
+													d="M114.701 110C114.701 129.33 108.119 145 100.001 145C91.8822 145 85.3008 129.33 85.3008 110C85.3008 90.67 91.8822 75 100.001 75C108.119 75 114.701 90.67 114.701 110Z"
+												/>
+											</g>
+											<path
+												class="inner"
+												d="M35 110C35 119.946 41.8482 129.484 54.0381 136.517C66.2279 143.549 82.7609 147.5 100 147.5C117.239 147.5 133.772 143.549 145.962 136.517C158.152 129.484 165 119.946 165 110"
+											/>
+											<path
+												class="face accent"
+												d="M152.301 121.964C153.201 121.439 154.101 121.439 155.001 121.964L160.963 125.402C161.863 125.918 162.313 126.697 162.313 127.739V134.614C162.313 135.656 161.863 136.439 160.963 136.964L155.001 140.402C154.101 140.918 153.201 140.918 152.301 140.402L146.338 136.964C145.438 136.439 144.988 135.656 144.988 134.614V127.739C144.988 126.697 145.438 125.918 146.338 125.402L152.301 121.964Z"
+											/>
+											<path
+												class="inner accent"
+												d="M144.988 126.172L153.651 131.172M153.651 131.172L162.313 126.172M153.651 131.172V141.172"
+											/>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</svg>
 					<div class="value-head">
 						<p class="text-h6 num">03</p>
 						<h3 class="text-h4">International expansion</h3>
 					</div>
 					<p class="value-text">We fund the next market and the people who know it.</p>
-					<div class="value-case has-media">
-						<div class="value-case-media">
-							<span
-								class="wf-img"
-								style="aspect-ratio: 96 / 96; inline-size: min(96px, 100%)"
-								aria-hidden="true"
-							></span>
-							<div>
-								<p class="text-sm">
-									Forty data specialists in Amsterdam in 2021. Now 150 people across three
-									countries.
-								</p>
-								<a class="link text-label" href="#">View Xomnia</a>
-							</div>
+					<div class="value-case ap-case">
+						<Photo class="ap-thumb" width={96} height={96} alt="" />
+						<div class="ap-case-text">
+							<p class="text-sm">
+								[FOREMAN TO SUPPLY: countries before and after, and the share of revenue from
+								outside the Netherlands.]
+							</p>
+							<a href="/case" class="link text-label">View Royal NNZ</a>
 						</div>
 					</div>
 				</li>
 				<li class="value-card">
-					<span
-						class="ill founder wf-img"
-						style="aspect-ratio: 240 / 240"
+					<svg
+						class="ill founder"
+						width="240"
+						height="240"
+						viewBox="0 0 240 240"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
 						aria-hidden="true"
-					></span>
+					>
+						<g>
+							<g>
+								<g>
+									<g>
+										<g>
+											<g>
+												<g>
+													<path
+														class="face accent"
+														d="M118.379 114.941C119.459 114.311 120.539 114.311 121.619 114.941L159.944 137.066C161.024 137.686 161.564 138.621 161.564 139.871V148.121C161.564 149.371 161.024 150.311 159.944 150.941L121.619 173.066C120.539 173.686 119.459 173.686 118.379 173.066L80.0536 150.941C78.9736 150.311 78.4336 149.371 78.4336 148.121V139.871C78.4336 138.621 78.9736 137.686 80.0536 137.066L118.379 114.941Z"
+													/>
+													<path
+														class="inner accent"
+														d="M78.4336 138L119.999 162M119.999 162L161.564 138M119.999 162V174"
+													/>
+												</g>
+												<path
+													class="face accent"
+													d="M118.379 102.941C119.459 102.311 120.539 102.311 121.619 102.941L159.944 125.066C161.024 125.686 161.564 126.621 161.564 127.871V136.121C161.564 137.371 161.024 138.311 159.944 138.941L121.619 161.066C120.539 161.686 119.459 161.686 118.379 161.066L80.0536 138.941C78.9736 138.311 78.4336 137.371 78.4336 136.121V127.871C78.4336 126.621 78.9736 125.686 80.0536 125.066L118.379 102.941Z"
+												/>
+												<path
+													class="inner accent"
+													d="M78.4336 126L119.999 150M119.999 150L161.564 126M119.999 150V162"
+												/>
+												<path
+													class="face accent"
+													d="M118.379 90.9412C119.459 90.3113 120.539 90.3113 121.619 90.9412L159.944 113.066C161.024 113.686 161.564 114.621 161.564 115.871V124.121C161.564 125.371 161.024 126.311 159.944 126.941L121.619 149.066C120.539 149.686 119.459 149.686 118.379 149.066L80.0536 126.941C78.9736 126.311 78.4336 125.371 78.4336 124.121V115.871C78.4336 114.621 78.9736 113.686 80.0536 113.066L118.379 90.9412Z"
+												/>
+												<path
+													class="inner accent"
+													d="M78.4336 114L119.999 138M119.999 138L161.564 114M119.999 138V150"
+												/>
+												<path
+													class="face"
+													d="M118.378 71.4491C119.458 70.8191 120.538 70.8191 121.618 71.4491L141.763 83.0741C142.843 83.6941 143.383 84.6291 143.383 85.8791V112.129C143.383 113.379 142.843 114.319 141.763 114.949L121.618 126.574C120.538 127.194 119.458 127.194 118.378 126.574L98.2333 114.949C97.1533 114.319 96.6133 113.379 96.6133 112.129V85.8791C96.6133 84.6291 97.1533 83.6941 98.2333 83.0741L118.378 71.4491Z"
+												/>
+												<path
+													class="inner"
+													d="M96.6133 84L119.998 97.5M119.998 97.5L143.383 84M119.998 97.5V127.5"
+												/>
+											</g>
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</svg>
 					<div class="value-head">
 						<p class="text-h6 num">04</p>
 						<h3 class="text-h4">Founder transition</h3>
 					</div>
 					<p class="value-text">We recruit the management team the founder never had.</p>
-					<div class="value-case has-media">
-						<div class="value-case-media">
-							<span
-								class="wf-img"
-								style="aspect-ratio: 96 / 96; inline-size: min(96px, 100%)"
-								aria-hidden="true"
-							></span>
-							<div>
-								<p class="text-sm">
-									Run by its founder for 31 years. A managing director and a finance director in
-									2019. He moved to the board and still owns a quarter.
-								</p>
-								<a class="link text-label" href="#">View Van den Bos</a>
-							</div>
+					<div class="value-case ap-case">
+						<Photo class="ap-thumb" width={96} height={96} alt="" />
+						<div class="ap-case-text">
+							<p class="text-sm">
+								Run by its founder for thirty-one years. A managing director and a finance director
+								in 2019. He moved to the board and still owns a quarter.
+							</p>
+							<a href="/case" class="link text-label">View Van den Bos</a>
 						</div>
 					</div>
 				</li>
@@ -279,57 +624,59 @@ import Page from '@/layouts/Page.astro'
 		</div>
 	</section>
 
-	<!-- The close: P-CTA-CARDS, two linked cards on 8–12 of a photo band with darkened edges (.vignette) -->
-	<section class="section photo-band vignette" data-pattern="P-CTA-CARDS">
+	<!-- Pathways: a full-bleed photo with two cards on 7–12 (Home's audience card, larger): to the criteria, and the Contact dialog.
+     Hover as Home's cards: the white slides in, the text and icon turn red, the arrow's circle fills red. Touches the footer. -->
+	<section class="ap-paths" data-pattern="P-CTA-CARDS">
+		<Photo class="ap-paths-img" width={2400} height={1601} alt="" />
 		<div class="site-container site-grid">
-			<div class="cta-cards" data-col="8-12">
-				<a class="cta-card" href="/investment-criteria">
-					<span class="cta-card-head"
-						><svg class="icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+			<nav class="ap-paths-cards" data-col="8-12" aria-label="Next steps">
+				<a class="audience path" href="/investment-criteria"
+					><span class="path-top"
+						><svg class="path-ic" viewBox="0 0 48 48" fill="none" aria-hidden="true">
 							<path
-								d="M8.466 43.146a1.5 1.5 0 0 1-2.466-1.146V12a1.5 1.5 0 0 1 1.5-1.5h33A1.5 1.5 0 0 1 42 12v24a1.5 1.5 0 0 1-1.5 1.5H15l-6.534 5.646Z"
+								d="M8.466 43.146A1.5 1.5 0 0 1 6 42V12a1.5 1.5 0 0 1 1.5-1.5h33A1.5 1.5 0 0 1 42 12v24a1.5 1.5 0 0 1-1.5 1.5H15l-6.534 5.646Z"
 								stroke="currentColor"
-								stroke-width="1.5"
-							></path></svg
-						><span class="text-h3 cta-card-title"
+								stroke-width="3"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/></svg
+						><span class="text-h3 audience-title"
 							>Not sure whether we would look at your business?</span
 						></span
-					>
-					<span class="audience-foot"
+					><span class="audience-foot"
 						><span class="text-label">See our criteria</span
 						><span class="audience-arrow"
-							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+							><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 								<path
-									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+									d="M3.75 12h15M12.75 5.25 19.5 12l-6.75 6.75"
 									stroke="currentColor"
 									stroke-width="1.5"
-								></path></svg></span
-					></span>
-				</a>
-				<a class="cta-card" href="/investment-criteria#contact">
-					<span class="cta-card-head"
-						><svg class="icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+								/></svg></span></span
+				></a>
+				<a class="audience path" href="#contact" data-open-contact
+					><span class="path-top"
+						><svg class="path-ic" viewBox="0 0 48 48" fill="none" aria-hidden="true">
 							<path
-								d="M8.466 43.146a1.5 1.5 0 0 1-2.466-1.146V12a1.5 1.5 0 0 1 1.5-1.5h33A1.5 1.5 0 0 1 42 12v24a1.5 1.5 0 0 1-1.5 1.5H15l-6.534 5.646Z"
+								d="M8.466 43.146A1.5 1.5 0 0 1 6 42V12a1.5 1.5 0 0 1 1.5-1.5h33A1.5 1.5 0 0 1 42 12v24a1.5 1.5 0 0 1-1.5 1.5H15l-6.534 5.646Z"
 								stroke="currentColor"
-								stroke-width="1.5"
-							></path></svg
-						><span class="text-h3 cta-card-title"
+								stroke-width="3"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/></svg
+						><span class="text-h3 audience-title"
 							>Start a conversation, costs nothing and stays between us.</span
 						></span
-					>
-					<span class="audience-foot"
+					><span class="audience-foot"
 						><span class="text-label">Contact us</span
 						><span class="audience-arrow"
-							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+							><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 								<path
-									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+									d="M3.75 12h15M12.75 5.25 19.5 12l-6.75 6.75"
 									stroke="currentColor"
 									stroke-width="1.5"
-								></path></svg></span
-					></span>
-				</a>
-			</div>
+								/></svg></span></span
+				></a>
+			</nav>
 		</div>
 	</section>
 </Page>

@@ -37,10 +37,13 @@ function sources(id: string) {
 		html,
 	}))
 	pages.sort((a, b) => a.page.localeCompare(b.page))
-	// A component (the nav, the footer) is shown on Home
+	// A component is shown on the first page that imports it (a form), else on Home (the nav, the footer: in the layout)
+	const pageOf = (file: string) =>
+		pages.find(({ html }) => new RegExp(`import .*/${file.replace('.', '\\.')}['"]`).test(html))
+			?.page ?? '/'
 	return [
 		...pages.map((p) => ({ ...p, shared: false })),
-		...list('components').map(({ html }) => ({ page: '/', html, shared: true })),
+		...list('components').map(({ file, html }) => ({ page: pageOf(file), html, shared: true })),
 	]
 }
 
@@ -173,7 +176,7 @@ export function partsOf(id: string): Part[] {
 		const tag = kind === 'sections' ? 'section' : ''
 		const selector = isPattern
 			? `${tag}[data-pattern="${name}"]`
-			: `.${classes!.join('.')}${isField ? ':not(:has(.select, .upload))' : ''}`
+			: `.${classes!.join('.')}${isField ? ':not(.upload, :has(.select, .upload))' : ''}`
 		const opening = new RegExp(`<${tag || '\\w+'}\\b[^>]*\\sdata-pattern="${name}"`, 'g')
 		const uses = files.flatMap(({ page, html, shared }) => {
 			const found = isPattern
@@ -188,7 +191,10 @@ export function partsOf(id: string): Part[] {
 			return own.map((m, nth) => ({
 				page,
 				nth,
-				shape: (isPattern ? shapeOf : controlShapeOf)(html, m.index),
+				// A field's own classes (the first line) only place it in its form
+				shape: isField
+					? controlShapeOf(html, m.index).split('\n').slice(1).join('\n')
+					: (isPattern ? shapeOf : controlShapeOf)(html, m.index),
 			}))
 		})
 		const examples = kindsOf(uses)
@@ -287,6 +293,7 @@ const FAMILIES: [string, RegExp[]][] = [
 			/^tiles/i,
 			/^(value )?cards/i,
 			/^people/i,
+			/^person/i,
 			/^(fund|facts|numbers|downloads|row)/i,
 		],
 	],

@@ -1,10 +1,15 @@
 ---
+import Photo from '@/components/Photo.astro'
 import Page from '@/layouts/Page.astro'
 ---
 
-<Page title="Thermo Electric · Foreman Capital">
+<Page
+	title="Thermo Electric | Foreman Capital"
+	description="A carve-out that became an independent manufacturer, then sold to a Swedish industrial group two years later."
+>
 	<!-- P-HERO-PAGE with side text (a photo with faces: cropped from the top) -->
-	<section class="hero" data-pattern="P-HERO-PAGE">
+	<section class="hero hero-below hero-fade hero-case" data-pattern="P-HERO-PAGE">
+		<Photo class="hero-img top" width={1100} height={488} alt="" />
 		<div class="site-container site-grid">
 			<h1 data-col="1-6" class="end">Authentic Cuisine Group</h1>
 			<div class="hero-side end" data-col="9-12">
@@ -50,16 +55,17 @@ import Page from '@/layouts/Page.astro'
 						<dd class="text-sm">
 							<a href="https://thermo-electric.nl" target="_blank" rel="noopener"
 								>thermo-electric.nl<svg
-									class="icon"
+									class="icon ext"
 									viewBox="0 0 16 16"
 									fill="none"
 									aria-hidden="true"
 								>
 									<path
-										d="M12 9v4.333H2.667V4H7M10 2.667h3.333V6M7.333 8.667l6-6"
+										d="M4.664 11.335 11.331 4.668M4.664 4.668h6.667v6.667"
 										stroke="currentColor"
-										stroke-width="1.5"
-									></path></svg
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/></svg
 							></a>
 						</dd>
 					</div>
@@ -91,15 +97,12 @@ import Page from '@/layouts/Page.astro'
 						<p>“A line from the managing director about what the two years were like”</p>
 					</blockquote>
 					<figcaption class="quote-by text-sm">
-						<span
-							class="wf-img"
-							style="aspect-ratio: 319 / 479; inline-size: min(319px, 100%)"
-							aria-hidden="true"
-						></span
-						><span><span class="strong">Amina Yusuf</span><br />Procurement Officer</span>
+						<Photo width={319} height={479} alt="" /><span
+							><span class="quote-name">Amina Yusuf</span><br />Procurement Officer</span
+						>
 					</figcaption>
 				</figure>
-				<div class="photo r-16-9 mock" role="img" aria-label="Photo"></div>
+				<Photo class="photo r-16-9" width={1054} height={1475} alt="" />
 				<div class="prose text-pretty">
 					<p>
 						When we invested in June 2016, Thermo Electric was already making specialist temperature
@@ -130,7 +133,7 @@ import Page from '@/layouts/Page.astro'
 	</section>
 
 	<!-- P-STORY: What we did (band: text on 2–6, a square photo on 8–11) and How it ended (page: the sides switch), SP-3; What changed (band, on 2–11) -->
-	<section class="section band story" data-pattern="P-STORY">
+	<section class="section band story wwd" data-pattern="P-STORY">
 		<div class="site-container site-grid">
 			<div class="story-text center" data-col="2-6">
 				<div class="head">
@@ -155,12 +158,12 @@ import Page from '@/layouts/Page.astro'
 					</li>
 				</ol>
 			</div>
-			<div class="photo r-1-1 center mock" data-col="8-11" role="img" aria-label="Photo"></div>
+			<Photo class="photo r-1-1 center" data-col="8-11" width={1054} height={1475} alt="" />
 		</div>
 	</section>
 	<section class="section story" data-pattern="P-STORY">
 		<div class="site-container site-grid">
-			<div class="photo r-1-1 center mock" data-col="2-5" role="img" aria-label="Photo"></div>
+			<Photo class="photo r-1-1 center" data-col="2-5" width={1200} height={750} alt="" />
 			<div class="story-text center" data-col="7-11">
 				<div class="head">
 					<p class="text-base strong">2018</p>
@@ -194,7 +197,7 @@ import Page from '@/layouts/Page.astro'
 										d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
 										stroke="currentColor"
 										stroke-width="1.5"
-									></path></svg
+									/></svg
 							></a>
 						</dd>
 					</div>
@@ -230,12 +233,9 @@ import Page from '@/layouts/Page.astro'
 						<p>“A line from the managing director about what the two years were like”</p>
 					</blockquote>
 					<figcaption class="quote-by text-sm">
-						<span
-							class="wf-img"
-							style="aspect-ratio: 319 / 479; inline-size: min(319px, 100%)"
-							aria-hidden="true"
-						></span
-						><span><span class="strong">Amina Yusuf</span><br />Procurement Officer</span>
+						<Photo width={319} height={479} alt="" /><span
+							><span class="quote-name">Amina Yusuf</span><br />Procurement Officer</span
+						>
 					</figcaption>
 				</figure>
 			</div>
@@ -243,17 +243,16 @@ import Page from '@/layouts/Page.astro'
 	</section>
 
 	<!-- Other companies like this one (page): an h3 naming the row, 40 over 4 P-TILES (SP-4) -->
-	<section class="section" data-pattern="P-TILES">
+	<section class="section other" data-pattern="P-TILES">
 		<div class="site-container">
 			<h2 class="text-h3">Other companies like this one</h2>
 			<ul class="row after-title" data-per-row="4">
 				<li>
 					<a class="tile" href="/case"
-						><span class="tile-media"
-							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-media"><Photo class="photo" width={900} height={399} alt="" /></span
 						><span class="tile-body"
 							><span class="tile-text"
-								><span class="text-h6 tile-name">Authentic Cuisine Group</span
+								><span class="text-base tile-name">Authentic Cuisine Group</span
 								><span class="text-sm"
 									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
 								></span
@@ -262,16 +261,15 @@ import Page from '@/layouts/Page.astro'
 									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
 									stroke="currentColor"
 									stroke-width="1.5"
-								></path></svg></span
+								/></svg></span
 					></a>
 				</li>
 				<li>
 					<a class="tile" href="/case"
-						><span class="tile-media"
-							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-media"><Photo class="photo" width={900} height={600} alt="" /></span
 						><span class="tile-body"
 							><span class="tile-text"
-								><span class="text-h6 tile-name">Cykelgear</span
+								><span class="text-base tile-name">Cykelgear</span
 								><span class="text-sm"
 									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
 								></span
@@ -280,16 +278,15 @@ import Page from '@/layouts/Page.astro'
 									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
 									stroke="currentColor"
 									stroke-width="1.5"
-								></path></svg></span
+								/></svg></span
 					></a>
 				</li>
 				<li>
 					<a class="tile" href="/case"
-						><span class="tile-media"
-							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-media"><Photo class="photo" width={900} height={402} alt="" /></span
 						><span class="tile-body"
 							><span class="tile-text"
-								><span class="text-h6 tile-name">Xomnia</span
+								><span class="text-base tile-name">Xomnia</span
 								><span class="text-sm"
 									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
 								></span
@@ -298,16 +295,15 @@ import Page from '@/layouts/Page.astro'
 									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
 									stroke="currentColor"
 									stroke-width="1.5"
-								></path></svg></span
+								/></svg></span
 					></a>
 				</li>
 				<li>
 					<a class="tile" href="/case"
-						><span class="tile-media"
-							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-media"><Photo class="photo" width={900} height={399} alt="" /></span
 						><span class="tile-body"
 							><span class="tile-text"
-								><span class="text-h6 tile-name">Royal NNZ Group</span
+								><span class="text-base tile-name">Royal NNZ Group</span
 								><span class="text-sm"
 									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
 								></span
@@ -316,14 +312,14 @@ import Page from '@/layouts/Page.astro'
 									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
 									stroke="currentColor"
 									stroke-width="1.5"
-								></path></svg></span
+								/></svg></span
 					></a>
 				</li>
 			</ul>
 		</div>
 	</section>
 
-	<!-- Recent moves (band): P-CENTRED-HEAD over the LinkedIn feed (a third-party embed, as on the staging site) -->
+	<!-- Recent moves (band): P-CENTRED-HEAD over the LinkedIn feed in .feed. -->
 	<section class="section band" data-pattern="P-CENTRED-HEAD">
 		<div class="site-container">
 			<div class="site-grid">
@@ -332,7 +328,7 @@ import Page from '@/layouts/Page.astro'
 					<h2>Stay updated with our latest insights, news, and milestones</h2>
 				</div>
 			</div>
-			<div class="feed wf-feed" role="img" aria-label="LinkedIn feed"></div>
+			<div class="feed feed-box"></div>
 		</div>
 	</section>
 </Page>

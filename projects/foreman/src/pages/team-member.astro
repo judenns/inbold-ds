@@ -1,0 +1,54 @@
+---
+import Photo from '@/components/Photo.astro'
+import Page from '@/layouts/Page.astro'
+---
+
+<Page title="Sebastiaan Klein | Foreman Capital" description="[Role] at Foreman Capital.">
+	<section class="section member" data-pattern="P-PERSON">
+		<div class="site-container site-grid">
+			<a href="/team" class="link link-back text-label"
+				><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+					<path
+						d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+						stroke="currentColor"
+						stroke-width="1.5"
+					/></svg
+				>Back to team</a
+			>
+			<div class="tmd-body">
+				<div class="tmd-profile">
+					<Photo class="tmd-photo" width={440} height={550} alt="Sebastiaan Klein" />
+					<div class="tmd-info">
+						<div class="tmd-id">
+							<h1 class="text-h3">Sebastiaan Klein</h1>
+							<p class="tmd-meta text-base">[Office] · [Since]</p>
+						</div>
+						<div class="tmd-links text-label"><a href="#">Email</a><a href="#">LinkedIn</a></div>
+					</div>
+				</div>
+				<hr class="tmd-rule" />
+				<div class="tmd-sec tmd-bg">
+					<h2 class="text-h4">Background</h2>
+					<p class="text-base">
+						Lorem ipsum dolor sit amet consectetur. Tortor proin arcu ullamcorper consequat tortor
+						lacus at magna. Ut et sit tellus consequat egestas ullamcorper turpis amet. Fermentum
+						lorem tempus donec egestas. Nisl sit erat viverra nec. Massa integer nullam ut hac quis
+						morbi ultrices scelerisque euismod. Leo mauris nisl ipsum odio quis scelerisque arcu
+						laoreet pellentesque. Tincidunt sagittis diam id viverra gravida morbi. Eget lacinia
+						duis in nibh ullamcorper viverra. Eu mauris cras nisi suspendisse interdum felis.
+						Egestas amet quis hendrerit eget auctor egestas nisl quam.
+					</p>
+				</div>
+				<div class="tmd-sec tmd-deals">
+					<h2 class="text-h4">Deals they lead</h2>
+					<!-- -->
+					<div class="tmd-deal-list">
+						<a href="/case" class="tmd-deal text-base"><span>[Company]</span><span>20XX</span></a>
+						<a href="/case" class="tmd-deal text-base"><span>[Company]</span><span>20XX</span></a>
+						<a href="/case" class="tmd-deal text-base"><span>[Company]</span><span>20XX</span></a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</Page>

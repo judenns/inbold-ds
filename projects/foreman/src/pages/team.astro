@@ -1,10 +1,15 @@
 ---
+import Photo from '@/components/Photo.astro'
 import Page from '@/layouts/Page.astro'
 ---
 
-<Page title="The team · Foreman Capital">
-	<!-- P-HERO-PAGE with side text (the intro alone, no eyebrow) -->
-	<section class="hero" data-pattern="P-HERO-PAGE">
+<Page
+	title="Team | Foreman Capital"
+	description="Seventeen people across two offices in Amsterdam and Copenhagen."
+>
+	<!-- P-HERO-PAGE with side text -->
+	<section class="hero hero-team hero-fade" data-pattern="P-HERO-PAGE">
+		<Photo class="hero-img" width={1170} height={780} alt="" />
 		<div class="site-container site-grid">
 			<h1 data-col="1-6" class="end">The team</h1>
 			<div class="hero-side end" data-col="9-12">
@@ -16,275 +21,251 @@ import Page from '@/layouts/Page.astro'
 		</div>
 	</section>
 
-	<!-- The team (page, SP-1): P-PEOPLE, 4 a row (Team: a page of their own) -->
-	<section class="section" data-pattern="P-PEOPLE">
+	<!-- The team grid. -->
+	<section class="section tm-section" data-pattern="P-PEOPLE">
 		<div class="site-container">
-			<ul class="row" data-per-row="4">
-				<li class="person">
-					<div class="photo r-4-5 mock" role="img" aria-label="Sebastiaan Klein"></div>
-					<div class="person-body">
-						<div class="person-text">
-							<div class="person-id">
-								<h3 class="text-h5">Sebastiaan Klein</h3>
-								<p class="text-sm person-role"><span>CEO</span><span>COUNTRY</span></p>
-							</div>
-							<p class="text-label person-links">
-								<a class="link" href="#">Email</a><a class="link" href="#">LinkedIn</a>
-							</p>
-						</div>
-						<a class="person-more" href="#" aria-label="About Sebastiaan Klein"
-							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-								<path
-									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-									stroke="currentColor"
-									stroke-width="1.5"
-								></path></svg
-						></a>
-					</div>
-				</li>
-				<li class="person">
-					<div class="photo r-4-5 mock" role="img" aria-label="Sebastiaan Klein"></div>
-					<div class="person-body">
-						<div class="person-text">
-							<div class="person-id">
-								<h3 class="text-h5">Sebastiaan Klein</h3>
-								<p class="text-sm person-role"><span>CEO</span><span>COUNTRY</span></p>
-							</div>
-							<p class="text-label person-links">
-								<a class="link" href="#">Email</a><a class="link" href="#">LinkedIn</a>
-							</p>
-						</div>
-						<a class="person-more" href="#" aria-label="About Sebastiaan Klein"
-							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-								<path
-									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-									stroke="currentColor"
-									stroke-width="1.5"
-								></path></svg
-						></a>
-					</div>
-				</li>
-				<li class="person">
-					<div class="photo r-4-5 mock" role="img" aria-label="Sebastiaan Klein"></div>
-					<div class="person-body">
-						<div class="person-text">
-							<div class="person-id">
-								<h3 class="text-h5">Sebastiaan Klein</h3>
-								<p class="text-sm person-role"><span>CEO</span><span>COUNTRY</span></p>
-							</div>
-							<p class="text-label person-links">
-								<a class="link" href="#">Email</a><a class="link" href="#">LinkedIn</a>
-							</p>
-						</div>
-						<a class="person-more" href="#" aria-label="About Sebastiaan Klein"
-							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-								<path
-									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-									stroke="currentColor"
-									stroke-width="1.5"
-								></path></svg
-						></a>
-					</div>
-				</li>
-				<li class="person">
-					<div class="photo r-4-5 mock" role="img" aria-label="Sebastiaan Klein"></div>
-					<div class="person-body">
-						<div class="person-text">
-							<div class="person-id">
-								<h3 class="text-h5">Sebastiaan Klein</h3>
-								<p class="text-sm person-role"><span>CEO</span><span>COUNTRY</span></p>
-							</div>
-							<p class="text-label person-links">
-								<a class="link" href="#">Email</a><a class="link" href="#">LinkedIn</a>
-							</p>
-						</div>
-						<a class="person-more" href="#" aria-label="About Sebastiaan Klein"
-							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-								<path
-									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-									stroke="currentColor"
-									stroke-width="1.5"
-								></path></svg
-						></a>
-					</div>
-				</li>
-				<li class="person">
-					<div class="photo r-4-5 mock" role="img" aria-label="Sebastiaan Klein"></div>
-					<div class="person-body">
-						<div class="person-text">
-							<div class="person-id">
-								<h3 class="text-h5">Sebastiaan Klein</h3>
-								<p class="text-sm person-role"><span>CEO</span><span>COUNTRY</span></p>
-							</div>
-							<p class="text-label person-links">
-								<a class="link" href="#">Email</a><a class="link" href="#">LinkedIn</a>
-							</p>
-						</div>
-						<a class="person-more" href="#" aria-label="About Sebastiaan Klein"
-							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-								<path
-									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-									stroke="currentColor"
-									stroke-width="1.5"
-								></path></svg
-						></a>
-					</div>
-				</li>
-				<li class="person">
-					<div class="photo r-4-5 mock" role="img" aria-label="Sebastiaan Klein"></div>
-					<div class="person-body">
-						<div class="person-text">
-							<div class="person-id">
-								<h3 class="text-h5">Sebastiaan Klein</h3>
-								<p class="text-sm person-role"><span>CEO</span><span>COUNTRY</span></p>
-							</div>
-							<p class="text-label person-links">
-								<a class="link" href="#">Email</a><a class="link" href="#">LinkedIn</a>
-							</p>
-						</div>
-						<a class="person-more" href="#" aria-label="About Sebastiaan Klein"
-							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-								<path
-									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-									stroke="currentColor"
-									stroke-width="1.5"
-								></path></svg
-						></a>
-					</div>
-				</li>
-				<li class="person">
-					<div class="photo r-4-5 mock" role="img" aria-label="Sebastiaan Klein"></div>
-					<div class="person-body">
-						<div class="person-text">
-							<div class="person-id">
-								<h3 class="text-h5">Sebastiaan Klein</h3>
-								<p class="text-sm person-role"><span>CEO</span><span>COUNTRY</span></p>
-							</div>
-							<p class="text-label person-links">
-								<a class="link" href="#">Email</a><a class="link" href="#">LinkedIn</a>
-							</p>
-						</div>
-						<a class="person-more" href="#" aria-label="About Sebastiaan Klein"
-							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-								<path
-									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-									stroke="currentColor"
-									stroke-width="1.5"
-								></path></svg
-						></a>
-					</div>
-				</li>
-				<li class="person">
-					<div class="photo r-4-5 mock" role="img" aria-label="Sebastiaan Klein"></div>
-					<div class="person-body">
-						<div class="person-text">
-							<div class="person-id">
-								<h3 class="text-h5">Sebastiaan Klein</h3>
-								<p class="text-sm person-role"><span>CEO</span><span>COUNTRY</span></p>
-							</div>
-							<p class="text-label person-links">
-								<a class="link" href="#">Email</a><a class="link" href="#">LinkedIn</a>
-							</p>
-						</div>
-						<a class="person-more" href="#" aria-label="About Sebastiaan Klein"
-							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-								<path
-									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-									stroke="currentColor"
-									stroke-width="1.5"
-								></path></svg
-						></a>
-					</div>
-				</li>
-				<li class="person">
-					<div class="photo r-4-5 mock" role="img" aria-label="Sebastiaan Klein"></div>
-					<div class="person-body">
-						<div class="person-text">
-							<div class="person-id">
-								<h3 class="text-h5">Sebastiaan Klein</h3>
-								<p class="text-sm person-role"><span>CEO</span><span>COUNTRY</span></p>
-							</div>
-							<p class="text-label person-links">
-								<a class="link" href="#">Email</a><a class="link" href="#">LinkedIn</a>
-							</p>
-						</div>
-						<a class="person-more" href="#" aria-label="About Sebastiaan Klein"
-							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-								<path
-									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-									stroke="currentColor"
-									stroke-width="1.5"
-								></path></svg
-						></a>
-					</div>
-				</li>
-				<li class="person">
-					<div class="photo r-4-5 mock" role="img" aria-label="Sebastiaan Klein"></div>
-					<div class="person-body">
-						<div class="person-text">
-							<div class="person-id">
-								<h3 class="text-h5">Sebastiaan Klein</h3>
-								<p class="text-sm person-role"><span>CEO</span><span>COUNTRY</span></p>
-							</div>
-							<p class="text-label person-links">
-								<a class="link" href="#">Email</a><a class="link" href="#">LinkedIn</a>
-							</p>
-						</div>
-						<a class="person-more" href="#" aria-label="About Sebastiaan Klein"
-							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-								<path
-									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-									stroke="currentColor"
-									stroke-width="1.5"
-								></path></svg
-						></a>
-					</div>
-				</li>
-				<li class="person">
-					<div class="photo r-4-5 mock" role="img" aria-label="Sebastiaan Klein"></div>
-					<div class="person-body">
-						<div class="person-text">
-							<div class="person-id">
-								<h3 class="text-h5">Sebastiaan Klein</h3>
-								<p class="text-sm person-role"><span>CEO</span><span>COUNTRY</span></p>
-							</div>
-							<p class="text-label person-links">
-								<a class="link" href="#">Email</a><a class="link" href="#">LinkedIn</a>
-							</p>
-						</div>
-						<a class="person-more" href="#" aria-label="About Sebastiaan Klein"
-							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-								<path
-									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-									stroke="currentColor"
-									stroke-width="1.5"
-								></path></svg
-						></a>
-					</div>
-				</li>
-				<li class="person">
-					<div class="photo r-4-5 mock" role="img" aria-label="Sebastiaan Klein"></div>
-					<div class="person-body">
-						<div class="person-text">
-							<div class="person-id">
-								<h3 class="text-h5">Sebastiaan Klein</h3>
-								<p class="text-sm person-role"><span>CEO</span><span>COUNTRY</span></p>
-							</div>
-							<p class="text-label person-links">
-								<a class="link" href="#">Email</a><a class="link" href="#">LinkedIn</a>
-							</p>
-						</div>
-						<a class="person-more" href="#" aria-label="About Sebastiaan Klein"
-							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-								<path
-									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-									stroke="currentColor"
-									stroke-width="1.5"
-								></path></svg
-						></a>
-					</div>
-				</li>
-			</ul>
+			<div class="tm-grid">
+				<a href="/team-member" class="tm-card"
+					><span class="media"><Photo class="photo" width={440} height={550} alt="" /></span
+					><span class="tm-text"
+						><span class="tm-bar"></span
+						><span class="tm-info"
+							><span class="tm-id"
+								><span class="text-h5">Arent Fock</span
+								><span class="text-sm tm-role"
+									><span>CEO</span><span>Sector</span><span>Country</span></span
+								></span
+							><span class="ct-links text-label"
+								><span>Email</span><span>LinkedIn</span></span
+							></span
+						><svg class="icon tm-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<path
+								d="M3.75 12h15M12.75 5.25 19.5 12l-6.75 6.75"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/></svg></span
+				></a>
+				<a href="/team-member" class="tm-card"
+					><span class="media"><Photo class="photo" width={440} height={550} alt="" /></span
+					><span class="tm-text"
+						><span class="tm-bar"></span
+						><span class="tm-info"
+							><span class="tm-id"
+								><span class="text-h5">Arent Fock</span
+								><span class="text-sm tm-role"
+									><span>CEO</span><span>Sector</span><span>Country</span></span
+								></span
+							><span class="ct-links text-label"
+								><span>Email</span><span>LinkedIn</span></span
+							></span
+						><svg class="icon tm-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<path
+								d="M3.75 12h15M12.75 5.25 19.5 12l-6.75 6.75"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/></svg></span
+				></a>
+				<a href="/team-member" class="tm-card"
+					><span class="media"><Photo class="photo" width={440} height={550} alt="" /></span
+					><span class="tm-text"
+						><span class="tm-bar"></span
+						><span class="tm-info"
+							><span class="tm-id"
+								><span class="text-h5">Arent Fock</span
+								><span class="text-sm tm-role"
+									><span>CEO</span><span>Sector</span><span>Country</span></span
+								></span
+							><span class="ct-links text-label"
+								><span>Email</span><span>LinkedIn</span></span
+							></span
+						><svg class="icon tm-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<path
+								d="M3.75 12h15M12.75 5.25 19.5 12l-6.75 6.75"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/></svg></span
+				></a>
+				<a href="/team-member" class="tm-card"
+					><span class="media"><Photo class="photo" width={440} height={550} alt="" /></span
+					><span class="tm-text"
+						><span class="tm-bar"></span
+						><span class="tm-info"
+							><span class="tm-id"
+								><span class="text-h5">Arent Fock</span
+								><span class="text-sm tm-role"
+									><span>CEO</span><span>Sector</span><span>Country</span></span
+								></span
+							><span class="ct-links text-label"
+								><span>Email</span><span>LinkedIn</span></span
+							></span
+						><svg class="icon tm-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<path
+								d="M3.75 12h15M12.75 5.25 19.5 12l-6.75 6.75"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/></svg></span
+				></a>
+				<a href="/team-member" class="tm-card"
+					><span class="media"><Photo class="photo" width={440} height={550} alt="" /></span
+					><span class="tm-text"
+						><span class="tm-bar"></span
+						><span class="tm-info"
+							><span class="tm-id"
+								><span class="text-h5">Arent Fock</span
+								><span class="text-sm tm-role"
+									><span>CEO</span><span>Sector</span><span>Country</span></span
+								></span
+							><span class="ct-links text-label"
+								><span>Email</span><span>LinkedIn</span></span
+							></span
+						><svg class="icon tm-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<path
+								d="M3.75 12h15M12.75 5.25 19.5 12l-6.75 6.75"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/></svg></span
+				></a>
+				<a href="/team-member" class="tm-card"
+					><span class="media"><Photo class="photo" width={440} height={550} alt="" /></span
+					><span class="tm-text"
+						><span class="tm-bar"></span
+						><span class="tm-info"
+							><span class="tm-id"
+								><span class="text-h5">Arent Fock</span
+								><span class="text-sm tm-role"
+									><span>CEO</span><span>Sector</span><span>Country</span></span
+								></span
+							><span class="ct-links text-label"
+								><span>Email</span><span>LinkedIn</span></span
+							></span
+						><svg class="icon tm-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<path
+								d="M3.75 12h15M12.75 5.25 19.5 12l-6.75 6.75"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/></svg></span
+				></a>
+				<a href="/team-member" class="tm-card"
+					><span class="media"><Photo class="photo" width={440} height={550} alt="" /></span
+					><span class="tm-text"
+						><span class="tm-bar"></span
+						><span class="tm-info"
+							><span class="tm-id"
+								><span class="text-h5">Arent Fock</span
+								><span class="text-sm tm-role"
+									><span>CEO</span><span>Sector</span><span>Country</span></span
+								></span
+							><span class="ct-links text-label"
+								><span>Email</span><span>LinkedIn</span></span
+							></span
+						><svg class="icon tm-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<path
+								d="M3.75 12h15M12.75 5.25 19.5 12l-6.75 6.75"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/></svg></span
+				></a>
+				<a href="/team-member" class="tm-card"
+					><span class="media"><Photo class="photo" width={440} height={550} alt="" /></span
+					><span class="tm-text"
+						><span class="tm-bar"></span
+						><span class="tm-info"
+							><span class="tm-id"
+								><span class="text-h5">Arent Fock</span
+								><span class="text-sm tm-role"
+									><span>CEO</span><span>Sector</span><span>Country</span></span
+								></span
+							><span class="ct-links text-label"
+								><span>Email</span><span>LinkedIn</span></span
+							></span
+						><svg class="icon tm-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<path
+								d="M3.75 12h15M12.75 5.25 19.5 12l-6.75 6.75"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/></svg></span
+				></a>
+				<a href="/team-member" class="tm-card"
+					><span class="media"><Photo class="photo" width={440} height={550} alt="" /></span
+					><span class="tm-text"
+						><span class="tm-bar"></span
+						><span class="tm-info"
+							><span class="tm-id"
+								><span class="text-h5">Arent Fock</span
+								><span class="text-sm tm-role"
+									><span>CEO</span><span>Sector</span><span>Country</span></span
+								></span
+							><span class="ct-links text-label"
+								><span>Email</span><span>LinkedIn</span></span
+							></span
+						><svg class="icon tm-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<path
+								d="M3.75 12h15M12.75 5.25 19.5 12l-6.75 6.75"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/></svg></span
+				></a>
+				<a href="/team-member" class="tm-card"
+					><span class="media"><Photo class="photo" width={440} height={550} alt="" /></span
+					><span class="tm-text"
+						><span class="tm-bar"></span
+						><span class="tm-info"
+							><span class="tm-id"
+								><span class="text-h5">Arent Fock</span
+								><span class="text-sm tm-role"
+									><span>CEO</span><span>Sector</span><span>Country</span></span
+								></span
+							><span class="ct-links text-label"
+								><span>Email</span><span>LinkedIn</span></span
+							></span
+						><svg class="icon tm-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<path
+								d="M3.75 12h15M12.75 5.25 19.5 12l-6.75 6.75"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/></svg></span
+				></a>
+				<a href="/team-member" class="tm-card"
+					><span class="media"><Photo class="photo" width={440} height={550} alt="" /></span
+					><span class="tm-text"
+						><span class="tm-bar"></span
+						><span class="tm-info"
+							><span class="tm-id"
+								><span class="text-h5">Arent Fock</span
+								><span class="text-sm tm-role"
+									><span>CEO</span><span>Sector</span><span>Country</span></span
+								></span
+							><span class="ct-links text-label"
+								><span>Email</span><span>LinkedIn</span></span
+							></span
+						><svg class="icon tm-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<path
+								d="M3.75 12h15M12.75 5.25 19.5 12l-6.75 6.75"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/></svg></span
+				></a>
+				<a href="/team-member" class="tm-card"
+					><span class="media"><Photo class="photo" width={440} height={550} alt="" /></span
+					><span class="tm-text"
+						><span class="tm-bar"></span
+						><span class="tm-info"
+							><span class="tm-id"
+								><span class="text-h5">Arent Fock</span
+								><span class="text-sm tm-role"
+									><span>CEO</span><span>Sector</span><span>Country</span></span
+								></span
+							><span class="ct-links text-label"
+								><span>Email</span><span>LinkedIn</span></span
+							></span
+						><svg class="icon tm-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+							<path
+								d="M3.75 12h15M12.75 5.25 19.5 12l-6.75 6.75"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/></svg></span
+				></a>
+			</div>
 		</div>
 	</section>
 </Page>

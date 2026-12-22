@@ -1,13 +1,18 @@
 ---
+import Photo from '@/components/Photo.astro'
 import Page from '@/layouts/Page.astro'
 ---
 
-<Page title="Investor relations · Foreman Capital">
-	<!-- P-HERO-PAGE with side text (the intro alone, no eyebrow) -->
-	<section class="hero" data-pattern="P-HERO-PAGE">
+<Page
+	title="Investors | Foreman Capital"
+	description="Your funds, the yearly numbers and the person to call."
+>
+	<!-- P-HERO-PAGE with side text: the suit photo (as Team), the intro centred on the title; on a phone hero-fade -->
+	<section class="hero hero-team hero-fade hero-inv" data-pattern="P-HERO-PAGE">
+		<Photo class="hero-img" width={2560} height={1706} alt="" />
 		<div class="site-container site-grid">
 			<h1 data-col="1-6" class="end">Investor relations</h1>
-			<div class="hero-side end" data-col="9-12">
+			<div class="hero-side" data-col="9-12">
 				<p class="text-lg">
 					Your funds, the yearly numbers and the person to call. Statements, capital calls and fund
 					documents live in the portal.
@@ -16,250 +21,257 @@ import Page from '@/layouts/Page.astro'
 		</div>
 	</section>
 
-	<!-- One page section (SP-1): Investor portal (P-SPLIT: a 3:2 photo on 1–6, the text on 8–11), a rule, then Who to call as its
-		   sub-section (the head and its button on 1–5 beside P-PEOPLE 3 a row on 7–12: the nearest data-col values to Figma's 1–3 and
-		   5–12) -->
-	<section class="section" data-pattern="P-SPLIT">
-		<div class="site-container">
-			<div class="site-grid">
-				<div
-					class="photo center mock"
-					data-col="1-6"
-					role="img"
-					aria-label="A meeting: one man talks while another holds a tablet"
-				></div>
-				<div class="center" data-col="8-11">
-					<div class="head">
-						<h2>Investor portal</h2>
-						<p>
-							Statements, capital calls, quarterly reporting and fund documents. The portal is a
-							separate system with its own login.
-						</p>
-					</div>
-					<div class="after-eyebrow">
-						<a class="btn btn-solid text-label" href="#"
-							>Open investor portal<span class="arrow" aria-hidden="true"
-								><span
-									><svg class="icon" viewBox="0 0 16 16" fill="none">
-										<path
-											d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-											stroke="currentColor"
-											stroke-width="1.5"
-										></path></svg
-									><svg class="icon" viewBox="0 0 16 16" fill="none">
-										<path
-											d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-											stroke="currentColor"
-											stroke-width="1.5"
-										></path></svg></span></span
-						></a>
-					</div>
-				</div>
-			</div>
-			<hr class="rule" />
-			<div class="site-grid">
-				<div data-col="1-3">
-					<div class="head">
-						<p class="text-label eyebrow">Deal contacts</p>
-						<h2>Who to call</h2>
-						<p>
-							Statements, capital calls, quarterly reporting and fund documents. The portal is a
-							separate system with its own login.
-						</p>
-					</div>
-					<div class="after-eyebrow">
-						<a class="btn btn-solid text-label" href="/team"
-							>Meet our team<span class="arrow" aria-hidden="true"
-								><span
-									><svg class="icon" viewBox="0 0 16 16" fill="none">
-										<path
-											d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-											stroke="currentColor"
-											stroke-width="1.5"
-										></path></svg
-									><svg class="icon" viewBox="0 0 16 16" fill="none">
-										<path
-											d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-											stroke="currentColor"
-											stroke-width="1.5"
-										></path></svg></span></span
-						></a>
-					</div>
-				</div>
-				<ul class="row" data-col="5-12" data-per-row="3" data-pattern="P-PEOPLE">
-					<li class="person">
-						<div class="photo r-4-5 mock" role="img" aria-label="Sebastiaan Klein"></div>
-						<div class="person-body">
-							<div class="person-text">
-								<div class="person-id">
-									<h3 class="text-h5">Sebastiaan Klein</h3>
-									<p class="text-sm person-role"><span>CEO</span><span>COUNTRY</span></p>
-								</div>
-								<p class="text-label person-links">
-									<a class="link" href="#">Email</a><a class="link" href="#">LinkedIn</a>
-								</p>
-							</div>
-							<a class="person-more" href="#" aria-label="About Sebastiaan Klein"
-								><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-									<path
-										d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-										stroke="currentColor"
-										stroke-width="1.5"
-									></path></svg
-							></a>
-						</div>
-					</li>
-					<li class="person">
-						<div class="photo r-4-5 mock" role="img" aria-label="Sebastiaan Klein"></div>
-						<div class="person-body">
-							<div class="person-text">
-								<div class="person-id">
-									<h3 class="text-h5">Sebastiaan Klein</h3>
-									<p class="text-sm person-role"><span>CEO</span><span>COUNTRY</span></p>
-								</div>
-								<p class="text-label person-links">
-									<a class="link" href="#">Email</a><a class="link" href="#">LinkedIn</a>
-								</p>
-							</div>
-							<a class="person-more" href="#" aria-label="About Sebastiaan Klein"
-								><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-									<path
-										d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-										stroke="currentColor"
-										stroke-width="1.5"
-									></path></svg
-							></a>
-						</div>
-					</li>
-					<li class="person">
-						<div class="photo r-4-5 mock" role="img" aria-label="Sebastiaan Klein"></div>
-						<div class="person-body">
-							<div class="person-text">
-								<div class="person-id">
-									<h3 class="text-h5">Sebastiaan Klein</h3>
-									<p class="text-sm person-role"><span>CEO</span><span>COUNTRY</span></p>
-								</div>
-								<p class="text-label person-links">
-									<a class="link" href="#">Email</a><a class="link" href="#">LinkedIn</a>
-								</p>
-							</div>
-							<a class="person-more" href="#" aria-label="About Sebastiaan Klein"
-								><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-									<path
-										d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
-										stroke="currentColor"
-										stroke-width="1.5"
-									></path></svg
-							></a>
-						</div>
-					</li>
-				</ul>
+	<!-- Investor portal: P-SPLIT mirrored, the photo on 1–6 and the text on 8–11 (on a phone the text, then the photo) -->
+	<section class="section inv-portal" data-pattern="P-SPLIT">
+		<div class="site-container site-grid">
+			<Photo
+				class="photo center"
+				data-col="1-6"
+				width={1704}
+				height={1136}
+				alt="A Foreman Capital team member talking through figures on a tablet in a meeting"
+			/>
+			<div class="inv-portal-text center" data-col="8-11">
+				<h2>Investor portal</h2>
+				<p class="text-base">
+					Statements, capital calls, quarterly reporting and fund documents. The portal is a
+					separate system with its own login.
+				</p>
+				<a href="#" class="btn btn-solid text-label"
+					>Open investor portal<span class="arrow" aria-hidden="true"
+						><span
+							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+									stroke="currentColor"
+									stroke-width="1.5"
+								/></svg
+							><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+								<path
+									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+									stroke="currentColor"
+									stroke-width="1.5"
+								/></svg></span></span
+				></a>
 			</div>
 		</div>
 	</section>
 
-	<!-- The funds (band): P-CENTRED-HEAD over P-FUND, 4 a row -->
-	<section class="section band" data-pattern="P-CENTRED-HEAD">
+	<!-- Who to call: the head, text and a button on 1–3; three person cards on 5–12 (the Team card, its name in h4) -->
+	<section class="section inv-call" data-pattern="P-PEOPLE">
+		<div class="site-container">
+			<hr class="rule inv-rule" />
+			<div class="site-grid">
+				<div class="inv-call-side" data-col="1-3">
+					<div class="head">
+						<p class="text-label eyebrow">Deal contacts</p>
+						<h2>Who to call</h2>
+					</div>
+					<p class="text-base">
+						Statements, capital calls, quarterly reporting and fund documents. The portal is a
+						separate system with its own login.
+					</p>
+					<a href="/team" class="btn btn-solid text-label"
+						>Meet our team<span class="arrow" aria-hidden="true"
+							><span
+								><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+									<path
+										d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+										stroke="currentColor"
+										stroke-width="1.5"
+									/></svg
+								><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+									<path
+										d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+										stroke="currentColor"
+										stroke-width="1.5"
+									/></svg></span></span
+					></a>
+				</div>
+				<div class="inv-cards" data-col="5-12">
+					<a href="/team-member" class="tm-card inv-card"
+						><span class="media"><Photo class="photo" width={440} height={550} alt="" /></span
+						><span class="tm-text"
+							><span class="tm-bar"></span
+							><span class="tm-info"
+								><span class="tm-id"
+									><span class="text-h4">Sebastiaan Klein</span
+									><span class="text-sm tm-role"
+										><span>CEO</span><span>Sector</span><span>Country</span></span
+									></span
+								><span class="ct-links text-label"
+									><span>Email</span><span>LinkedIn</span></span
+								></span
+							><svg class="icon tm-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path
+									d="M3.75 12h15M12.75 5.25 19.5 12l-6.75 6.75"
+									stroke="currentColor"
+									stroke-width="1.5"
+								/></svg></span
+					></a>
+					<a href="/team-member" class="tm-card inv-card"
+						><span class="media"><Photo class="photo" width={440} height={550} alt="" /></span
+						><span class="tm-text"
+							><span class="tm-bar"></span
+							><span class="tm-info"
+								><span class="tm-id"
+									><span class="text-h4">Sebastiaan Klein</span
+									><span class="text-sm tm-role"
+										><span>CEO</span><span>Sector</span><span>Country</span></span
+									></span
+								><span class="ct-links text-label"
+									><span>Email</span><span>LinkedIn</span></span
+								></span
+							><svg class="icon tm-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path
+									d="M3.75 12h15M12.75 5.25 19.5 12l-6.75 6.75"
+									stroke="currentColor"
+									stroke-width="1.5"
+								/></svg></span
+					></a>
+					<a href="/team-member" class="tm-card inv-card"
+						><span class="media"><Photo class="photo" width={440} height={550} alt="" /></span
+						><span class="tm-text"
+							><span class="tm-bar"></span
+							><span class="tm-info"
+								><span class="tm-id"
+									><span class="text-h4">Sebastiaan Klein</span
+									><span class="text-sm tm-role"
+										><span>CEO</span><span>Sector</span><span>Country</span></span
+									></span
+								><span class="ct-links text-label"
+									><span>Email</span><span>LinkedIn</span></span
+								></span
+							><svg class="icon tm-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path
+									d="M3.75 12h15M12.75 5.25 19.5 12l-6.75 6.75"
+									stroke="currentColor"
+									stroke-width="1.5"
+								/></svg></span
+					></a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- The funds: band, a centred head over four fund cards (white, radius 8: a wallet icon, the name, Vintage, Size and Strategy) -->
+	<section class="section band inv-funds" data-pattern="P-CENTRED-HEAD">
 		<div class="site-container">
 			<div class="site-grid">
 				<div class="head centred" data-col="4-9">
 					<p class="text-label eyebrow">The funds</p>
 					<h2>Where the committed capital sits</h2>
-					<p>
+					<p class="text-base">
 						We invest primarily our own capital alongside a select group of private entrepreneurs.
 					</p>
 				</div>
 			</div>
-			<ul class="row after-head" data-per-row="4" data-pattern="P-FUND">
-				<li class="fund">
+			<div class="row after-head" data-per-row="4" data-pattern="P-FUND">
+				<div class="fund-card">
 					<div class="fund-head">
-						<span class="fund-icon"
-							><span class="wf-icon" style="inline-size: 24px" aria-hidden="true"></span
+						<span class="fund-ic"
+							><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path
+									d="M20.25 6h-15a.75.75 0 0 1 0-1.5H18A.75.75 0 1 0 18 3H5.25A2.25 2.25 0 0 0 3 5.25v12a2.25 2.25 0 0 0 2.25 2.25h15a1.5 1.5 0 0 0 1.5-1.5V7.5a1.5 1.5 0 0 0-1.5-1.5Zm-3.375 7.5a1.125 1.125 0 1 1 0-2.25 1.125 1.125 0 0 1 0 2.25Z"
+									fill="currentColor"
+								/></svg
 						></span>
 						<h3 class="text-h6">Fund name</h3>
 					</div>
 					<dl class="fund-facts">
-						<div>
-							<dt class="text-sm">Vintage</dt>
+						<div class="fund-fact fund-wide">
+							<dt class="text-sm bold">Vintage</dt>
 							<dd class="text-base">[20XX]</dd>
 						</div>
-						<div>
-							<dt class="text-sm">Size</dt>
+						<div class="fund-fact">
+							<dt class="text-sm bold">Size</dt>
 							<dd class="text-base">[EUR XXXm]</dd>
 						</div>
-						<div>
-							<dt class="text-sm">Strategy</dt>
+						<div class="fund-fact">
+							<dt class="text-sm bold">Strategy</dt>
 							<dd class="text-base">[One line]</dd>
 						</div>
 					</dl>
-				</li>
-				<li class="fund">
+				</div>
+				<div class="fund-card">
 					<div class="fund-head">
-						<span class="fund-icon"
-							><span class="wf-icon" style="inline-size: 24px" aria-hidden="true"></span
+						<span class="fund-ic"
+							><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path
+									d="M20.25 6h-15a.75.75 0 0 1 0-1.5H18A.75.75 0 1 0 18 3H5.25A2.25 2.25 0 0 0 3 5.25v12a2.25 2.25 0 0 0 2.25 2.25h15a1.5 1.5 0 0 0 1.5-1.5V7.5a1.5 1.5 0 0 0-1.5-1.5Zm-3.375 7.5a1.125 1.125 0 1 1 0-2.25 1.125 1.125 0 0 1 0 2.25Z"
+									fill="currentColor"
+								/></svg
 						></span>
 						<h3 class="text-h6">Fund name</h3>
 					</div>
 					<dl class="fund-facts">
-						<div>
-							<dt class="text-sm">Vintage</dt>
+						<div class="fund-fact fund-wide">
+							<dt class="text-sm bold">Vintage</dt>
 							<dd class="text-base">[20XX]</dd>
 						</div>
-						<div>
-							<dt class="text-sm">Size</dt>
+						<div class="fund-fact">
+							<dt class="text-sm bold">Size</dt>
 							<dd class="text-base">[EUR XXXm]</dd>
 						</div>
-						<div>
-							<dt class="text-sm">Strategy</dt>
+						<div class="fund-fact">
+							<dt class="text-sm bold">Strategy</dt>
 							<dd class="text-base">[One line]</dd>
 						</div>
 					</dl>
-				</li>
-				<li class="fund">
+				</div>
+				<div class="fund-card">
 					<div class="fund-head">
-						<span class="fund-icon"
-							><span class="wf-icon" style="inline-size: 24px" aria-hidden="true"></span
+						<span class="fund-ic"
+							><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path
+									d="M20.25 6h-15a.75.75 0 0 1 0-1.5H18A.75.75 0 1 0 18 3H5.25A2.25 2.25 0 0 0 3 5.25v12a2.25 2.25 0 0 0 2.25 2.25h15a1.5 1.5 0 0 0 1.5-1.5V7.5a1.5 1.5 0 0 0-1.5-1.5Zm-3.375 7.5a1.125 1.125 0 1 1 0-2.25 1.125 1.125 0 0 1 0 2.25Z"
+									fill="currentColor"
+								/></svg
 						></span>
 						<h3 class="text-h6">Fund name</h3>
 					</div>
 					<dl class="fund-facts">
-						<div>
-							<dt class="text-sm">Vintage</dt>
+						<div class="fund-fact fund-wide">
+							<dt class="text-sm bold">Vintage</dt>
 							<dd class="text-base">[20XX]</dd>
 						</div>
-						<div>
-							<dt class="text-sm">Size</dt>
+						<div class="fund-fact">
+							<dt class="text-sm bold">Size</dt>
 							<dd class="text-base">[EUR XXXm]</dd>
 						</div>
-						<div>
-							<dt class="text-sm">Strategy</dt>
+						<div class="fund-fact">
+							<dt class="text-sm bold">Strategy</dt>
 							<dd class="text-base">[One line]</dd>
 						</div>
 					</dl>
-				</li>
-				<li class="fund">
+				</div>
+				<div class="fund-card">
 					<div class="fund-head">
-						<span class="fund-icon"
-							><span class="wf-icon" style="inline-size: 24px" aria-hidden="true"></span
+						<span class="fund-ic"
+							><svg viewBox="0 0 24 24" aria-hidden="true">
+								<path
+									d="M20.25 6h-15a.75.75 0 0 1 0-1.5H18A.75.75 0 1 0 18 3H5.25A2.25 2.25 0 0 0 3 5.25v12a2.25 2.25 0 0 0 2.25 2.25h15a1.5 1.5 0 0 0 1.5-1.5V7.5a1.5 1.5 0 0 0-1.5-1.5Zm-3.375 7.5a1.125 1.125 0 1 1 0-2.25 1.125 1.125 0 0 1 0 2.25Z"
+									fill="currentColor"
+								/></svg
 						></span>
 						<h3 class="text-h6">Fund name</h3>
 					</div>
 					<dl class="fund-facts">
-						<div>
-							<dt class="text-sm">Vintage</dt>
+						<div class="fund-fact fund-wide">
+							<dt class="text-sm bold">Vintage</dt>
 							<dd class="text-base">[20XX]</dd>
 						</div>
-						<div>
-							<dt class="text-sm">Size</dt>
+						<div class="fund-fact">
+							<dt class="text-sm bold">Size</dt>
 							<dd class="text-base">[EUR XXXm]</dd>
 						</div>
-						<div>
-							<dt class="text-sm">Strategy</dt>
+						<div class="fund-fact">
+							<dt class="text-sm bold">Strategy</dt>
 							<dd class="text-base">[One line]</dd>
 						</div>
 					</dl>
-				</li>
-			</ul>
+				</div>
+			</div>
 		</div>
 	</section>
 </Page>

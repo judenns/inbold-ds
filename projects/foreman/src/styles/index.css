@@ -1,5 +1,5 @@
-/* Layer order: base (reset, global) < system (Foreman) < patterns (layouts decided here, waiting for foreman-ds). Unlayered CSS
-   (wireframe.css) wins. */
+/* Layer order: base (reset, global) < system (Foreman, as on the staging site) < patterns (layouts decided here, not on staging
+   yet). Unlayered CSS (placeholders.css) wins. */
 @layer base, system, patterns;
 
 @import './tokens.css';
@@ -7,5 +7,6 @@
 @import './reset.css' layer(base);
 @import './global.css' layer(base);
 @import './foreman.css' layer(system);
+@import './site.css' layer(system);
 @import './patterns.css' layer(patterns);
-@import './wireframe.css';
+@import './placeholders.css';

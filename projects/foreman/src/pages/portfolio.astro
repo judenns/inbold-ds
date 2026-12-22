@@ -1,10 +1,15 @@
 ---
+import Photo from '@/components/Photo.astro'
 import Page from '@/layouts/Page.astro'
 ---
 
-<Page title="Portfolio · Foreman Capital">
+<Page
+	title="Portfolio | Foreman Capital"
+	description="Twenty-six companies backed since 2005, current and sold."
+>
 	<!-- P-HERO-PAGE, the title only -->
-	<section class="hero" data-pattern="P-HERO-PAGE">
+	<section class="hero hero-below hero-pf" data-pattern="P-HERO-PAGE">
+		<Photo class="hero-img" width={1920} height={1080} alt="" />
 		<div class="site-container site-grid">
 			<h1 data-col="1-6" class="end">The portfolio</h1>
 		</div>
@@ -14,8 +19,8 @@ import Page from '@/layouts/Page.astro'
 	<section class="section" data-pattern="P-FEATURE">
 		<div class="site-container site-grid">
 			<a class="center" data-col="1-6" href="/case"
-				><div class="photo r-16-9 mock" role="img" aria-label="Protection Group Denmark"></div
-			></a>
+				><Photo class="photo r-16-9" width={1400} height={640} alt="Protection Group Denmark"
+			/></a>
 			<div class="feature center" data-col="8-11">
 				<div class="head">
 					<p class="text-label eyebrow">Featured case</p>
@@ -30,7 +35,7 @@ import Page from '@/layouts/Page.astro'
 						<dt class="text-sm">Location</dt>
 						<dd class="text-base strong">Netherlands</dd>
 					</div>
-					<div class="fact plain">
+					<div class="fact plain pf-type">
 						<dt class="text-sm">Type</dt>
 						<dd class="text-base strong">Value-Added Trade and Distribution</dd>
 					</div>
@@ -42,18 +47,18 @@ import Page from '@/layouts/Page.astro'
 							d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
 							stroke="currentColor"
 							stroke-width="1.5"
-						></path></svg
+						/></svg
 				></a>
 			</div>
 		</div>
 	</section>
 
-	<!-- All investments (page, SP-2): P-LISTING, the bar (L-1), the tiles, Show more (L-4) -->
-	<section class="section" data-pattern="P-LISTING">
+	<!-- All investments (page, SP-2): P-LISTING, the bar (L-1), the tiles, Show more (L-4); on a phone 4 tiles and "Show 12 more" -->
+	<section class="section pf-all" data-pattern="P-LISTING">
 		<div class="listing-bar">
 			<div class="site-container listing-head">
 				<h2 class="text-h3">All investments<span class="count">52</span></h2>
-				<form class="filters" action="#" data-pattern="P-FORM">
+				<form data-pattern="P-FORM" class="filters" action="#">
 					<div class="field">
 						<label class="text-sm" for="f-industry">Industry</label
 						><span class="select text-sm"
@@ -94,11 +99,10 @@ import Page from '@/layouts/Page.astro'
 			<ul class="row" data-per-row="4" data-pattern="P-TILES">
 				<li>
 					<a class="tile" href="/case"
-						><span class="tile-media"
-							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-media"><Photo class="photo" width={900} height={399} alt="" /></span
 						><span class="tile-body"
 							><span class="tile-text"
-								><span class="text-h6 tile-name">Authentic Cuisine Group</span
+								><span class="text-base tile-name">Authentic Cuisine Group</span
 								><span class="text-sm"
 									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
 								></span
@@ -107,16 +111,15 @@ import Page from '@/layouts/Page.astro'
 									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
 									stroke="currentColor"
 									stroke-width="1.5"
-								></path></svg></span
+								/></svg></span
 					></a>
 				</li>
 				<li>
 					<a class="tile" href="/case"
-						><span class="tile-media"
-							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-media"><Photo class="photo" width={900} height={600} alt="" /></span
 						><span class="tile-body"
 							><span class="tile-text"
-								><span class="text-h6 tile-name">Cykelgear</span
+								><span class="text-base tile-name">Cykelgear</span
 								><span class="text-sm"
 									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
 								></span
@@ -125,16 +128,15 @@ import Page from '@/layouts/Page.astro'
 									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
 									stroke="currentColor"
 									stroke-width="1.5"
-								></path></svg></span
+								/></svg></span
 					></a>
 				</li>
 				<li>
 					<a class="tile" href="/case"
-						><span class="tile-media"
-							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-media"><Photo class="photo" width={900} height={402} alt="" /></span
 						><span class="tile-body"
 							><span class="tile-text"
-								><span class="text-h6 tile-name">Xomnia</span
+								><span class="text-base tile-name">Xomnia</span
 								><span class="text-sm"
 									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
 								></span
@@ -143,16 +145,15 @@ import Page from '@/layouts/Page.astro'
 									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
 									stroke="currentColor"
 									stroke-width="1.5"
-								></path></svg></span
+								/></svg></span
 					></a>
 				</li>
 				<li>
 					<a class="tile" href="/case"
-						><span class="tile-media"
-							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-media"><Photo class="photo" width={900} height={399} alt="" /></span
 						><span class="tile-body"
 							><span class="tile-text"
-								><span class="text-h6 tile-name">Royal NNZ Group</span
+								><span class="text-base tile-name">Royal NNZ Group</span
 								><span class="text-sm"
 									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
 								></span
@@ -161,16 +162,15 @@ import Page from '@/layouts/Page.astro'
 									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
 									stroke="currentColor"
 									stroke-width="1.5"
-								></path></svg></span
+								/></svg></span
 					></a>
 				</li>
 				<li>
 					<a class="tile" href="/case"
-						><span class="tile-media"
-							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-media"><Photo class="photo" width={900} height={600} alt="" /></span
 						><span class="tile-body"
 							><span class="tile-text"
-								><span class="text-h6 tile-name">Cykelgear</span
+								><span class="text-base tile-name">Cykelgear</span
 								><span class="text-sm"
 									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
 								></span
@@ -179,16 +179,15 @@ import Page from '@/layouts/Page.astro'
 									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
 									stroke="currentColor"
 									stroke-width="1.5"
-								></path></svg></span
+								/></svg></span
 					></a>
 				</li>
 				<li>
 					<a class="tile" href="/case"
-						><span class="tile-media"
-							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-media"><Photo class="photo" width={800} height={533} alt="" /></span
 						><span class="tile-body"
 							><span class="tile-text"
-								><span class="text-h6 tile-name">Dolmans Landscaping Group</span
+								><span class="text-base tile-name">Dolmans Landscaping Group</span
 								><span class="text-sm"
 									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
 								></span
@@ -197,16 +196,15 @@ import Page from '@/layouts/Page.astro'
 									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
 									stroke="currentColor"
 									stroke-width="1.5"
-								></path></svg></span
+								/></svg></span
 					></a>
 				</li>
 				<li>
 					<a class="tile" href="/case"
-						><span class="tile-media"
-							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-media"><Photo class="photo" width={900} height={600} alt="" /></span
 						><span class="tile-body"
 							><span class="tile-text"
-								><span class="text-h6 tile-name">TEQTOR</span
+								><span class="text-base tile-name">TEQTOR</span
 								><span class="text-sm"
 									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
 								></span
@@ -215,16 +213,15 @@ import Page from '@/layouts/Page.astro'
 									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
 									stroke="currentColor"
 									stroke-width="1.5"
-								></path></svg></span
+								/></svg></span
 					></a>
 				</li>
 				<li>
 					<a class="tile" href="/case"
-						><span class="tile-media"
-							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-media"><Photo class="photo" width={900} height={402} alt="" /></span
 						><span class="tile-body"
 							><span class="tile-text"
-								><span class="text-h6 tile-name">Xomnia</span
+								><span class="text-base tile-name">Xomnia</span
 								><span class="text-sm"
 									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
 								></span
@@ -233,16 +230,15 @@ import Page from '@/layouts/Page.astro'
 									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
 									stroke="currentColor"
 									stroke-width="1.5"
-								></path></svg></span
+								/></svg></span
 					></a>
 				</li>
 				<li>
 					<a class="tile" href="/case"
-						><span class="tile-media"
-							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-media"><Photo class="photo" width={900} height={600} alt="" /></span
 						><span class="tile-body"
 							><span class="tile-text"
-								><span class="text-h6 tile-name">TEQTOR</span
+								><span class="text-base tile-name">TEQTOR</span
 								><span class="text-sm"
 									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
 								></span
@@ -251,16 +247,15 @@ import Page from '@/layouts/Page.astro'
 									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
 									stroke="currentColor"
 									stroke-width="1.5"
-								></path></svg></span
+								/></svg></span
 					></a>
 				</li>
 				<li>
 					<a class="tile" href="/case"
-						><span class="tile-media"
-							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-media"><Photo class="photo" width={900} height={399} alt="" /></span
 						><span class="tile-body"
 							><span class="tile-text"
-								><span class="text-h6 tile-name">Authentic Cuisine Group</span
+								><span class="text-base tile-name">Authentic Cuisine Group</span
 								><span class="text-sm"
 									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
 								></span
@@ -269,16 +264,15 @@ import Page from '@/layouts/Page.astro'
 									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
 									stroke="currentColor"
 									stroke-width="1.5"
-								></path></svg></span
+								/></svg></span
 					></a>
 				</li>
 				<li>
 					<a class="tile" href="/case"
-						><span class="tile-media"
-							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-media"><Photo class="photo" width={900} height={402} alt="" /></span
 						><span class="tile-body"
 							><span class="tile-text"
-								><span class="text-h6 tile-name">Xomnia</span
+								><span class="text-base tile-name">Xomnia</span
 								><span class="text-sm"
 									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
 								></span
@@ -287,16 +281,15 @@ import Page from '@/layouts/Page.astro'
 									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
 									stroke="currentColor"
 									stroke-width="1.5"
-								></path></svg></span
+								/></svg></span
 					></a>
 				</li>
 				<li>
 					<a class="tile" href="/case"
-						><span class="tile-media"
-							><div class="photo mock" role="img" aria-label="Photo"></div></span
+						><span class="tile-media"><Photo class="photo" width={900} height={600} alt="" /></span
 						><span class="tile-body"
 							><span class="tile-text"
-								><span class="text-h6 tile-name">TEQTOR</span
+								><span class="text-base tile-name">TEQTOR</span
 								><span class="text-sm"
 									>Value-Added Trade &amp; Distribution · Netherlands · August 2026</span
 								></span
@@ -305,12 +298,14 @@ import Page from '@/layouts/Page.astro'
 									d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
 									stroke="currentColor"
 									stroke-width="1.5"
-								></path></svg></span
+								/></svg></span
 					></a>
 				</li>
 			</ul>
 			<div class="more">
-				<button class="btn btn-outline text-label" type="button">Show more</button>
+				<button class="btn btn-outline text-label" type="button">
+					<span class="d-only">Show more</span><span class="m-only">Show 12 more</span>
+				</button>
 			</div>
 		</div>
 	</section>

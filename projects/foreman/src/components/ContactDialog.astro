@@ -1,0 +1,20 @@
+---
+// The contact dialog: opened by every element with data-open-contact (src/scripts/site.js)
+import ContactForm from '@/components/ContactForm.astro'
+---
+
+<dialog class="contact-dialog" id="contact" aria-labelledby="cm-title">
+	<div class="contact-inner">
+		<button type="button" class="dialog-close" aria-label="Close" data-close-contact>
+			<svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+				<path
+					d="M18.75 5.25 5.25 18.75M18.75 18.75 5.25 5.25"
+					stroke="currentColor"
+					stroke-width="1.5"
+					stroke-linejoin="round"
+				/>
+			</svg>
+		</button>
+		<ContactForm id="cm" />
+	</div>
+</dialog>

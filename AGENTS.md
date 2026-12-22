@@ -59,7 +59,7 @@ Guideline for building websites at inbold. Load it before building a page from a
 
 5. Responsive: build mobile first; follow the drawn frames, derive the rest.
 
-6. Review: a person looks at the page in UI debug (`pnpm ui-debug <name>`, every device at its popular viewports) and says what to change. Each change goes into the pattern, never the page.
+6. Review: a person looks at the page in UI debug (`pnpm ui-debug <name>`, every device at its popular viewports, as layout alone: greys, no motion, no hover) and says what to change. Each change goes into the pattern, never the page.
 
 7. Verify at every width (see Verify and report), fix, verify again.
 
