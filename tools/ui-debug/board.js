@@ -2,6 +2,9 @@
 // together section by section. For debugging a layout across the widths of a range.
 import { DEVICES } from './lib/devices.mjs'
 
+/** Where the project's pages start: nothing on its dev server, /<name>/demo on the shipped site */
+const BASE = location.pathname.split('/__ui-debug')[0]
+
 const $ = (s) => document.querySelector(s)
 const ui = {
 	project: $('#tb-project'),
@@ -13,7 +16,7 @@ const ui = {
 	board: $('#tb-board'),
 }
 const state = { device: 'desktop', project: '', page: '/', zoom: 'fit', pages: [] }
-/** An export build (pnpm ship <name>) carries the project in the page: the /__ui-debug/api calls below are dev only, and
+/** An export build (pnpm ship) carries the project in the page: the /__ui-debug/api calls below are dev only, and
  * dropped from the build. */
 const built = import.meta.env.DEV ? null : JSON.parse(document.getElementById('tb-data')?.textContent || 'null')
 
@@ -141,7 +144,7 @@ for (const b of ui.zoom) {
 }
 
 function load() {
-	for (const f of frames) f.iframe.src = state.page
+	for (const f of frames) f.iframe.src = BASE + state.page
 }
 ui.page.addEventListener('change', () => {
 	state.page = ui.page.value
@@ -191,12 +194,12 @@ function loaded(f) {
 	doc.head.append(style)
 	f.iframe.contentWindow.addEventListener('scroll', () => follow(f), { passive: true })
 	// A link followed in one frame: every frame goes there
-	const path = f.iframe.contentWindow.location.pathname.replace(/\/$/, '') || '/'
+	const path = f.iframe.contentWindow.location.pathname.slice(BASE.length).replace(/\/$/, '') || '/'
 	if (path !== state.page && state.pages.includes(path)) {
 		state.page = path
 		ui.page.value = path
 		writeHash()
-		for (const g of frames) if (g !== f) g.iframe.src = path
+		for (const g of frames) if (g !== f) g.iframe.src = BASE + path
 	}
 }
 

@@ -1,5 +1,5 @@
 // One part of a page on its own, for the design system's previews (home/): put in every page's <head> by index.mjs, on the
-// dev server and in pnpm ship <name>. It does nothing unless the page is in a frame and its address has ?ui-only=<selector>.
+// dev server and in pnpm ship. It does nothing unless the page is in a frame and its address has ?ui-only=<selector>.
 // - ui-nth: which match (0 is the first)
 // - ui-centre: a small control (a button, a field), centred with nothing around it
 // - ui-first: a hero, as the first view of its page: the nav over it and what follows, in a frame as tall as a window

@@ -3,7 +3,7 @@
 {
 	const onBoard = () => {
 		try {
-			return parent !== window && parent.location.pathname.startsWith('/__ui-debug')
+			return parent !== window && parent.location.pathname.includes('/__ui-debug')
 		} catch {
 			return false // Another site's frame
 		}

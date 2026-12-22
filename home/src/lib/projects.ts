@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { getCollection } from 'astro:content'
 
-/** Where each project's pages are: the dev servers pnpm dev started (scripts/run.mjs), or home/deployed.json (pnpm ship home). */
+/** Where each project's pages are: the dev servers pnpm dev started (scripts/run.mjs), or /<name>/demo on the shipped site (scripts/ship.mjs). */
 const servers: Record<string, string> = JSON.parse(process.env.INBOLD_SERVERS ?? '{}')
 
 /** A file of a project. Astro runs from home/, next to projects/. */

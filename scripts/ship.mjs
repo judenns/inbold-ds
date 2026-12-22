@@ -1,52 +1,59 @@
-// pnpm ship <name>: build a project with its UI debug board and deploy it to Cloudflare Workers.
-// - the build: the site, plus /__ui-debug with the project's pages written in (INBOLD_EXPORT=ui-debug), into
-//   projects/<name>/dist-ui-debug
-// - _headers: noindex on every file
-// - then wrangler deploy, with projects/<name>/wrangler.jsonc. Arguments after the name go to wrangler (--dry-run).
-// pnpm ship home: the homepage with every design system, to Cloudflare Pages as inbold-ds (https://inbold-ds.pages.dev).
-// Its previews show the deployed projects of home/deployed.json: ship a project first, and add its address there.
+// pnpm ship [--dry-run]: everything on one site, Cloudflare Pages' inbold-ds (https://inbold-ds.pages.dev).
+// - /, /<name>/design-system/, /<name>/DESIGN.md: the homepage (home/)
+// - /<name>/demo/: each project's pages, and its UI debug at /<name>/demo/__ui-debug/ (INBOLD_EXPORT=ui-debug)
+// --dry-run builds home/dist and stops there. Other arguments go to wrangler.
 import { spawnSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
-import { readFile, writeFile } from 'node:fs/promises'
+import { cp, readdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const [name, ...args] = process.argv.slice(2)
-const home = name === 'home'
-const dir = name && (home ? join(root, 'home') : join(root, 'projects', name))
-if (!dir || !existsSync(dir)) {
-	console.error('Usage: pnpm ship <name> [wrangler deploy options]')
-	process.exit(1)
-}
-if (!home && !existsSync(join(dir, 'wrangler.jsonc'))) {
-	console.error(`projects/${name}/wrangler.jsonc is missing: copy projects/foreman/wrangler.jsonc and set its name`)
+const home = join(root, 'home')
+const dist = join(home, 'dist')
+const args = process.argv.slice(2)
+if (args.some((a) => !a.startsWith('-'))) {
+	console.error('Usage: pnpm ship [--dry-run] (the homepage and every project, together)')
 	process.exit(1)
 }
 
-const run = (cmd, argv, env = process.env) => {
-	const r = spawnSync(cmd, argv, { cwd: dir, stdio: 'inherit', env })
+const run = (cwd, cmd, argv, env) => {
+	const r = spawnSync(cmd, argv, { cwd, stdio: 'inherit', env: { ...process.env, ...env } })
 	if (r.status !== 0) process.exit(r.status ?? 1)
 }
 
-const noindex = (out, more = '') => writeFile(join(out, '_headers'), `/*\n  X-Robots-Tag: noindex\n${more}`)
+const projects = (await readdir(join(root, 'projects'), { withFileTypes: true }))
+	.filter((d) => d.isDirectory())
+	.map((d) => d.name)
+const demoOf = (name) => `/${name}/demo`
 
-if (home) {
-	const servers = JSON.parse(await readFile(join(dir, 'deployed.json'), 'utf8'))
-	run('pnpm', ['run', 'build'], { ...process.env, INBOLD_SERVERS: JSON.stringify(servers) })
-	// DESIGN.md opens in the browser instead of downloading
-	await noindex(join(dir, 'dist'), '/:project/DESIGN.md\n  Content-Type: text/plain; charset=utf-8\n')
-	const dry = args.includes('--dry-run')
-	console.log(`Built the homepage${dry ? '; --dry-run: not deployed' : ''}`)
-	const deploy = ['pages', 'deploy', 'dist', '--project-name', 'inbold-ds', '--branch', 'main', ...args]
-	if (!dry) run('npx', ['--yes', 'wrangler@4', ...deploy])
-	process.exit(0)
+/** A project is built for the root of a site: its own addresses (/team, /icons/mail.svg, /fonts/…) move under its demo. */
+async function moveAddresses(dir, base) {
+	for (const file of await readdir(dir, { recursive: true })) {
+		if (!/\.(html|css)$/.test(file)) continue
+		const text = await readFile(join(dir, file), 'utf8')
+		const moved = text
+			.replace(/(\s(?:href|src|srcset|poster|action)=")\/(?!\/)/g, `$1${base}/`)
+			.replace(/(url\(["']?)\/(?!\/)/g, `$1${base}/`)
+		if (moved !== text) await writeFile(join(dir, file), moved)
+	}
 }
 
-const out = join(dir, 'dist-ui-debug')
-run('pnpm', ['exec', 'astro', 'build', '--outDir', 'dist-ui-debug'], { ...process.env, INBOLD_EXPORT: 'ui-debug' })
+run(home, 'pnpm', ['run', 'build'], {
+	INBOLD_SERVERS: JSON.stringify(Object.fromEntries(projects.map((name) => [name, demoOf(name)]))),
+})
+for (const name of projects) {
+	const dir = join(root, 'projects', name)
+	run(dir, 'pnpm', ['exec', 'astro', 'build', '--outDir', 'dist-ui-debug'], { INBOLD_EXPORT: 'ui-debug' })
+	const demo = join(dist, name, 'demo')
+	await cp(join(dir, 'dist-ui-debug'), demo, { recursive: true, filter: (file) => !file.endsWith('_headers') })
+	await moveAddresses(demo, demoOf(name))
+}
+// For review, never for search engines. DESIGN.md opens in the browser instead of downloading
+await writeFile(
+	join(dist, '_headers'),
+	'/*\n  X-Robots-Tag: noindex\n/:project/DESIGN.md\n  Content-Type: text/plain; charset=utf-8\n',
+)
+console.log(`Built the homepage with ${projects.join(', ') || 'no projects'}`)
 
-await noindex(out)
-console.log(`Built ${name} with its UI debug board`)
-
-run('npx', ['--yes', 'wrangler@4', 'deploy', ...args])
+const deploy = ['pages', 'deploy', 'dist', '--project-name', 'inbold-ds', '--branch', 'main']
+if (!args.includes('--dry-run')) run(home, 'npx', ['--yes', 'wrangler@4', ...deploy, ...args])

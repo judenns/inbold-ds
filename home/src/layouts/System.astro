@@ -48,9 +48,9 @@ const here = Astro.url.pathname.replace(/\/?$/, '/')
 		<div class="side-group">
 			<h2 id="nav-files">Project</h2>
 			<ul aria-labelledby="nav-files">
-				{project.url && <li><a href={`${project.url}/?demo`}>Demo</a></li>}
+				{project.url && <li><a href={`${project.url}/`}>Demo</a></li>}
 				<li><a href={`/${project.id}/DESIGN.md`}>DESIGN.md</a></li>
-				{project.url && <li><a href={`${project.url}/__ui-debug`}>UI debug</a></li>}
+				{project.url && <li><a href={`${project.url}/__ui-debug/`}>UI debug</a></li>}
 			</ul>
 		</div>
 	</nav>

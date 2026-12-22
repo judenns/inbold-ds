@@ -24,6 +24,6 @@
 
 - Handoff prompts: `handoff/*.md`, written for another person's agent to paste (where the code goes on that site, the CSS, the widths to check). `handoff/tablet-staging.md` brings `patterns.css`'s tablet layouts to the staging site (https://inbold-a-s.github.io/foreman-staging/), whose markup differs from this demo's: its selectors are the staging site's, measured there. Staging has them now (its `site.css`, section 9). Kept as a record: UI debug and `pnpm ship` no longer show or publish it.
 
-- Shipped for review: https://foreman-inbold.ludenstran.workers.dev, UI debug with every page (Cloudflare Worker `foreman-inbold`, `wrangler.jsonc`). After a layout or a prompt changes, ship again: `pnpm ship foreman`.
+- Shipped for review: https://inbold-ds.pages.dev/foreman/demo/, UI debug at https://inbold-ds.pages.dev/foreman/demo/__ui-debug/, with the design system on one site (Cloudflare Pages `inbold-ds`). After a change, ship again: `pnpm ship`.
 
-- Commands (from the repo root): `pnpm dev foreman`, `pnpm ui-debug foreman`, `pnpm build foreman`, `pnpm ship foreman`, `pnpm sweep <url>`. In this folder: `pnpm dev`, `pnpm build`, `pnpm check`.
+- Commands (from the repo root): `pnpm dev foreman`, `pnpm ui-debug foreman`, `pnpm build foreman`, `pnpm ship`, `pnpm sweep <url>`. In this folder: `pnpm dev`, `pnpm build`, `pnpm check`.
