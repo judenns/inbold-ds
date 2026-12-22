@@ -1,0 +1,83 @@
+:root {
+	color-scheme: light;
+	--txt-strong: #171717;
+	--txt-body: #404040;
+	--txt-muted: #666;
+	--bg-default: #fff;
+	--bd-default: #e5e5e5;
+	--bd-strong: #a3a3a3;
+	--bd-brand: #2563eb;
+	font:
+		1rem/1.5 ui-sans-serif,
+		system-ui,
+		sans-serif;
+	color: var(--txt-strong);
+	background: var(--bg-default);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	-webkit-text-size-adjust: 100%;
+}
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p,
+ul,
+dl,
+dd {
+	margin: 0;
+	padding: 0;
+}
+ul {
+	list-style: none;
+}
+main:not(.page) {
+	max-width: 48rem;
+	margin-inline: auto;
+	padding: 64px max(20px, env(safe-area-inset-right, 0px)) 80px
+		max(20px, env(safe-area-inset-left, 0px));
+}
+h1 {
+	font-size: 1.5rem;
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+h2 {
+	font-size: 1rem;
+	font-weight: 500;
+	line-height: 1.5;
+}
+a {
+	color: inherit;
+	text-decoration-color: var(--bd-strong);
+	text-decoration-thickness: from-font;
+	text-underline-offset: 0.2em;
+	touch-action: manipulation;
+}
+a:active {
+	color: var(--txt-muted);
+}
+@media (hover: hover) and (pointer: fine) {
+	a:hover {
+		text-decoration-color: currentColor;
+	}
+}
+:focus-visible {
+	outline: 2px solid var(--bd-brand);
+	outline-offset: 2px;
+}
+.skip {
+	position: absolute;
+	inset: 8px auto auto 8px;
+	padding: 8px 12px;
+	background: var(--bg-default);
+}
+.skip:not(:focus) {
+	clip-path: inset(50%);
+}

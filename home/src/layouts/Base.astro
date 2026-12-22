@@ -1,0 +1,29 @@
+---
+import '@/styles/home.css'
+
+interface Props {
+	title: string
+	description: string
+	/** The page brings its own <main id="content"> */
+	bare?: boolean
+}
+const { title, description, bare } = Astro.props
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="robots" content="noindex" />
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#ffffff" />
+		<link rel="icon" href="/favicon.ico" />
+		<title>{title}</title>
+		<slot name="head" />
+	</head>
+	<body>
+		<a class="skip" href="#content">Skip to content</a>
+		{bare ? <slot /> : <main id="content"><slot /></main>}
+	</body>
+</html>

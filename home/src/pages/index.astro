@@ -1,0 +1,74 @@
+---
+import Base from '@/layouts/Base.astro'
+import { getProjects } from '@/lib/projects'
+
+const projects = (await getProjects()).map(({ id, title, url }) => ({
+	id,
+	title,
+	links: [
+		// Demo and UI debug: only while the project's dev server runs
+		...(url ? [{ label: 'Demo', href: `${url}/` }] : []),
+		{ label: 'Design system', href: `/${id}/design-system/` },
+		{ label: 'DESIGN.md', href: `/${id}/DESIGN.md` },
+		...(url ? [{ label: 'UI debug', href: `${url}/__ui-debug` }] : []),
+	],
+}))
+---
+
+<Base title="inbold projects" description="The inbold projects, with their demo and design system.">
+	<h1>Projects</h1>
+	<ul class="projects">
+		{projects.map(({ id, title, links }) => <li>
+			<h2 id={id}>{title}</h2>
+			<ul class="links" aria-labelledby={id}>
+				{links.map(({ label, href }) => <li>
+					<a href={href}>{label}</a>
+				</li>)}
+			</ul>
+		</li>)}
+	</ul>
+	{projects.length === 0 && <p class="empty">No projects yet: run pnpm new &lt;name&gt;.</p>}
+</Base>
+
+<style>
+	.projects {
+		display: grid;
+		gap: 32px;
+		margin-top: 40px;
+	}
+	.projects > li {
+		display: grid;
+		gap: 0 24px;
+	}
+	h2 {
+		min-width: 0;
+		overflow-wrap: break-word;
+	}
+	.links {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 24px;
+	}
+	.links a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		white-space: nowrap;
+	}
+	.empty {
+		margin-top: 40px;
+		color: var(--txt-muted);
+	}
+	@media (min-width: 48rem) {
+		.projects {
+			gap: 8px;
+		}
+		.projects > li {
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: center;
+		}
+		.links {
+			display: flex;
+		}
+	}
+</style>

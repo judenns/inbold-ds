@@ -1,0 +1,70 @@
+---
+// The styleguide's one table: a specimen, the name to copy, then its numbers in columns. Read down to compare.
+import Copy from '@/components/Copy.astro'
+
+export interface Row {
+	/** What the row shows of itself: text set in a role, a colour, a length or a corner */
+	sample: {
+		text?: string
+		style?: Record<string, string | number>
+		fill?: string
+		bar?: number
+		corner?: string
+		/** In place of a specimen */
+		note?: string
+	}
+	name: string
+	copy: string
+	values: (string | number)[]
+}
+interface Props {
+	label: string
+	/** The heading over the names */
+	names: string
+	columns: string[]
+	rows: Row[]
+	/** A value column's width, in rem */
+	width?: number
+	/** The most value columns of any table on the page: the names line up across them all */
+	most?: number
+}
+const { label, names, columns, rows, width = 4.75, most = columns.length } = Astro.props
+---
+
+<section
+	class="spec"
+	data-many={columns.length > 3 ? '' : undefined}
+	style={{
+		'--n': columns.length,
+		'--m': Math.min(3, columns.length),
+		'--w': `${width}rem`,
+		'--name': `${8.5 + (most - columns.length) * width}rem`,
+	}}
+>
+	<div class="spec-head">
+		<h2>{label}</h2>
+		<div class="spec-columns" aria-hidden="true">
+			<span>{names}</span>
+			{columns.map((c) => <span>{c}</span>)}
+		</div>
+	</div>
+	<ul>
+		{rows.map(({ sample, name, copy, values }) => <li data-type={sample.style ? '' : undefined}>
+			{sample.style && <p class="sample" style={sample.style}>{sample.text}</p>}
+			{sample.fill && <div class="color">
+				<span class="color-fill" style={{ background: sample.fill }} />
+				{sample.text && <p>{sample.text}</p>}
+			</div>}
+			{sample.note && <p class="note">{sample.note}</p>}
+			{sample.bar !== undefined && <div class="space" style={{ width: `${sample.bar}px` }} />}
+			{sample.corner && <div class="corner" style={{ 'border-radius': sample.corner }} />}
+			<Copy text={copy} class="token" label={`${name}, copy ${copy}`}>{name}</Copy>
+			<dl>
+				{values.map((v, i) => <div>
+					<dt>{columns[i]}</dt>
+					<dd>{v}</dd>
+				</div>)}
+			</dl>
+		</li>)}
+	</ul>
+</section>

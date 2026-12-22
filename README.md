@@ -4,7 +4,7 @@ Run from the repo root:
 
 ```sh
 pnpm new <name>                                 # create projects/<name>
-pnpm dev <name>                                 # dev server
+pnpm dev [name]                                 # homepage on localhost:4321, projects from 4322 (no name: all)
 pnpm ui-debug <name> [mobile|tablet|desktop]    # dev server + UI debug URL
 pnpm build <name>                               # type check and build
 pnpm preview <name>                             # preview the build

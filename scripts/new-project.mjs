@@ -22,6 +22,8 @@ if (!name) fail('Usage: pnpm new <name>   (lowercase letters, numbers and dashes
 if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name))
 	fail(`"${name}" is not a valid name: use lowercase letters, numbers and dashes (e.g. foreman-capital).`)
 
+if (['home', 'template'].includes(name)) fail(`"${name}" is taken: pnpm dev ${name} runs the repo's own.`)
+
 const dest = join(root, 'projects', name)
 if (existsSync(dest)) fail(`projects/${name} already exists.`)
 

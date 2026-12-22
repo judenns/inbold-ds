@@ -1,0 +1,126 @@
+---
+// One part of the project, live from its dev server, centred on a canvas in a window mockup (scripts/preview.ts).
+// Either edge resizes it from the middle; the blue line measures it, and its number is a field.
+import type { Part } from '@/lib/system'
+
+interface Props {
+	part: Part
+	server: string
+}
+const { part, server } = Astro.props
+
+const src = (page: string, nth: number) => {
+	const query = new URLSearchParams({ 'ui-only': part.selector, 'ui-nth': String(nth) })
+	if (part.small) query.set('ui-centre', '')
+	return `${server}${page}?${query}`
+}
+const examples = part.examples.map(({ page, nth }) => {
+	const twins = part.examples.filter((e) => e.page === page).length
+	const name = page === '/' ? 'Home' : page
+	const label = twins > 1 ? `${name} (${nth + 1} of ${twins})` : name
+	return { src: src(page, nth), label }
+})
+const presets = [
+	{ label: 'Mobile', width: 375, ranges: 'mobile' },
+	{ label: 'Tablet', width: 834, ranges: 'tablet tablet-wide' },
+	{ label: 'Desktop', width: 1440, ranges: 'desktop' },
+]
+---
+
+<section
+	class="preview"
+	data-name={part.name}
+	data-example={examples[0].label}
+	data-small={part.small ? '' : undefined}
+	aria-label="Preview"
+>
+	<div class="bar">
+		<div class="seg" role="group" aria-label="Device">
+			{presets.map(({ label, width, ranges }) => <button
+				type="button"
+				data-width={width}
+				data-ranges={ranges}
+				aria-pressed="false"
+			>
+				{label}
+			</button>)}
+		</div>
+		<span class="scale" id="scale"></span>
+		<div class="bar-end">
+			{examples.length > 1 && <label class="pick">
+				<span class="sr">Example</span>
+				<select id="example" name="example" autocomplete="off">
+					{examples.map((e) => <option value={e.src}>
+						{e.label}
+					</option>)}
+				</select>
+				<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M7 10l5 5 5-5" />
+				</svg>
+			</label>}
+			<button type="button" class="copy" id="reference" data-copy="">
+				<span class="copy-label">Copy reference</span>
+				<span class="copy-done" aria-hidden="true">Copied</span>
+			</button>
+		</div>
+	</div>
+
+	<div class="stage" id="stage">
+		<div class="frame" id="frame" data-waiting>
+			<div class="dimension">
+				<label class="width">
+					<span class="sr">Width in pixels</span>
+					<input
+						id="width"
+						name="width"
+						inputmode="numeric"
+						autocomplete="off"
+						maxlength="4"
+						value="1440"
+					/>
+					<span aria-hidden="true">px</span>
+				</label>
+			</div>
+			<div class="shell">
+				<div class="screen" id="screen">
+					<iframe
+						id="view"
+						title={`${part.name}, live from the project`}
+						src={examples[0].src}
+					></iframe>
+				</div>
+				<div class="handle" data-side="-1" aria-hidden="true"><span class="grip"></span></div>
+				<div
+					class="handle"
+					id="handle"
+					data-side="1"
+					role="separator"
+					tabindex="0"
+					aria-orientation="vertical"
+					aria-label="Preview width"
+					aria-controls="view"
+					aria-valuemin="375"
+					aria-valuemax="1920"
+					aria-valuenow="1440"
+				>
+					<span class="grip"></span>
+				</div>
+			</div>
+		</div>
+		<div class="empty" id="missing" hidden>
+			<p class="empty-title">This part is not on the page any more</p>
+			<p>Check its <code>data-pattern</code> in the project.</p>
+		</div>
+		<div class="empty" id="stale" hidden>
+			<p class="empty-title">Restart the dev server to see this part</p>
+			<p>
+				The project's server is not answering, or started before previews were added. Stop it with
+				Ctrl+C, then run <code>pnpm dev</code> again.
+			</p>
+		</div>
+	</div>
+</section>
+
+<script>
+	import '@/scripts/preview'
+</script>

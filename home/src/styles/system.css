@@ -1,0 +1,638 @@
+/* The design system: a tool's density. 13–14px text, 32px rows (44 on touch), one grey fill, colour only for the ranges. */
+:root {
+	--bg-muted: #f5f5f5;
+	--bg-fill: #ededed;
+	--bg-ink: #171717;
+	--font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+	--edge: 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.06);
+	--side: 15rem;
+	scrollbar-gutter: stable;
+}
+button,
+input,
+select {
+	font: inherit;
+	color: inherit;
+}
+button {
+	padding: 0;
+	border: 1px solid transparent;
+	background: none;
+	cursor: pointer;
+	touch-action: manipulation;
+	user-select: none;
+	-webkit-tap-highlight-color: transparent;
+}
+code {
+	font-family: var(--font-mono);
+	font-size: 0.92em;
+	overflow-wrap: anywhere;
+}
+.sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* ---------- sidebar ---------- */
+.sidebar {
+	position: fixed;
+	inset: 0 auto 0 0;
+	width: min(18rem, 85%);
+	height: 100dvh;
+	max-height: none;
+	margin: 0;
+	padding: 20px 12px 32px max(12px, env(safe-area-inset-left, 0px));
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border: 0;
+	color: inherit;
+	background: var(--bg-default);
+	font-size: 0.875rem;
+	transform: translateX(-100%);
+	transition:
+		transform 200ms var(--ease-out),
+		display 200ms allow-discrete,
+		overlay 200ms allow-discrete;
+}
+.sidebar:popover-open {
+	transform: none;
+	transition-duration: 300ms;
+	transition-timing-function: var(--ease-drawer);
+}
+@starting-style {
+	.sidebar:popover-open {
+		transform: translateX(-100%);
+	}
+}
+.sidebar::backdrop {
+	background: rgb(0 0 0 / 0.3);
+}
+.side-head {
+	padding-inline: 8px;
+}
+.side-back {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--txt-muted);
+}
+.side-title {
+	font-weight: 600;
+	overflow-wrap: break-word;
+}
+.side-group {
+	margin-top: 24px;
+}
+.side-group h2 {
+	display: flex;
+	justify-content: space-between;
+	padding: 4px 8px;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: var(--txt-muted);
+}
+.count {
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+}
+.side-group a {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 4px 8px;
+	border-radius: 6px;
+	text-decoration: none;
+}
+.side-group a[aria-current] {
+	background: var(--bg-fill);
+	font-weight: 500;
+}
+.top {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 8px 20px;
+	border-bottom: 1px solid var(--bd-default);
+	font-size: 0.875rem;
+}
+.menu {
+	min-height: 44px;
+	padding-inline: 14px;
+	border-radius: 8px;
+	background: var(--bg-fill);
+	font-weight: 500;
+}
+
+/* ---------- page ---------- */
+.page {
+	min-width: 0;
+	padding: 32px max(20px, env(safe-area-inset-right, 0px)) 80px
+		max(20px, env(safe-area-inset-left, 0px));
+	outline: none;
+	font-size: 0.875rem;
+}
+.empty {
+	display: grid;
+	justify-items: start;
+	gap: 8px;
+	margin-top: 32px;
+	padding: 24px;
+	border-radius: 12px;
+	background: var(--bg-muted);
+}
+.empty-title {
+	font-weight: 600;
+}
+
+/* ---------- copy ---------- */
+.copy {
+	position: relative;
+	display: inline-grid;
+	place-items: center;
+	transition: transform 150ms var(--ease-out);
+}
+.copy > * {
+	grid-area: 1 / 1;
+	transition: opacity 150ms ease;
+}
+.copy-done {
+	opacity: 0;
+}
+.copy[data-copied] .copy-label {
+	opacity: 0;
+}
+.copy[data-copied] .copy-done {
+	opacity: 1;
+}
+.chip,
+#reference {
+	min-height: 28px;
+	padding-inline: 8px;
+	border-radius: 6px;
+	background: var(--bg-fill);
+	font-size: 0.8125rem;
+	white-space: nowrap;
+}
+.chip {
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+}
+
+/* ---------- styleguide ---------- */
+/* A name to copy: quiet until it is pointed at */
+.token {
+	min-height: 28px;
+	margin-inline-start: -8px;
+	padding-inline: 8px;
+	border-radius: 6px;
+	justify-self: start;
+	justify-items: start;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	color: var(--txt-body);
+	white-space: nowrap;
+}
+.lede {
+	margin-top: 4px;
+	color: var(--txt-muted);
+}
+/* The styleguide's table (Spec.astro). Text sits on its row's baseline, everything else at its middle */
+.spec {
+	container-type: inline-size;
+	margin-top: 40px;
+}
+.spec h2 {
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+.spec-columns {
+	display: none;
+}
+.spec ul {
+	margin-top: 12px;
+}
+.spec li {
+	display: grid;
+	gap: 8px;
+	padding-block: 20px;
+	border-top: 1px solid var(--bd-default);
+}
+.spec dl {
+	display: grid;
+	grid-template-columns: repeat(var(--m), minmax(0, 1fr));
+	gap: 12px 16px;
+	font-size: 0.8125rem;
+	font-variant-numeric: tabular-nums;
+}
+.spec dt {
+	color: var(--txt-muted);
+}
+.spec dd {
+	margin: 0;
+}
+@container (min-width: 36rem) {
+	.spec dl {
+		grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+	}
+}
+@container (min-width: 44rem) {
+	.spec-head,
+	.spec li {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) var(--name) calc(var(--n) * var(--w));
+		align-items: baseline;
+		column-gap: 16px;
+	}
+	.spec li {
+		padding-block: 16px;
+	}
+	.spec li:not([data-type]) {
+		align-items: center;
+		padding-block: 10px;
+	}
+	.spec-columns {
+		display: grid;
+		grid-column: 2 / -1;
+		grid-template-columns: var(--name) calc(var(--w) + 16px) repeat(calc(var(--n) - 1), var(--w));
+		font-size: 0.8125rem;
+		color: var(--txt-muted);
+	}
+	.spec-columns span:not(:first-child),
+	.spec dl {
+		text-align: end;
+	}
+	.spec dl {
+		column-gap: 0;
+	}
+	/* The column heads name them on screen */
+	.spec dt {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+}
+.sample {
+	min-width: 0;
+	color: var(--txt-strong);
+	overflow-wrap: break-word;
+}
+/* Many columns on a narrow page: the specimen has a line of its own over them */
+@container (min-width: 44rem) and (max-width: 59.99rem) {
+	.spec[data-many] .sample {
+		grid-column: 1 / -1;
+	}
+	.spec[data-many] .token {
+		grid-column: 2;
+	}
+}
+.note {
+	color: var(--txt-muted);
+}
+.color {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	max-width: 60ch;
+	text-wrap: pretty;
+}
+.color-fill,
+.corner {
+	flex-shrink: 0;
+	width: 72px;
+	height: 44px;
+	border-radius: 8px;
+	box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+}
+.corner {
+	background: var(--bg-fill);
+	box-shadow: inset 0 0 0 1px var(--txt-muted);
+}
+.space {
+	max-width: 100%;
+	height: 12px;
+	border-radius: 2px;
+	background: var(--bg-ink);
+}
+
+/* ---------- preview ---------- */
+.bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	font-size: 0.8125rem;
+}
+.bar-end {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-inline-start: auto;
+}
+.seg {
+	display: inline-flex;
+	padding: 2px;
+	border-radius: 8px;
+	background: var(--bg-fill);
+}
+.seg button {
+	min-height: 28px;
+	padding-inline: 10px;
+	border-radius: 6px;
+	color: var(--txt-body);
+}
+.seg button[aria-pressed='true'] {
+	background: var(--bg-default);
+	color: var(--txt-strong);
+	box-shadow: var(--edge);
+}
+.pick {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	height: 32px;
+	border-radius: 8px;
+	background: var(--bg-fill);
+}
+.pick:has(:focus-visible) {
+	outline: 2px solid var(--bd-brand);
+	outline-offset: 2px;
+}
+.pick select {
+	appearance: none;
+	max-width: 14rem;
+	height: 100%;
+	padding: 0 28px 0 10px;
+	border: 0;
+	background: none;
+	outline: none;
+	cursor: pointer;
+}
+.pick svg {
+	position: absolute;
+	inset-inline-end: 8px;
+	pointer-events: none;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.scale {
+	min-width: 4ch;
+	color: var(--txt-muted);
+	font-variant-numeric: tabular-nums;
+}
+#reference {
+	min-height: 32px;
+	padding-inline: 10px;
+	border-radius: 8px;
+}
+/* The canvas: the part stands in the middle of it, in a window */
+.stage {
+	position: relative;
+	display: grid;
+	justify-items: center;
+	align-content: start;
+	min-height: calc(100svh - 96px);
+	margin-top: 12px;
+	padding: 28px 12px 40px;
+	border-radius: 20px;
+	background: var(--bg-muted);
+	overflow: clip;
+}
+/* A small control: the window stands in the middle of the canvas too */
+.preview[data-small] .stage {
+	align-content: center;
+}
+.frame {
+	position: relative;
+	min-width: 0;
+}
+/* The blue line measures the page. It stays in view beside a long section */
+.dimension {
+	position: sticky;
+	top: 12px;
+	z-index: 1;
+	display: flex;
+	justify-content: center;
+	height: 24px;
+	margin-bottom: 12px;
+	pointer-events: none;
+}
+.dimension::before {
+	content: '';
+	position: absolute;
+	inset: 7px 0;
+	border-inline: 1px solid var(--bd-brand);
+	background: linear-gradient(var(--bd-brand), var(--bd-brand)) center / 100% 1px no-repeat;
+}
+.width {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	height: 24px;
+	padding-inline: 8px;
+	border-radius: 7px;
+	background: var(--bd-brand);
+	color: var(--bg-default);
+	font-size: 0.8125rem;
+	cursor: text;
+	pointer-events: auto;
+}
+.width input {
+	width: 4ch;
+	padding: 0;
+	border: 0;
+	background: none;
+	font-weight: 600;
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+	outline: none;
+}
+@supports (field-sizing: content) {
+	.width input {
+		field-sizing: content;
+		width: auto;
+	}
+}
+.width input::selection {
+	background: rgb(255 255 255 / 0.35);
+}
+.width:focus-within {
+	outline: 2px solid var(--bd-brand);
+	outline-offset: 2px;
+}
+.shell {
+	position: relative;
+}
+.screen {
+	position: relative;
+	overflow: hidden;
+	border-radius: 12px;
+	background: var(--bg-default);
+}
+/* The page's edge, over the page */
+.screen::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+	pointer-events: none;
+}
+.screen iframe {
+	display: block;
+	border: 0;
+	transform-origin: 0 0;
+}
+.handle {
+	display: none;
+	position: absolute;
+	inset-block: 0;
+	width: 24px;
+	cursor: ew-resize;
+	touch-action: none;
+	outline: none;
+}
+.handle[data-side='-1'] {
+	right: 100%;
+}
+.handle[data-side='1'] {
+	left: 100%;
+}
+/* The grip stays in view beside a section taller than the window */
+.grip {
+	position: sticky;
+	top: calc(50svh - 20px);
+	display: block;
+	width: 4px;
+	height: 40px;
+	margin-inline: auto;
+	border-radius: 2px;
+	background: var(--bd-strong);
+	transition:
+		background-color 150ms ease,
+		transform 150ms var(--ease-out);
+}
+.handle:focus-visible .grip {
+	outline: 2px solid var(--bd-brand);
+	outline-offset: 2px;
+}
+/* The page never takes the pointer from a drag, and nothing trails it */
+[data-dragging] iframe {
+	pointer-events: none;
+}
+[data-dragging] {
+	cursor: ew-resize;
+	user-select: none;
+}
+[data-dragging] .handle .grip {
+	background: var(--bd-brand);
+	transform: scaleY(1.2);
+}
+/* Kept in place while it loads, so nothing moves when it shows */
+.frame[data-waiting] {
+	visibility: hidden;
+}
+.frame[hidden],
+.empty[hidden] {
+	display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.copy:active {
+		transform: scale(0.97);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.sidebar,
+	.sidebar:popover-open {
+		transition: none;
+	}
+	[data-dragging] .grip {
+		transform: none;
+	}
+}
+@media (hover: hover) and (pointer: fine) {
+	.side-group a:hover:not([aria-current]) {
+		background: var(--bg-muted);
+	}
+	.seg button:hover {
+		color: var(--txt-strong);
+	}
+	.chip:hover,
+	.token:hover,
+	#reference:hover,
+	.menu:hover,
+	.pick:hover {
+		background: var(--bd-default);
+	}
+	.preview:not([data-dragging]) .handle:hover .grip {
+		background: var(--bg-ink);
+	}
+}
+/* Touch: every control is 44 tall, and text in a field 16 */
+@media (pointer: coarse) {
+	.seg button,
+	.chip,
+	.token,
+	#reference,
+	.pick {
+		min-height: 44px;
+	}
+	.width input,
+	.pick select {
+		font-size: 1rem;
+	}
+}
+@media (min-width: 48rem) {
+	.handle {
+		display: block;
+	}
+	/* Beside a short part the grip sits at the middle */
+	.preview[data-small] .handle {
+		display: grid;
+		align-items: center;
+	}
+	.preview[data-small] .grip {
+		position: static;
+	}
+	.stage {
+		padding-inline: 36px;
+	}
+}
+@media (min-width: 64rem) {
+	body:has(.sidebar) {
+		display: grid;
+		grid-template-columns: var(--side) minmax(0, 1fr);
+	}
+	.top {
+		display: none;
+	}
+	.sidebar,
+	.sidebar:popover-open {
+		position: sticky;
+		inset: 0 auto auto;
+		display: block;
+		width: auto;
+		height: 100svh;
+		border-inline-end: 1px solid var(--bd-default);
+		transform: none;
+		transition: none;
+	}
+	.side-back,
+	.side-group a {
+		min-height: 32px;
+	}
+	.page {
+		padding: 20px;
+	}
+}

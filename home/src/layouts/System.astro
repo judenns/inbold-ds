@@ -1,0 +1,72 @@
+---
+// The design system's frame: a sidebar with the styleguide, the components and the sections, and the page beside it.
+import Base from '@/layouts/Base.astro'
+import '@/styles/system.css'
+
+interface Item {
+	href: string
+	label: string
+	/** In DESIGN.md, on no page yet */
+}
+interface Props {
+	title: string
+	project: { id: string; title: string; url?: string }
+	groups: { label: string; items: Item[] }[]
+	fontCss?: string
+}
+const { title, project, groups, fontCss } = Astro.props
+const here = Astro.url.pathname.replace(/\/?$/, '/')
+---
+
+<Base
+	title={`${title} · ${project.title}`}
+	description={`${title} in the ${project.title} design system.`}
+	bare
+>
+	{fontCss && <style is:inline slot="head" set:html={fontCss} />}
+	<div class="top">
+		<button type="button" class="menu" popovertarget="sidebar">Menu</button>
+		<span>{project.title}</span>
+	</div>
+	<nav class="sidebar" id="sidebar" popover aria-label="Design system">
+		<div class="side-head">
+			<a class="side-back" href="/">Projects</a>
+			<p class="side-title">{project.title}</p>
+		</div>
+		{groups.map(({ label, items }) => <div class="side-group">
+			<h2 id={`nav-${label}`}>{label} <span class="count">{items.length}</span></h2>
+			<ul aria-labelledby={`nav-${label}`}>
+				{items.map((item) => <li>
+					<a href={item.href} aria-current={item.href === here ? 'page' : undefined}>
+						{item.label}
+					</a>
+				</li>)}
+			</ul>
+		</div>)}
+		<div class="side-group">
+			<h2 id="nav-files">Project</h2>
+			<ul aria-labelledby="nav-files">
+				{project.url && <li><a href={`${project.url}/`}>Demo</a></li>}
+				<li><a href={`/${project.id}/DESIGN.md`}>DESIGN.md</a></li>
+				{project.url && <li><a href={`${project.url}/__ui-debug`}>UI debug</a></li>}
+			</ul>
+		</div>
+	</nav>
+	<script is:inline>
+		{
+			// Each item is a page: keep the sidebar where it was, before the first paint
+			const side = document.getElementById('sidebar')
+			side.scrollTop = Number(sessionStorage.getItem('sidebar'))
+			const link = side.querySelector('[aria-current]')
+			const box = link?.getBoundingClientRect()
+			if (box && (box.top < 0 || box.bottom > innerHeight)) link.scrollIntoView({ block: 'center' })
+			addEventListener('pagehide', () => sessionStorage.setItem('sidebar', side.scrollTop))
+		}
+	</script>
+	<main class="page" id="content" tabindex="-1"><slot /></main>
+	<p class="sr" id="status" role="status"></p>
+</Base>
+
+<script>
+	import '@/scripts/copy'
+</script>
