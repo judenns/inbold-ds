@@ -1,10 +1,6 @@
 /* The design system: a tool's density. 13–14px text, 32px rows (44 on touch), one grey fill, colour only for the ranges. */
 :root {
-	--bg-muted: #f5f5f5;
-	--bg-fill: #ededed;
 	--bg-ink: #171717;
-	--font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
-	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 	--edge: 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.06);
 	--side: 15rem;
@@ -293,6 +289,11 @@ code {
 	line-height: var(--tablet-line);
 	letter-spacing: var(--tablet-tracking);
 }
+.guide[data-device='laptop'] .sample {
+	font-size: var(--laptop-size);
+	line-height: var(--laptop-line);
+	letter-spacing: var(--laptop-tracking);
+}
 .guide[data-device='desktop'] .sample {
 	font-size: var(--desktop-size);
 	line-height: var(--desktop-line);
@@ -300,6 +301,7 @@ code {
 }
 .guide[data-device='mobile'] [data-on]:not([data-on='mobile']),
 .guide[data-device='tablet'] [data-on]:not([data-on='tablet']),
+.guide[data-device='laptop'] [data-on]:not([data-on='laptop']),
 .guide[data-device='desktop'] [data-on]:not([data-on='desktop']) {
 	display: none;
 }
@@ -316,6 +318,43 @@ code {
 	text-wrap: pretty;
 	color: var(--txt-strong);
 	overflow-wrap: break-word;
+}
+/* The primitives (Ramps.astro): a ramp's 11 steps side by side, four a row where they do not fit. */
+.ramp {
+	container-type: inline-size;
+	margin-top: 28px;
+	font-size: 0.8125rem;
+}
+.ramp h2 {
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+.ramp ul {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 16px 8px;
+	margin-top: 12px;
+}
+.ramp li {
+	display: grid;
+	align-content: start;
+}
+.ramp-swatch {
+	height: 56px;
+	border-radius: 6px;
+	box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+}
+.ramp .token {
+	margin: 4px 0 0 -6px;
+	padding-inline: 6px;
+}
+.ramp .hex {
+	text-align: start;
+}
+@container (min-width: 44rem) {
+	.ramp ul {
+		grid-template-columns: repeat(11, minmax(0, 1fr));
+	}
 }
 /* The colours (Colors.astro): a line each. */
 .colors {
@@ -612,9 +651,6 @@ code {
 	height: 48px;
 	background: var(--bg-fill);
 	color: var(--txt-body);
-}
-.page-map .map-body {
-	height: 88px;
 }
 .gap {
 	display: flex;

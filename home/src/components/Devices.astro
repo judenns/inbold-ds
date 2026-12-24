@@ -2,10 +2,12 @@
 // The device switch, in icons: a preview's width (scripts/preview.ts), or the sizes the type table shows (scripts/type.ts).
 import { icon } from '@inbold/ui-debug/icons'
 
+/** width: what it is set to. from: the first width it stands for, up to the next one's */
 const DEVICES = [
-	{ id: 'mobile', label: 'Mobile', glyph: 'phone', width: 375, ranges: 'mobile' },
-	{ id: 'tablet', label: 'Tablet', glyph: 'tablet', width: 834, ranges: 'tablet tablet-wide' },
-	{ id: 'desktop', label: 'Desktop', glyph: 'desktop', width: 1440, ranges: 'desktop' },
+	{ id: 'mobile', label: 'Mobile', glyph: 'phone', width: 375, from: 0 },
+	{ id: 'tablet', label: 'Tablet', glyph: 'tablet', width: 834, from: 768 },
+	{ id: 'laptop', label: 'Laptop', glyph: 'laptop', width: 1440, from: 1280 },
+	{ id: 'desktop', label: 'Desktop', glyph: 'desktop', width: 1920, from: 1920 },
 ] as const
 /** The one shown as chosen before the script runs */
 const { chosen } = Astro.props as { chosen?: string }
@@ -16,7 +18,7 @@ const { chosen } = Astro.props as { chosen?: string }
 		type="button"
 		data-device={d.id}
 		data-width={d.width}
-		data-ranges={d.ranges}
+		data-from={d.from}
 		aria-label={d.label}
 		aria-pressed={String(d.id === chosen) as 'true' | 'false'}
 		title={d.label}

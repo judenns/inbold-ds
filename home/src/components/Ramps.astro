@@ -1,0 +1,25 @@
+---
+// The primitives: a ramp a line, each step to copy, then its hex.
+import Copy from '@/components/Copy.astro'
+
+interface Props {
+	ramps: { name: string; steps: { step: string; hex: string }[] }[]
+}
+const { ramps } = Astro.props
+---
+
+{ramps.map(({ name, steps }) => <section class="ramp">
+	<h2>{name[0].toUpperCase() + name.slice(1)}</h2>
+	<ul>
+		{steps.map(({ step, hex }) => <li>
+			<span class="ramp-swatch" style={{ background: hex }} />
+			<Copy
+				text={`var(--${name}-${step})`}
+				class="token"
+				label={`${name} ${step}, copy var(--${name}-${step})`}
+				>{step}</Copy
+			>
+			<span class="hex"><span class="sr">Hex: </span>{hex}</span>
+		</li>)}
+	</ul>
+</section>)}

@@ -4,9 +4,13 @@
 	--txt-body: #404040;
 	--txt-muted: #666;
 	--bg-default: #fff;
+	--bg-muted: #f5f5f5;
+	--bg-fill: #ededed;
 	--bd-default: #e5e5e5;
 	--bd-strong: #a3a3a3;
 	--bd-brand: #2563eb;
+	--font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	font:
 		1rem/1.5 ui-sans-serif,
 		system-ui,
@@ -34,12 +38,6 @@ dd {
 }
 ul {
 	list-style: none;
-}
-main:not(.page) {
-	max-width: 48rem;
-	margin-inline: auto;
-	padding: 64px max(20px, env(safe-area-inset-right, 0px)) 80px
-		max(20px, env(safe-area-inset-left, 0px));
 }
 h1 {
 	font-size: 1.5rem;

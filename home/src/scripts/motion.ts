@@ -27,11 +27,13 @@ addEventListener('message', (e) => {
 	from.ready = true
 	// None yet, or it has loaded again
 	from.room = e.data.room ?? 0
-	// A label is never cut: one wider than its cell takes the row
-	if (e.data.width > from.box.clientWidth) from.box.closest('li')!.dataset.wide = ''
 	from.box.style.minHeight = `${e.data.height}px`
 	fit(from)
-	if (from.room === e.data.room) from.box.dataset.ready = ''
+	// It has yet to take the cell's width
+	if (from.room !== e.data.room) return
+	from.box.dataset.ready = ''
+	// A label is never cut: one still wider than its cell takes the row
+	if (e.data.width > from.room) from.box.closest('li')!.dataset.wide = ''
 })
 // It may have reported before this script ran
 for (const x of examples) x.frame.contentWindow?.postMessage({ type: 'ui-report' }, '*')

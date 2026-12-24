@@ -6,6 +6,7 @@ import Copy from '@/components/Copy.astro'
 import Devices from '@/components/Devices.astro'
 import Motion from '@/components/Motion.astro'
 import Preview from '@/components/Preview.astro'
+import Ramps from '@/components/Ramps.astro'
 import Spec from '@/components/Spec.astro'
 import System from '@/layouts/System.astro'
 import { fontCssOf, getProjects } from '@/lib/projects'
@@ -18,6 +19,7 @@ import {
 	paragraphOf,
 	partsOf,
 	primitiveOf,
+	rampsOf,
 	typeOn,
 } from '@/lib/system'
 
@@ -128,11 +130,12 @@ const title = part?.label ?? cap(guide)
 		<Copy text={`pnpm dev ${id}`} class="chip">pnpm dev {id}</Copy>
 	</div>}
 
-	{guide && <div class="guide" data-device={guide === 'typography' ? 'desktop' : undefined}>
+	{guide && <div class="guide" data-device={guide === 'typography' ? 'laptop' : undefined}>
 		<div class="guide-head">
 			<h1>{title}</h1>
-			{guide === 'typography' && <Devices chosen="desktop" />}
+			{guide === 'typography' && <Devices chosen="laptop" />}
 		</div>
+		{guide === 'colors' && <Ramps ramps={rampsOf(names)} />}
 		{guide === 'colors' && colors.map((g) => <Colors {...g} />)}
 		{guide === 'typography' && <p class="lede">{families.join(', ')}</p>}
 		{guide === 'typography' && type.map((g) => <Spec {...g} />)}

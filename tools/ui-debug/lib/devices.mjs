@@ -43,12 +43,5 @@ export const DEVICES = {
 	},
 }
 
-export const RANGES = {
-	mobile: 'Mobile',
-	tablet: 'Tablet',
-	'tablet-wide': 'Tablet wide',
-	desktop: 'Desktop',
-}
-
 /** The range a viewport width falls in. */
 export const rangeOf = (px) => (px < 768 ? 'mobile' : px < 1024 ? 'tablet' : px < 1280 ? 'tablet-wide' : 'desktop')

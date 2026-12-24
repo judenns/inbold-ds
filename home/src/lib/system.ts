@@ -583,11 +583,16 @@ function pxAt(value: string | undefined, width: number) {
 	return Math.max(low, Math.min(fluid, high))
 }
 
-/** Each device's widths, from its design width or the start of its range to its end (AGENTS.md). */
-const RANGE = { mobile: [390, 767], tablet: [768, 1279], desktop: [1280, 1920] } as const
+/** A device's first and last width, the one its sample is set at, and its column in DESIGN.md's table */
+const RANGE = {
+	mobile: { from: 390, to: 767, at: 390, column: 'Mobile' },
+	tablet: { from: 768, to: 1279, at: 768, column: 'Tablet' },
+	laptop: { from: 1280, to: 1919, at: 1440, column: 'Desktop' },
+	desktop: { from: 1920, to: 1920, at: 1920, column: 'Wide' },
+} as const
 export type Device = keyof typeof RANGE
 export interface TypeRole {
-	/** What the sample is set in, in px: the start of the device's range, or 1920 on desktop */
+	/** What the sample is set in, in px */
 	sample: number
 	/** 16px, or 16 → 20px where it is fluid */
 	size: string
@@ -611,21 +616,36 @@ export function typeOn(
 		(r) => r.Role === name,
 	)
 	const on = (device: Device): TypeRole => {
-		const [from, to] = RANGE[device]
-		const column = { mobile: 'Mobile', tablet: 'Tablet', desktop: 'Desktop' }[device]
+		const { from, to, at, column } = RANGE[device]
 		const fallback = parseFloat(written?.[column] ?? String(role.fontSize))
-		const start = Math.round(pxAt(varAt('fs', from), from) ?? fallback)
-		const end = Math.round(pxAt(varAt('fs', to), to) ?? fallback)
-		const at = device === 'desktop' ? to : from
+		const sizeAt = (width: number) => Math.round(pxAt(varAt('fs', width), width) ?? fallback)
+		const start = sizeAt(from)
+		const end = sizeAt(to)
 		const tracking = varAt('ls', at) ?? String(role.letterSpacing)
 		return {
-			sample: device === 'desktop' ? end : start,
+			sample: sizeAt(at),
 			size: start === end ? `${start}px` : `${start} → ${end}px`,
 			line: varAt('lh', at) ?? String(role.lineHeight),
 			tracking: tracking === '0' ? '0em' : tracking,
 		}
 	}
-	return { mobile: on('mobile'), tablet: on('tablet'), desktop: on('desktop') }
+	return {
+		mobile: on('mobile'),
+		tablet: on('tablet'),
+		laptop: on('laptop'),
+		desktop: on('desktop'),
+	}
+}
+
+/** The primitives: each ramp's steps, in the order the CSS sets them (--brand-50 to --brand-950). */
+export function rampsOf(vars: Map<string, string>) {
+	const ramps = new Map<string, { step: string; hex: string }[]>()
+	for (const [key, value] of vars) {
+		const [, name, step] = key.match(/^--([a-z]+)-(50|[1-9]00|950)$/) ?? []
+		if (!name || !value.startsWith('#')) continue
+		ramps.set(name, [...(ramps.get(name) ?? []), { step, hex: value.toLowerCase() }])
+	}
+	return [...ramps].map(([name, steps]) => ({ name, steps }))
 }
 
 /** The primitive a semantic colour points at (brand-700). Pure black and white have no ramp: they go by their name. */
