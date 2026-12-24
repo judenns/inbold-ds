@@ -62,7 +62,7 @@ const views = (part.variants ?? [part])
 		<slot />
 		<div class="bar-controls">
 			<Devices />
-			<span class="scale" id="scale"></span>
+			{!part.small && <span class="scale" id="scale" />}
 		</div>
 	</div>
 

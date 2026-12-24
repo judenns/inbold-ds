@@ -1,8 +1,10 @@
 // The preview's width: presets, the number on the blue line, either edge (a pointer), or the right one (the keyboard).
 // The window stays centred, so an edge moves half as far as the width changes: a drag counts twice.
-// Scale: 1920 always fits the canvas, so every width from 375 up can be dragged to on any screen, and the scale never changes mid-drag:
-// the edge stays under the pointer. Every part opens at the desktop width. A small control shows at its real size where it fits;
-// past the canvas's width the edge stays at the canvas's side and the page scales down instead.
+// Every part opens at the desktop width.
+// A part as wide as the page (a section, the navigation, the footer) is scaled down: 1920 always fits the canvas, so every width
+// from 375 up can be dragged to on any screen, and the scale never changes mid-drag: the edge stays under the pointer.
+// A small control is always at its real size, in the middle of what shows: past the canvas's width the edge stays at the
+// canvas's side, the page keeps its width and is told how much of it is seen.
 import { rangeOf, RANGES } from '@inbold/ui-debug/devices'
 
 const MIN = 375
@@ -11,6 +13,8 @@ const DESKTOP = 1440
 /** The first and the last width of each range: a drag catches on them (hold Alt to pass) */
 const CATCH = [375, 390, 767, 768, 1023, 1024, 1279, 1280, 1440, 1920]
 const CATCH_WITHIN = 8
+/** A control's sizes stand side by side where each has this much, else one under the other */
+const COLUMN = 280
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const root = document.querySelector<HTMLElement>('.preview')!
@@ -22,6 +26,8 @@ const views = [...document.querySelectorAll<HTMLElement>('.view')].map((box) => 
 	screen: box.querySelector<HTMLElement>('.screen')!,
 	frame: box.querySelector('iframe')!,
 	height: 0,
+	/** How much of its width the page thinks is seen */
+	room: 0,
 	/** A control in its sizes: a caption for each, and how tall the tallest is */
 	sizes: [...box.querySelectorAll<HTMLElement>('.size')],
 	tallest: 0,
@@ -58,28 +64,38 @@ function windowHeight() {
 
 function draw() {
 	// On a phone there are no edges to drag: each width fits the screen on its own
-	const base = phone.matches || small ? width : MAX
-	const room = stage.clientWidth - 2 * parseFloat(getComputedStyle(stage).paddingLeft)
-	scale = Math.min(1, room / base)
+	const base = phone.matches ? width : MAX
+	const room = Math.floor(stage.clientWidth - 2 * parseFloat(getComputedStyle(stage).paddingLeft))
+	scale = small ? 1 : Math.min(1, room / base)
+	const seen = Math.min(width * scale, room)
 
-	windows.style.width = `${width * scale}px`
+	windows.style.width = `${seen}px`
 	for (const v of views) {
 		if (v.first) v.height = windowHeight()
-		// Side by side, on a phone one under the other (tools/ui-debug/preview.js). Room for a caption under each at any scale
-		const rows = width < 768 ? v.sizes.length : 1
+		// Room for a caption under each
+		const stacked = seen < v.sizes.length * COLUMN
+		const rows = stacked ? v.sizes.length : 1
 		if (v.tallest) v.height = (rows * Math.max(132, v.tallest * scale + 88)) / scale
-		v.box.toggleAttribute('data-stacked', rows > 1)
+		v.box.toggleAttribute('data-stacked', stacked)
 		v.screen.style.height = `${v.height * scale}px`
 		v.frame.style.width = `${width}px`
 		v.frame.style.height = `${v.height}px`
 		v.frame.style.transform = `scale(${scale})`
+		if (!small) continue
+		// The page's middle in the window's
+		v.frame.style.marginInlineStart = `${(seen - width) / 2}px`
+		if (v.ready && !v.missing && v.room !== seen) {
+			v.room = seen
+			v.frame.contentWindow?.postMessage({ type: 'ui-room', width: seen, stacked }, '*')
+		}
 	}
 
 	const range = rangeOf(width)
 	for (const b of presets)
 		b.setAttribute('aria-pressed', String(b.dataset.ranges!.split(' ').includes(range)))
 	if (document.activeElement !== field) field.value = String(width)
-	$('scale').textContent = `${Math.round(scale * 100)}%`
+	const percent = document.getElementById('scale')
+	if (percent) percent.textContent = `${Math.round(scale * 100)}%`
 	handle.setAttribute('aria-valuemax', String(MAX))
 	handle.setAttribute('aria-valuenow', String(width))
 	handle.setAttribute('aria-valuetext', `${width} pixels, ${RANGES[range]}`)
@@ -148,7 +164,15 @@ field.addEventListener('keydown', (e) => {
 })
 
 // ---------- the edges ----------
-let drag: { id: number; x: number; from: number; side: number; scale: number } | null = null
+/** seen: the window's own width, less than the page's where the canvas cuts it */
+let drag: {
+	id: number
+	x: number
+	from: number
+	seen: number
+	side: number
+	scale: number
+} | null = null
 function drop() {
 	if (!drag) return
 	drag = null
@@ -167,8 +191,9 @@ for (const edge of handles) {
 			id: e.pointerId,
 			x: e.clientX,
 			from: width,
+			seen: small ? windows.clientWidth : width,
 			side: Number(edge.dataset.side),
-			scale: small ? 1 : scale,
+			scale,
 		}
 		edge.setPointerCapture(e.pointerId)
 		root.setAttribute('data-dragging', '')
@@ -176,7 +201,10 @@ for (const edge of handles) {
 	edge.addEventListener('pointermove', (e) => {
 		if (e.pointerId !== drag?.id) return
 		if (!e.buttons) return drop()
-		const to = drag.from + (2 * drag.side * (e.clientX - drag.x)) / drag.scale
+		const by = (2 * drag.side * (e.clientX - drag.x)) / drag.scale
+		// Cut by the canvas, the edge leaves its side only past a wobble, then it is under the pointer
+		const cut = by < 0 && drag.seen < drag.from
+		const to = !cut ? drag.from + by : by < -2 * CATCH_WITHIN ? drag.seen + by : drag.from
 		// The nearest one: a range's last width and the next one's first are 1px apart
 		const near = CATCH.reduce((a, b) => (Math.abs(b - to) < Math.abs(a - to) ? b : a))
 		width = clamp(!e.altKey && Math.abs(near - to) <= CATCH_WITHIN ? near : to)
@@ -216,6 +244,8 @@ addEventListener('message', (e) => {
 	from.ready = true
 	from.missing = Boolean(e.data.missing)
 	from.first = Boolean(e.data.first)
+	// None yet, or it has loaded again
+	from.room = e.data.room ?? 0
 	if (e.data.height) from.height = e.data.height
 	if (e.data.sizes) {
 		from.tallest = e.data.tallest

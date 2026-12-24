@@ -4,12 +4,14 @@
 // - ui-centre: a small control (a button, a field), centred on the page's own background, whatever band it sits on
 // - ui-fit: with ui-centre, a part that fills its column (a card) keeps the size it has there
 // - ui-back: with ui-centre, another background than the page's (a translucent card made for a photo)
-// - ui-sizes: a control in each of its sizes, side by side (on a phone one under the other), base:classes (btn:,btn-lg)
+// - ui-sizes: a control in each of its sizes, side by side or one under the other (ui-room), base:classes (btn:,btn-lg)
 // - ui-text: what each of them says instead of the page's words, in that order (Small primary)
 // - ui-first: a hero, as the first view of its page: the nav over it and what follows, in a frame as tall as a window
 //   (the frame sets that height, so nothing is hidden and 100svh is the real one)
 // - ui-token: a custom property for the page, --name:value, as often as needed. The design system sends DESIGN.md's colours,
 //   so a part looks as documented even where the project shows itself in others
+// With ui-centre, the message ui-room says how much of the page's middle is seen: the part keeps to that width, its sizes one
+// under the other when it says stacked.
 // The rest of the page is hidden, not removed: the part keeps the CSS its place on the page gives it.
 {
 	const query = new URLSearchParams(location.search)
@@ -106,7 +108,8 @@
 					set(document.body, name, value)
 				if (query.has('ui-back')) set(document.body, 'background', query.get('ui-back'))
 				if (own) {
-					set(document.body, 'grid-template-columns', `${own.width}px`)
+					// A card may get narrower, a label never less than its words
+					set(document.body, 'grid-template-columns', `minmax(min-content, ${own.width}px)`)
 					set(part, 'min-height', `${own.height}px`)
 				}
 				// A photo is as wide as its column: alone it has none, so it gets one
@@ -143,9 +146,18 @@
 					'grid-auto-rows': 'minmax(0, 1fr)',
 				}))
 					set(document.body, name, value)
-				document.body.style.removeProperty('grid-template-columns')
-				style.textContent += `body { grid-template-columns: repeat(${copies.length}, minmax(0, 1fr)) !important; } @media (max-width: 767.98px) { body { grid-template-columns: minmax(0, 1fr) !important; } }`
 			}
+			const columns = (n) => set(document.body, 'grid-template-columns', `repeat(${n}, minmax(0, 1fr))`)
+			if (base) columns(copies.length)
+			let room = 0
+			addEventListener('message', (e) => {
+				if (e.source !== parent || e.data?.type !== 'ui-room') return
+				room = e.data.width
+				set(document.body, 'max-width', `${room}px`)
+				set(document.body, 'margin-inline', 'auto')
+				if (base) columns(e.data.stacked ? 1 : copies.length)
+				report()
+			})
 
 			report = () => {
 				let height = Math.ceil((centre ? part : block).getBoundingClientRect().height)
@@ -157,7 +169,7 @@
 				// An open menu or dialog needs a window around it
 				if (document.querySelector(':popover-open, dialog[open]')) height = Math.max(FOLD, height)
 				const width = Math.ceil(part.getBoundingClientRect().width)
-				parent.postMessage({ type: 'ui-preview', width, height, sizes, tallest }, '*')
+				parent.postMessage({ type: 'ui-preview', width, height, sizes, tallest, room }, '*')
 			}
 			document.addEventListener('toggle', report, true)
 			new ResizeObserver(() => report()).observe(centre ? part : block)

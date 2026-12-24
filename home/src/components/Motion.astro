@@ -1,6 +1,6 @@
 ---
 // What moves, from DESIGN.md: the curves, the durations, then every element that moves, live from the project's own page: it
-// answers the pointer here as it does there (scripts/motion.ts sizes the frames).
+// answers the pointer here as it does there (scripts/motion.ts sizes the cells).
 import Copy from '@/components/Copy.astro'
 import type { Curve, motionOf, Moving } from '@/lib/system'
 
@@ -57,7 +57,7 @@ const src = ({ selector, page, background }: Moving) => {
 
 {server && examples.length > 0 && <section class="motion">
 	<h2>Examples</h2>
-	{groups.map((group) => <ul class="examples" style={{ '--n': isCard(group[0]) ? 2 : 3 }}>
+	{groups.map((group) => <ul class="examples" data-cards={isCard(group[0]) ? '' : undefined}>
 		{group.map((example) => <li>
 			<div class="example-head">
 				<h3 class="name">{example.name}</h3>

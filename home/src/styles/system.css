@@ -450,6 +450,9 @@ code {
 	flex-direction: column;
 	min-width: 0;
 }
+.examples li[data-wide] {
+	grid-column: 1 / -1;
+}
 .example-head {
 	display: flex;
 	flex-wrap: wrap;
@@ -486,7 +489,7 @@ code {
 	width: 1440px;
 	height: 800px;
 	border: 0;
-	transform-origin: 0 0;
+	transform: translateX(-50%);
 	visibility: hidden;
 }
 .example-screen[data-ready] iframe {
@@ -508,8 +511,14 @@ code {
 	.duration .ease {
 		grid-column: auto;
 	}
-	.examples {
-		grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+	.examples[data-cards] {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+/* Three controls a row where each fits at its real size */
+@container (min-width: 56rem) {
+	.examples:not([data-cards]) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 }
 
