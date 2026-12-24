@@ -210,9 +210,9 @@ components:
 
 # Foreman Capital design system
 
-The design system of the Foreman Capital site, for building its pages. It matches the staging site (https://inbold-a-s.github.io/foreman-staging/, checked 22 Dec 2026). Every rule comes from the three approved pages, **Home**, **Portfolio** (a listing) and **Case** (one company's story), and from the Figma frames that followed: Our approach, Investment criteria, ESG, Investor relations and Team.
+The design system of the Foreman Capital site, for building its pages. It holds only this project's values and rules: the rules for every inbold site are in the repo's `AGENTS.md`. It matches the staging site (https://inbold-a-s.github.io/foreman-staging/, checked 22 Dec 2026), but for what Decisions marks “not on staging”. Every rule comes from the three approved pages, **Home**, **Portfolio** (a listing) and **Case** (one company's story), and from the Figma frames that followed: Our approach, Investment criteria, ESG, Investor relations and Team.
 
-A page needs only the stylesheet (`base.css`: Code) and the Switzer font (Regular 400 and Medium 500, with italics). Compose it from the parts below: a colour, size, radius, shadow or spacing this file has no token or role for does not exist.
+A page needs only the stylesheets (Code) and the Switzer font (Regular 400 and Medium 500, with italics). Compose it from the parts below: a colour, size, radius, shadow or spacing this file has no token or role for does not exist.
 
 ## Overview
 
@@ -230,16 +230,14 @@ The design is balanced, modern and trustworthy: precise rather than airy, square
 
 **How to build a page**
 
-1. Read the wireframe for content and order only, never its layout. Keep the text word for word, in its order, in its sections.
+1. Read the wireframe for content and order only.
 2. Give each block a pattern (From a wireframe to a page), and name the pattern you picked.
 3. Put the frame together (Layout), then the spacing: the base rhythm, then its exceptions (Spacing).
 4. Check how each pattern stacks below desktop (Responsive), then go through Do's and Don'ts.
 
-When two rules disagree, the stronger wins: an approved page beats a spacing exception, an exception beats a pattern, a pattern beats a base token. Ask only for facts you were not given (a photo, a number, where a link goes); decide everything else from this file.
-
 ## Colors
 
-Seventeen colours and one hover fill. Use the tokens only: never a hex, an rgb or a ramp step (`--brand-700`). Figma's variables have the same names in words (Text Strong is `--txt-strong`, Border is `--bd-`); the front matter calls `--bg-brand` `primary`.
+Seventeen colours and one hover fill. Figma's variables have the same names in words (Text Strong is `--txt-strong`, Border is `--bd-`); the front matter calls `--bg-brand` `primary`.
 
 | Token               | Primitive   | Value   | Use                                                                                 |
 | ------------------- | ----------- | ------- | ----------------------------------------------------------------------------------- |
@@ -279,8 +277,7 @@ Seventeen colours and one hover fill. Use the tokens only: never a hex, an rgb o
 | 950  | #611C27 | #000000 |
 
 - **Filled red is for a call to action only** (Send, a next step). Everywhere else red is text: links and numbers.
-- **A hover or a state adds no colour of its own.** A red button fills with `--bg-brand-hover`; an outline button fills with `--bg-brand` and its text turns `--txt-white`; on a card or tile that turns red every line is `--txt-white`; a link keeps its colour.
-- **Colour is never the only signal.** An error has its message in words, the current page its underline and `aria-current="page"`.
+- **Hovers:** a red button fills with `--bg-brand-hover`; an outline button fills with `--bg-brand` and its text turns `--txt-white`; on a card or tile that turns red every line is `--txt-white`; a link keeps its colour.
 - **A photo's hairline** is on every photo on a light surface, whatever its size (a quote's portrait too), never in a grey or brand colour; a photo that zooms on hover takes it from its frame, never from the moving image. A photo that bleeds, a logo and an illustration have none.
 - **Text on a photo or a video** is measured where it is brightest (on a video, its brightest frame of the loop): the shade under it keeps white text at 4.5:1 there (3:1 for the `h1`).
 - **Icon files with their own colour:** the footer's phone, mail and LinkedIn glyphs (white, `public/icons/`). Every other icon is inline and takes `currentColor`.
@@ -299,7 +296,7 @@ Seventeen colours and one hover fill. Use the tokens only: never a hex, an rgb o
 - White: the footer's icon rings 10%; the footer's and the menu's dividers and, on a phone, the audience rows' edges 20% (they must read on the black: never 10% there).
 - Red: the nav over the hero, `--bg-brand` at 80% (`rgb(141 25 29 / .8)`); an upload's progress, 5%.
 
-**Contrast** (WCAG 2.2: text 4.5:1, a control's edge or a focus ring 3:1). The pairs the pages use:
+**Contrast**, the pairs the pages use:
 
 | Text or line                  | On, with its contrast                                                                      |
 | ----------------------------- | ------------------------------------------------------------------------------------------ |
@@ -336,16 +333,13 @@ Mobile is 390, Desktop 1280, Wide 1920; between them every role scales by itself
 
 - At most four roles in a section besides `label`; items of one kind always take the same role.
 - Nothing people read is smaller than `base`: `sm` is for labels only. Medium (500) outside titles only for a short line, such as a fact's label.
-- Never a smaller role to make text fit: give it more columns or a second row.
 - **Headings scale with the layout** from 1280 to 1920: `display`, `h1`, `h2` and `h3` grow at the content's own rate (their 1280 size is their 1920 size times the content's width at 1280 over its width at 1920), so a heading breaks into the same lines as in the 1920 design on every laptop between (1280, 1366, 1440, 1512, 1536, 1600). Reading roles (`h4` and smaller, `lg`, `base`, `sm`, `label`) keep their sizes: text people read never shrinks to keep a proportion. The build checks it (`system/type.json`).
 - **Measure:** running text is at most 70 characters a line, 65ch on tablet (Responsive). A part lifts the cap only where its columns keep the measure themselves (P-NARROW from desktop), never below.
 - An `lg` intro that can wrap to three lines or more leads 1.4 (a hero's side text, a head's intro, a split head's intro), as a fact's value; `lg`'s 1.3 is for one or two lines.
-- A number that changes in place (a count, a total) takes `tabular-nums`; a static figure stays proportional.
 - A part that takes another role at a breakpoint uses that role's own size, line height and tracking, never a variable the system doesn't define (the build rejects one).
-- **No orphan:** no line of a title, paragraph, list item, fact or quote ends with one word alone, at any width. `base.css` sets both wraps:
+- **No orphan:** the stylesheet sets both wraps:
   - `text-wrap: balance`: titles, captions, quotes and text in a narrow column (a value card's text, a numbered list's items, a fact card's value below desktop)
   - `text-wrap: pretty`: paragraphs, list items and a fact's value, which fill their width (only their last lines move). Never `balance` there: it would leave a two-line paragraph half empty
-  - never a `<br>`, a non-breaking space or a narrower width for one viewport: those break at the next width
 - Copy is in sentence case; `label` sets the uppercase.
 
 ## Layout
@@ -359,13 +353,12 @@ Each section's content sits in `site-container` (the margins, the content at mos
 | Desktop, 1280 and up    | 12      | 16     | 40 → 100 at 1920                            |
 | Wider than 1920         | 12      | 16     | grows; the content stays 1720 wide, centred |
 
-The design is drawn at 1920, where a column is 128.67. **Every part starts on a column and ends on one.** Photos and backgrounds run to the window's edges; text and controls stay inside the margins.
+The design is drawn at 1920, where a column is 128.67.
 
 **The frame**, top to bottom: P-NAV; a hero; two to five sections alternating page and band (never two bands in a row); the next step (next steps, a CTA band, a form or Recent moves); P-FOOTER. The sections keep the wireframe's order: never move, merge or split one to make the alternation work. Change a background instead; two page sections in a row are fine (SP-2).
 
-- **A column holds its longest unbroken string** (an email, a phone number, a long name) at the narrowest width of its breakpoint range: check the bottom of each range (768, 1024, 1280), not only its round widths.
-- **A link stays on one line from desktop:** a button, a text link, a nav or footer link, the language and a contact line (a phone number, an email) never wrap and never break inside a word at 1280 and up (the parts set `white-space: nowrap`). Its column holds it whole at 1280, with its icon and gap (the footer's brand column takes 1–3 for its email); if it doesn't fit, give it more columns, never a smaller role or a shorter label. `overflow-wrap: anywhere` is a phone's last resort, never what makes a desktop layout fit.
-- **Between rules, a line sits centred:** the rows' padding is the space, never a gap added on top of it. An anchored section lands below the sticky nav (the page sets `scroll-padding-block-start`).
+- **A link stays on one line from desktop:** a button, a text link, a nav or footer link, the language and a contact line (a phone number, an email) never wrap at 1280 and up (the parts set it). Its column holds it whole at 1280, with its icon and gap (the footer's brand column takes 1–3 for its email).
+- **Between rules, a line sits centred:** the rows' padding is the space, never a gap added on top of it.
 
 ## Spacing
 
@@ -402,14 +395,14 @@ The design is drawn at 1920, where a column is 128.67. **Every part starts on a 
 
 ## Responsive
 
-Mobile is designed at 390, desktop from 1280; between them type, margins and section spacing scale by themselves, so never set a size per breakpoint. Write styles mobile first: tablet `@media (min-width: 48rem)`, desktop `@media (min-width: 80rem)`.
+Mobile is designed at 390, desktop from 1280; between them type, margins and section spacing scale by themselves.
 
-**Hold a layout until it no longer fits.** From 64rem two blocks side by side stay side by side, 4 and 4 of the 8 columns (By pattern says which): stacked there, a text stops at its measure and leaves a third of the screen empty. Below 64rem they stack in the order of the text: never `order`, `row-reverse` or hiding to rearrange two blocks. The one exception is a reorder a Figma Mobile frame draws (a case card's photo first, the footer's groups), set by the parts below desktop.
+**Hold a layout until it no longer fits.** From 64rem two blocks side by side stay side by side, 4 and 4 of the 8 columns (By pattern says which): stacked there, a text stops at its measure and leaves a third of the screen empty. Below 64rem they stack in the order of the text. Two reorders are drawn in Figma's Mobile frames, and set by the parts below desktop: a case card's photo first, the footer's groups.
 
 ### Rules
 
 - **Mobile follows the Figma Mobile frames** (Homepage, Portfolio, Case detail) at 390: check a page against them, a block's sizes and gaps within 2px. Where a frame draws a colour outside the palette or a margin off the grid (the nav padded 10, the footer 16), the system's value holds.
-- **A row's count divides the screen's columns,** so each item takes whole columns: on desktop (12) 2, 3, 4 or 6 a row; on tablet (8) 2 or 4, never 3 (P-PEOPLE is the exception); on mobile (4) 1 or 2. A row of 3 on desktop goes 2 a row on tablet. A count that would leave one item beside an empty half goes 1 a row, or its last item full width.
+- **A row of 3** on desktop goes 2 a row on tablet; P-PEOPLE alone goes 3 there.
 - **Tablet** (768 to 1279, 8 columns):
   - **Text keeps its measure when it stacks:** running text, a head's intro, a step's line, a hero's intro and a split head's intro stop at 65ch (Switzer's `ch` is wide: about 90 characters). On desktop the columns are the measure. The one exception is a stacked P-SPLIT's paragraph.
   - **Short items share a line.** A featured case's plain facts sit in one row under its photo (as many as fit, at least 10rem each), never a column of three beside an empty half; contact lines go 2 a row over their form.
@@ -417,9 +410,8 @@ Mobile is designed at 390, desktop from 1280; between them type, margins and sec
   - **Side by side before tall.** Two cards that would each run 360 tall across the page (the CTA cards) sit 4 and 4 instead.
   - **What a part hides on a phone stays on tablet unless the part says so:** a rule for one part's narrow layout (the audience rows' hidden label and small arrow) is scoped to that part, never to the pieces it lends (the CTA cards reuse its foot and keep their label).
   - **Rows of cards line up:** value cards share their rows (subgrid) from tablet, so the cases' rules sit level 2 a row too; the illustration 24 over its number.
-- **Targets:** every control has 24 × 24 at least. Buttons and fields have their two sizes (Actions and forms); a menu's links are 48 tall, the nav's buttons and the language 44 at every width, a listing's dropdowns 44 on a phone.
-- **In code:** `min-width: 0` on a flex child holding text and `minmax(0, 1fr)` tracks; `flex-shrink: 0` on icons; `max-width` and `min-height`, never a fixed width or height, on a box of text; a title breaks a word longer than its column (`overflow-wrap: break-word`); logical properties (`margin-inline-start`, `padding-block-end`, `text-align: start`); `width: 100%`, never `100vw`; nothing transformed or scaled past its column. Dutch and German run long: let rows wrap and each button's width come from its label.
-- **Check every page** at 320, 390, 768, 834, 900, 1024, 1280, 1440 and 1920 wide (links on one line at 1366 and 1536 too), at 200% zoom and with every text about 40% longer: no sideways scroll, nothing clipped or overlapping, no line past its measure, no orphan, no lone block.
+- **Targets:** buttons and fields have their two sizes (Actions and forms); a menu's links are 48 tall, the nav's buttons and the language 44 at every width, a listing's dropdowns 44 on a phone.
+- **Check every page** at 320, 390, 768, 834, 900, 1024, 1280, 1440 and 1920 wide (links on one line at 1366 and 1536 too). Dutch and German run long.
 
 ### By pattern
 
@@ -516,7 +508,7 @@ Flat: no shadows on a surface (the one shadow is under Home's hero intro, over t
 
 ## Motion
 
-The four tables make the design system's Motion page. The rules name their times from them: "Card" is 360ms in and 280ms out.
+The four tables make the design system's Motion page, and its “Copy for agent” buttons: an element's props, its rule (By part), its code, and what the staging site needs (`handoff/motion.md`). The rules take their times from the tables: “Card” is 360ms in and 280ms out.
 
 ### Easing
 
@@ -558,23 +550,21 @@ The four tables make the design system's Motion page. The rules name their times
 
 ### Rules
 
-- **What moves:** every link and control answers a hover, a press and its opening, each visible on its own and none the only cue (a colour, a fill or an underline stays). Only a link or a control reacts: a fact card, a value card, a photo without a link have no hover and no pointer cursor. Nothing else moves: no scroll animation (but the nav's), no entrance on load, no parallax (Hero parallax is an example, on no page yet); the contact dialog opens at once.
+- **What moves:** links and controls, on a hover, a press and their opening; motion is never the only cue (a colour, a fill or an underline stays). A fact card, a value card and a photo without a link do not react. Nothing else moves: no scroll animation but the nav's (Hero parallax is an example), no entrance on load; the contact dialog opens at once.
 - **A hover moves on, never back:** the fill of a button or a card, and a link's underline, comes in from the start and, when the pointer leaves, goes on out at the end, on the same curve. Each way runs to its end before the other starts: a pointer that turns round half way waits for the rest of it (at most the times above), and one that comes and goes faster than that adds no moves. The part's text, arrow and photo wait with it, so they always match the fill. What rests in one place goes back to it: a text that slides in, a photo that zooms, a colour.
-- **Three hover times**, each 1.4 times the one before, by the way to go: Button, for a footer link too; Card, for a card, a row or a line that crosses once and is all that moves (a nav link); Text link, for a line that leaves and comes in again (two moves), and a photo's zoom. An exit is shorter than its enter. The words' colour, a text that slides and the arrow keep the fill's time, so they read as one move.
-- **Easing:** press and opening on `--ease-out`; a fill, and all that changes with it, on `--ease-hover`; a colour on its own on `ease`; never `ease-in`.
+- **Three hover times**, each 1.4 times the one before, by the way to go: Button, for a footer link too; Card, for a card, a row or a line that crosses once and is all that moves (a nav link); Text link, for a line that leaves and comes in again (two moves), and a photo's zoom. The words' colour, a text that slides and the arrow keep the fill's time and curve, so they read as one move.
 - **In code:**
   - one rule for every fill (`foreman.css`, "the hover fill"): a new part joins its lists and sets `--fill`; `--wipe` holds the time
   - `site.js` holds a part on or off until its fill is through (`data-hold`, from the start of each way): a new part joins its list (`PARTS`), and its hover is written `:is(:hover, [data-hold='on']):where(:not([data-hold='off']))`, never `:hover` alone. Without the script the fill turns round where it is
-  - each part declares its `transition` once, with every property it animates (press included), never `transition: all`
-  - only transform, clip-path, opacity and colour: a fill moves by `clip-path`, a bar or a size change by `transform` or `scale`, never by `width`, `height` or padding
-  - states use transitions, never keyframes (they snap when the pointer leaves); a loop only while something works (an upload)
+  - a fill moves by `clip-path`, a bar or a size change by `transform` or `scale`
+  - a loop only while something works (an upload)
   - a part that turns with a popover (a chevron) takes the popover's curve and times; a part described as "like" another reuses that part's properties, times and curves exactly
-- **Hover is desktop only,** on a device that hovers: `@media (hover: hover) and (min-width: 80rem)`. Whatever hover reveals shows on focus too, and without hover on a phone.
+- **Hover is desktop only,** on a device that hovers: `@media (hover: hover) and (min-width: 80rem)`. What it reveals shows on focus too.
 - **Reduced motion** is gentler, not nothing: colours and fades stay (150ms), a fill fades in where it would cross, an underline is there at once; no slide, zoom, scale, press or loop, and the nav hides and shows at once.
 
 **By part**
 
-- **Press:** a button, a nav button, the language, the menu button, the dialog's close and the upload's bin scale to 0.96 (`:active`), at every width (a tap too); never a disabled one, a link in text, a card or a tile. A disabled button (Send while sending) runs none of its hover motion (fill, arrow, colour) and no press, and looks disabled without the cursor: a solid button shows its fill at half strength (`opacity: .5`) with its new label (Uploading…, Sending…).
+- **Press:** a button, a nav button, the language, the menu button, the dialog's close and the upload's bin scale to 0.96 (`:active`), at every width (a tap too); never a tile. A disabled button (Send while sending) runs none of its hover motion (fill, arrow, colour) and no press, and looks disabled without the cursor: a solid button shows its fill at half strength (`opacity: .5`) with its new label (Uploading…, Sending…).
 - **Button** (and the nav's buttons and the language), at Button: the fill crosses. The arrow moves on with it: it leaves to the end and the next one comes in from the start, on hover and again on leaving.
 - **Text link**, at Text link: on hover the underline leaves at the end and the next one comes in from the start, once; when the pointer leaves, the same again. At rest it runs under the text and its arrow. A case card's link does it with the card.
 - **Nav links** and the languages in their list, at Nav link, and **footer links** (its pages and legal links), at Button: a 2px underline crosses; the current page's stays drawn in the bar.
@@ -590,9 +580,9 @@ The four tables make the design system's Motion page. The rules name their times
 - **Upload:** the card rises 8 and fades in over 240ms; while it uploads the wash fills it (`clip-path`), a sheen crosses the wash and the status breathes; done, the wash fades out and the check comes in from 0.25 with a fade and a 4px blur (300ms, no bounce). The card, the check and the bin come in on `--ease-out`; no movement under reduced motion.
 - **Language list**, at List: opens from its button, 8px and a fade (down in the bar, up in the footer and the menu); its chevron turns over while it is open.
 - **Menu** (below desktop), at Menu: opens with a fade and 8px down from the bar.
-- **Hero parallax** (`.hero-parallax`; an example, not approved for a page: **Needs decision**): as the hero leaves the window, its photo follows at 70% of the page's speed (30% of its height by the time the hero is gone) and darkens to 60%, so its bright top stays readable behind the title; the title, the shade and the next section move with the page. At rest the photo is at its page's crop.
-  - tied to the scroll itself (`animation-timeline`, `linear`): no duration, it stops and turns with the page. No script; a browser without it, and reduced motion, show the photo moving with the page
-  - the photo is an `<img>` in a `<picture class="hero-img">`, the frame that cuts it
+- **Hero parallax** (`.hero-parallax`; an example, not approved for a page: **Needs decision**): as the hero leaves the window, its photo follows slower than the page and darkens (On scroll), so its bright top stays readable behind the title; the title, the shade and the next section move with the page. At rest the photo is at its page's crop.
+  - tied to the scroll itself (`animation-timeline`): no duration, it stops and turns with the page. No script; a browser without it, and reduced motion, show the photo moving with the page
+  - `.hero-img` is the frame that cuts it, a `<picture>` around its `<img>` (or a `<div>` that holds a video too)
 - **Nav:** scrolling down, it slides up out of view in 250ms on `--ease-out`; scrolling up, it slides back; past the hero its fill turns solid in 150ms (P-NAV).
 
 ## Components
@@ -603,7 +593,7 @@ Every pattern comes from an approved page and looks the same on every page: reus
 
 - **P-NAV.** Sticky, 84 tall, `--bg-brand` at 80% over the hero and solid once the page scrolls past it (below desktop, solid always). It hides on the way down and slides back on the way up (Motion); it stays while the page is at the top, a menu or the language list is open, or focus is in it. On it: the logo, five links (the current one underlined, 2px white), the language (a dropdown: Language), Contact (outline on red) and Investor login (white). Below desktop a menu button opens a `--bg-brand` panel: the bar with a close button, the links as 48 tall rows with a 20% `--bd-white` rule between them, Contact and Investor login full width, the language at the foot.
   `<header class="nav"><div class="site-container nav-inner">`: `<img class="nav-logo">`, `<nav class="nav-links text-label">` of `<a class="nav-link">` (`aria-current="page"` on the current one), `<div class="nav-util text-label">` with the language, `<a class="nav-btn nav-btn-line">Contact</a>`, `<a class="nav-btn nav-btn-white">Investor login</a>` and `<button class="nav-menu-btn" popovertarget="site-menu" aria-label="Open the menu">`. After the bar, `<div class="nav-menu" id="site-menu" popover>`: `.nav-menu-bar` (the logo, a `.nav-menu-btn` with `popovertargetaction="hide"`), `<nav class="nav-menu-links text-label">` of `<a>`, `<div class="nav-menu-actions text-label">` (the two `.nav-btn`), the language. The site script sets `data-solid` (past the hero) and `data-hidden` (scrolling down) on the `.nav`.
-- **Site script.** `src/scripts/site.js`, on every page (`src/layouts/Page.astro`): the nav's scroll states (P-NAV), the contact dialog, the language lists, the hovers that move on (Motion) and the upload's states. The pointer press (States: a control clicked shows no ring) is in `src/layouts/Base.astro`.
+- **Site script.** `src/scripts/site.js`, on every page (`src/layouts/Page.astro`): the nav's scroll states (P-NAV), the contact dialog, the language lists, the hovers that move on (Motion) and the upload's states. The pointer press is in `src/layouts/Base.astro` (Focus).
 - **Contact dialog.** Every element with `data-open-contact` (the nav's and the menu's Contact, "Start a conversation") opens it: a `<dialog>` at most 1216 wide on `--bg-default`, black at 60% behind it, padded 80 60 60 on desktop, a 44 close button in its corner, holding P-CONTACT's block. Escape or a click outside closes it.
   `<dialog class="contact-dialog" id="contact">` (`src/components/ContactDialog.astro`).
 - **Language.** EN and a chevron, a button opening the other languages (NL, DE, DA) in a list that hangs from it: red with white `label` links (underlined on hover), under the button in the bar, over it in the footer and the menu; in the menu, which is red, the list is white with red links. Each copy has its own id. A click outside or Escape closes it (the site script sets `aria-expanded` and `hidden`).
@@ -677,7 +667,7 @@ Every pattern comes from an approved page and looks the same on every page: reus
 - **Button:** one component, `.btn`, a style and a size; the `label` role. A new look is a style or a size here, never a new component or a height set by its place (`.form .btn`).
   - Styles: **primary** (`.btn-primary`: `--bg-brand`, `--txt-white`, the arrow 8 after the label) for a section's or a form's call to action; **outline** (`.btn-outline`: `--txt-brand` with a `--bd-brand` edge and no fill, the page shows through, a `<button>` too: never the browser's grey; no arrow) for a secondary action (Show more).
   - Sizes, for either style: **base** (no class) 48 tall from 1280, shrinking to 44 at 390; **large** (`.btn-lg`) 64 from 1280, shrinking to 56 at 390, for the large form's Submit. A field has the same two heights (`.input`, `.input-lg`). No small size.
-    `<a class="btn btn-primary text-label" href="…">Label<span class="arrow" aria-hidden="true"><span>` + the arrow twice + `</span></span></a>` (a `<button>` for Send), `<button class="btn btn-outline text-label">`. The arrow: `<svg class="icon" viewBox="0 0 16 16" fill="none"><path d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333" stroke="currentColor" stroke-width="1.5"/></svg>`.
+    `<a class="btn btn-primary text-label" href="…">Label<span class="arrow" aria-hidden="true"><span>` + the arrow three times (one at rest, one for each way of the hover) + `</span></span></a>` (a `<button>` for Send), `<button class="btn btn-outline text-label">`. The arrow: `<svg class="icon" viewBox="0 0 16 16" fill="none"><path d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333" stroke="currentColor" stroke-width="1.5"/></svg>`.
 - **Text link:** `label` in `--txt-brand` and an arrow, with a 2px `--bd-brand` underline under both (the text and the arrow, never the text alone), 4 under them. Without its arrow where several sit in a row (a person's Email and LinkedIn, 16 apart) or below desktop in a card. For a name or place inside content (a case, a company); an action that leads on is a button. `<a class="link text-label" href="…">Xomnia ` + the arrow `</a>`.
 - **Interface icons** (the arrow, the chevrons, menu, close, the external link) are lines of one weight: 1.5 on screen at every size they are drawn (16 in a button or a link, 24 on a tile, 13 on a phone's audience row), round ends and joins. The parts set it (`vector-effect: non-scaling-stroke`): never a weight other than 1.5 in an icon's markup, never an icon scaled up to look bolder. A filled glyph (the footer's phone, email, LinkedIn) is no line icon.
 - **Eyebrow:** black (`--txt-strong`), plain and always `label` size, on every page and in every part (a featured case's, a value card's "Featured case" line); a link is red with its underline and arrow, so an eyebrow never looks clickable.
@@ -690,8 +680,8 @@ Every pattern comes from an approved page and looks the same on every page: reus
   `<div class="field ct-wide upload" data-upload>`: the `<label>`, `<div class="up-zone">` (`<input class="up-input" type="file">`, `<span class="up-plus">`, `<span class="up-text">`), `<div class="up-card" hidden>` (`.up-fill`, `.up-doc`, `.up-meta`, `.up-remove`), `<p class="text-sm field-error up-error" hidden>`.
 - **Field and button on one line** (a search, a sign-up): one height, so both in one size (never a base button beside a large field); 8 apart, the field taking the room left.
   `<div class="inline">` of the `.input` (or the `.select`) and the `.btn`; its label above, as for any field.
-- **Field:** `.input`, the base size (**large**, `.input-lg`: Large form), `--bg-white` in both, a 1px `--bd-strong` edge, `--bd-brand` on focus (and the focus ring from the keyboard, none on a click), its text at least 16px. The `sm` Medium label sits 8 above, joined by `for`; never a placeholder as a label. A required field has `required` and a `--txt-brand` \*; personal fields take `autocomplete` (`name`, `email`, `tel`, `organization`). An error: the edge `--bd-brand` and, 8 under the field, an `sm` `--txt-brand` message saying what to enter (`<p class="text-sm field-error" id="…">`, joined by `aria-describedby`), styled with `:user-invalid`, never `:invalid`.
-- **States:** every control has a hover, a press and a keyboard focus, each visible on its own. Focus is `:focus-visible`, a 2px outline 3px off the control, in the line colour of the surface it is drawn on, not the section around it: `--bd-brand` on light (the white language list inside the red menu too), `--bd-white` on red or a photo (the parts set it); inset inside a popover; never `:focus` for a ring, never `outline: none` without it. The ring shows from the keyboard only (Tab, Escape, arrows): a control clicked or tapped has none, a field and a dropdown (`select`) included. Browsers count a click into a field or a select as `:focus-visible`, so the site script marks a pointer press (`data-pointer` on `<html>`, cleared by a key that moves focus, not by typing) and the parts drop the ring then; a field clicked shows its focus by its `--bd-brand` edge alone. A button keeps a transparent border, so its edge shows in a high contrast mode, and its hover fill covers that border (`inset: -1px`), so no ring of the resting colour stays around it.
+- **Field:** `.input`, the base size (**large**, `.input-lg`: Large form), `--bg-white` in both, a 1px `--bd-strong` edge, `--bd-brand` on focus (and the focus ring from the keyboard, none on a click). The `sm` Medium label sits 8 above. A required field has `required` and a `--txt-brand` \*; personal fields take `autocomplete` (`name`, `email`, `tel`, `organization`). An error: the edge `--bd-brand` and, 8 under the field, an `sm` `--txt-brand` message saying what to enter (`<p class="text-sm field-error" id="…">`, joined by `aria-describedby`).
+- **Focus:** a 2px outline 3px off the control, in the line colour of the surface it is drawn on, not the section around it: `--bd-brand` on light (the white language list inside the red menu too), `--bd-white` on red or a photo (the parts set it); inset inside a popover. It shows from the keyboard only: `src/layouts/Base.astro` marks a pointer press (`data-pointer`), and the parts drop the ring then. A button keeps a transparent border, so its edge shows in a high contrast mode, and its hover fill covers that border (`inset: -1px`), so no ring of the resting colour stays around it.
 
 ## From a wireframe to a page
 
@@ -724,7 +714,6 @@ Pick each block's pattern by what its content is, never by how the wireframe dra
 - **Text alone gets a photo:** a text section without an image becomes a P-SPLIT with a placeholder.
 - **No text-heavy page:** at least every second section has a photo or a visual block (cards with photos, P-NUMBERS, fact cards, P-VALUE-CARDS); a block of many short texts (label and value pairs, parallel points) is a set of cards with an icon each, never rows of bare text; no more than three paragraphs without one beside or under them.
 - **Read a text-only section for a visual:** a photo of its subject, a content icon per parallel item, or a figure as P-NUMBERS; only what the text says, never decoration.
-- **Add nothing else:** no extra sections, buttons, dividers or decoration. Photos, placeholders and content icons are the only additions.
 
 **The approved pages**, section by section (a new listing or detail page follows the same order):
 
@@ -745,13 +734,10 @@ Pick each block's pattern by what its content is, never by how the wireframe dra
 **Forms**
 
 - **F-1** Fields are checked when the form is sent; a field in error is checked again as you type (its look: Field).
-- **F-2** Send stays in place and is disabled while sending.
-
-**Writing:** buttons start with a verb or name their destination ("See our investment criteria", "Send"); links name where they go, never "Click here".
 
 ## Known gaps
 
-If a page needs one of these, stop and ask; never fill a gap with a guess.
+If a page needs one of these, stop and ask.
 
 - Pages with no pattern yet: a news listing, an article, a contact page with offices or a map, the investor login, legal pages, the not-found page.
 - Navigation beyond the bar and its menu: back links, breadcrumbs, filters saved in the address.
@@ -761,11 +747,11 @@ If a page needs one of these, stop and ask; never fill a gap with a guess.
 
 ## Do's and Don'ts
 
-The last check, for every block; the full rule is in the section named.
+The last check, for every block; the full rule is in the section named, or in `AGENTS.md`.
 
 - Do read the page against the wireframe line by line: its text word for word, its sections in their order, nothing added (From a wireframe to a page).
 - Do give every block a pattern, every colour a token, every text a role, every gap a spacing token or step.
-- Do put every part on whole columns, a row's count dividing them, no line past its measure (Layout, Responsive, Typography).
+- Do put every part on whole columns, a row's count dividing them, no line past its measure (Typography).
 - Do keep every link, button and contact line on one line from desktop (Layout).
 - Do alternate page and band, with one `--section-gap` between two page sections (Layout, SP-2).
 - Do give every control a focus ring from the keyboard and a 24px target, every field a label above it, and a field and a button on one line one height (Actions and forms).
@@ -780,7 +766,7 @@ The last check, for every block; the full rule is in the section named.
 Choices a rule did not settle, newest first: date · not X, use Y · why · who. An agent follows them like a pattern's own rule.
 
 - **24 Dec 2026 · footer links at a button's time, not on staging yet** (Ludens): not a nav link's 360 (280 out), use 260 (200 out). Why: the links are stacked 10 apart, so a pointer going down the list lights them all, and at 360 they lagged behind it. The nav keeps 360.
-- **24 Dec 2026 · a hero's parallax is an example, not on staging** (Ludens): not on every page's hero, use one example on the design system's Motion page, with a photo from staging (Investment criteria's Munttoren). It lives in `src/pages/examples/`, which UI debug and the design system's parts leave out.
+- **24 Dec 2026 · a hero's parallax is an example, not on staging** (Ludens): not on every page's hero, use one example on the design system's Motion page, with a photo from staging (Investment criteria's Munttoren). UI debug and the design system's parts leave it out.
 - **24 Dec 2026 · a colour points at a step, not on staging yet** (Ludens): not a token with a hex of its own (`--txt-muted: #717178`), use a step of the ramp (neutral 500, #717179); not brand 50 at #F8EEEE, use Figma's #FDF4F3; not the brand red at #8D1B1D, as Figma's Text, BG and Border Brand have it, use brand 700, #8D191D. Why: Figma's Colors page has the two full ramps, and the CSS had only six of the brand's steps.
 - **24 Dec 2026 · links move on too, and reduced motion keeps its fades, not on staging yet** (motion review): not an underline redrawn in a loop while a text link is hovered (keyframes: it snapped when the pointer left), nor one that runs back (nav, footer), use the hover rule of the buttons. Not a language list that pops open, use its 8px and fade, lost when it became a dropdown. Not every transition off under `prefers-reduced-motion`, use fades.
 - **24 Dec 2026 · a hover moves on, not on staging yet** (Ludens), on buttons, the nav's buttons, the language, the audience and CTA cards, tiles, person cards and download rows:
@@ -792,7 +778,7 @@ Choices a rule did not settle, newest first: date · not X, use Y · why · who.
 - **24 Dec 2026 · sizes are variants, not on staging yet** (Ludens): not a button or a field with its own height set by where it sits (`.ct-submit .btn`, `.ct-form .input`), use one component in two sizes, base and large (the Submit too: 56 at 390, not its 44). No small size at any width: Show more, 40 in Figma, is the base. Not a base field on `--bg-default` beside a large one on white, use `--bg-white` for both. The red button is called primary, not solid (`.btn-primary`). Why: the design system showed them as different components, or missed them. The nav's two buttons (`.nav-btn`, 44) stay apart, a piece of P-NAV.
 - **22 Dec 2026 · the demo matches the staging site** (Ludens): not a grey wireframe of the first Figma round, use staging's own markup, CSS, colours, icons and motion. Photos, the hero's video, logos and the LinkedIn feed stay placeholders for now. The tablet layouts below are on staging (its `site.css`, section 9); where one names an older class or count, staging holds.
 - **22 Dec 2026 · P-PEOPLE on a wide phone (391 to 767), not on staging yet:** not the photo 148 wide at every phone width, use a photo that grows with the page, then cards or half the columns from 480 (Responsive). Why: at 720 the row's right half was empty. Ludens asked for the photo to scale; the 2 a row is derived from the tablet layout.
-- **21 Dec 2026 · tablet layouts decided in review** (Ludens; waiting for foreman-ds). What to use is each pattern's Tablet line in Responsive; here is what it replaced, and why:
+- **21 Dec 2026 · tablet layouts decided in review** (Ludens; on staging). What to use is each pattern's Tablet line in Responsive; here is what it replaced, and why:
   - **Running text and intros:** not 58ch (70 characters). Stacked across 8 columns, it left a third of the row empty. 65ch is a Foreman exception to the 70–75 of AGENTS.md.
   - **P-SPLIT, stacked** (below 64rem):
     - not its paragraph at 65ch: the designer wants the text as wide as the photo over it (about 105 characters a line at 834, 125 at 1023). Past AGENTS.md's measure and Foreman's own 90, for this paragraph only
@@ -815,4 +801,4 @@ Choices a rule did not settle, newest first: date · not X, use Y · why · who.
 
 ## Code
 
-The CSS is the staging site's: `src/styles/foreman.css` (its `base.css`: the colour, type, grid and spacing tokens, and the parts as classes), then `src/styles/site.css` (its `site.css`, without the font files). `src/styles/patterns.css` holds the layouts decided in this project that staging does not have yet, in the `patterns` layer over them. `src/styles/placeholders.css` draws what has no file yet: photos, logos, the LinkedIn feed.
+The stylesheets, in this order, all in `src/styles/`: `foreman.css` (staging's `base.css`: the tokens, and the parts as classes), `site.css` (staging's own), `patterns.css` (the layouts staging does not have yet) and `placeholders.css` (what has no file yet). Every other file: `AGENTS.md` in this folder.
