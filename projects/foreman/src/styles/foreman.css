@@ -81,6 +81,8 @@
 	--font-sans: 'Switzer', ui-sans-serif, system-ui, sans-serif;
 	/* a hover that crosses a part: it answers at once and lands softly */
 	--ease-hover: cubic-bezier(0.215, 0.61, 0.355, 1);
+	/* a press, an opening: a strong ease-out */
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* base text: p, li, td… inherit it */
@@ -877,30 +879,29 @@ a:has(> .photo) > .photo {
 	-webkit-tap-highlight-color: transparent;
 }
 /* the hover fill of every button and card, a button's arrow and a link's underline: they come in from the start and, when the pointer leaves, go
-   on out at the end; they never run back. Four numbers drive them, each moved by a transition, so a change half way goes on
+   on out at the end; they never run back. Three numbers drive them, each moved by a transition, so a change half way goes on
    from where it is:
    --in     the front edge: 0 to 1 on hover; home again, unseen, once the back edge has passed (the delay)
-   --gone   the back edge: 0 to 1 when the pointer leaves
-   --undo   the back edge again, for a pointer that returns before it is through: that one closes, it does not jump.
-            --held lets it count only then
+   --out    1 to 0 on hover, in step with --in, and back to 1 when the pointer leaves
+   --lap    1 once the way in is over, until the way out is
+   --tail   the back edge, from the first two: they add up to 1 on the way in, so it stays at 0; when the pointer leaves --in waits
+            and it grows up to it. A pointer that returns closes it from where it is
+   --turn   for what leaves and comes in again (the arrow, a text link's line): 1 after the way in, 2 after the way out, and
+            0, 1 and 2 look the same. A pointer that leaves before the first is over only lets it finish
    A part sets --fill (its colour). --wipe is the time, for the fill and for all that changes with it (the words' colour, a
-   text that slides): shorter on the way out, and longer on a card, which is wider */
+   text that slides): shorter on the way out. Three steps, each 1.4 times the one before, by how far it goes: a button; a card,
+   or a line that crosses once and is all that moves; a line that leaves and comes in again (two moves), with a photo's zoom */
 @property --in {
 	syntax: '<number>';
 	inherits: false;
 	initial-value: 0;
 }
-@property --gone {
+@property --out {
 	syntax: '<number>';
 	inherits: false;
 	initial-value: 1;
 }
-@property --undo {
-	syntax: '<number>';
-	inherits: false;
-	initial-value: 1;
-}
-@property --held {
+@property --lap {
 	syntax: '<number>';
 	inherits: false;
 	initial-value: 0;
@@ -918,37 +919,42 @@ a:has(> .photo) > .photo {
 .ft-list a,
 .lang-list a {
 	--in: 0;
-	--gone: 1;
-	--undo: 1;
-	--held: 0;
-	--back: max(var(--gone), var(--undo) * var(--held));
-	transition-property: --in, --gone, --undo, --held;
-	transition-duration: 0ms, var(--wipe), var(--wipe), 0ms;
-	transition-delay: var(--wipe), 0ms, 0ms, var(--wipe);
+	--out: 1;
+	--lap: 0;
+	--tail: max(0, var(--in) + var(--out) - 1);
+	--turn: calc(var(--in) + var(--tail) / max(var(--in), 0.001) * (1 + var(--lap) - var(--in)));
+	transition-property: --in, --out, --lap;
+	transition-duration: 0ms, var(--wipe), 0ms;
+	transition-delay: var(--wipe), 0ms, var(--wipe);
 	transition-timing-function: var(--ease-hover);
 }
 .btn,
 .nav-btn,
-.lang,
-.nav-link,
-.ft-list a,
-.lang-list a {
+.lang {
 	--wipe: 200ms;
 }
 .audience,
 .tile,
 .tm-card,
 .doc,
-.link {
+.nav-link,
+.ft-list a,
+.lang-list a {
 	--wipe: 280ms;
 }
+.link {
+	--wipe: 380ms;
+}
 @media (hover: hover) and (min-width: 80rem) {
-	:is(.btn, .nav-btn, .lang, .nav-link, .ft-list a, .lang-list a):hover {
+	:is(.btn, .nav-btn, .lang):hover {
 		--wipe: 260ms;
 	}
-	:is(.audience, .tile, .tm-card, .doc, .link):hover,
-	.case-card:hover .link {
+	:is(.audience, .tile, .tm-card, .doc, .nav-link, .ft-list a, .lang-list a):hover {
 		--wipe: 360ms;
+	}
+	.link:hover,
+	.case-card:hover .link {
+		--wipe: 500ms;
 	}
 	.btn:not(:disabled):hover::before,
 	.btn:not(:disabled):hover .arrow span,
@@ -964,11 +970,10 @@ a:has(> .photo) > .photo {
 	.ft-list a:hover,
 	.lang-list a:hover {
 		--in: 1;
-		--gone: 0;
-		--undo: 0;
-		--held: 1;
-		transition-duration: var(--wipe), 0ms, var(--wipe), 0ms;
-		transition-delay: 0ms, 0ms, 0ms, var(--wipe);
+		--out: 0;
+		--lap: 1;
+		transition-duration: var(--wipe), var(--wipe), 0ms;
+		transition-delay: 0ms, 0ms, var(--wipe);
 	}
 }
 .btn::before,
@@ -982,7 +987,7 @@ a:has(> .photo) > .photo {
 	/* an edge not on its way sits 1px outside: a clip on a half pixel would let the resting colour through */
 	clip-path: inset(
 		-1px calc((1 - var(--in)) * 100% - var(--in) * 1px) -1px
-			calc(var(--back) * var(--in) * 100% - (1 - var(--back)) * 1px)
+			calc(var(--tail) * (100% + 1px) - max(0, 1 - var(--tail) * 50) * 1px)
 	);
 }
 /* a button's: behind its words, over its border too (no ring of the resting colour around it) */
@@ -1012,7 +1017,7 @@ a:has(> .photo) > .photo {
 	cursor: pointer; /* a <button> drops the browser's grey: an outline button looks the same as a link or a button */
 	transition:
 		color var(--wipe) var(--ease-hover),
-		scale 150ms cubic-bezier(0.23, 1, 0.32, 1);
+		scale 150ms var(--ease-out);
 }
 .btn-primary {
 	--fill: var(--bg-brand-hover);
@@ -1046,7 +1051,7 @@ a:has(> .photo) > .photo {
 	display: flex;
 	gap: 16px;
 	width: 80px;
-	transform: translateX(calc((1 - var(--back)) * (var(--in) * 32px - 64px)));
+	transform: translateX(calc(var(--turn) * 32px - 64px));
 }
 .btn .arrow svg {
 	flex-shrink: 0;
@@ -1054,7 +1059,7 @@ a:has(> .photo) > .photo {
 /* a text link: a 2px underline under its text and its arrow. It moves on like a button's arrow: on hover it leaves at the end and
    the next one comes in from the start, and again when the pointer leaves. Three lines, half a line apart; --x is their way */
 .link {
-	--x: calc((var(--in) + var(--back) * (2 - var(--in))) * 150%);
+	--x: calc(var(--turn) * 150%);
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
@@ -1083,7 +1088,7 @@ a:has(> .photo) > .photo {
 	color: var(--txt-white);
 	background-color: rgb(141 25 29 / 0.8);
 	transition:
-		translate 250ms cubic-bezier(0.22, 1, 0.36, 1),
+		translate 250ms var(--ease-out),
 		background-color 150ms ease;
 }
 .nav[data-solid] {
@@ -1117,7 +1122,7 @@ a:has(> .photo) > .photo {
 .lang-list a {
 	background-image: linear-gradient(
 		90deg,
-		transparent calc(var(--back) * var(--in) * 100%),
+		transparent calc(var(--tail) * 100%),
 		currentColor 0 calc(var(--in) * 100%),
 		transparent 0
 	);
@@ -1127,9 +1132,7 @@ a:has(> .photo) > .photo {
 }
 .nav-link:is([aria-current='page'], .is-section) {
 	--in: 1;
-	--gone: 0;
-	--undo: 0;
-	--held: 1;
+	--out: 0;
 }
 .nav-util {
 	display: flex;
@@ -1143,7 +1146,7 @@ a:has(> .photo) > .photo {
 	padding: 12px 16px;
 	transition:
 		color var(--wipe) var(--ease-hover),
-		scale 150ms cubic-bezier(0.23, 1, 0.32, 1);
+		scale 150ms var(--ease-out);
 }
 .nav-btn-line {
 	--fill: var(--bg-default);
@@ -1171,11 +1174,11 @@ a:has(> .photo) > .photo {
 	cursor: pointer;
 	transition:
 		color var(--wipe) var(--ease-hover),
-		scale 150ms cubic-bezier(0.23, 1, 0.32, 1);
+		scale 150ms var(--ease-out);
 	-webkit-tap-highlight-color: transparent;
 }
 .lang .icon {
-	transition: transform 100ms cubic-bezier(0.23, 1, 0.32, 1);
+	transition: transform 100ms var(--ease-out);
 }
 .lang:has(+ :popover-open) .icon {
 	transform: rotate(180deg);
@@ -1189,8 +1192,8 @@ a:has(> .photo) > .photo {
 	color: var(--txt-white);
 	background-color: var(--bg-brand);
 	transition:
-		opacity 150ms cubic-bezier(0.23, 1, 0.32, 1),
-		translate 150ms cubic-bezier(0.23, 1, 0.32, 1),
+		opacity 150ms var(--ease-out),
+		translate 150ms var(--ease-out),
 		overlay 150ms allow-discrete,
 		display 150ms allow-discrete;
 }
@@ -1626,6 +1629,8 @@ a:has(> .photo) > .photo {
 	height: 48px;
 	border: 1px solid var(--bd-white);
 	border-radius: 50%;
+	/* its own colour, not the card's: on the way out that is still red, on the red circle */
+	color: var(--txt-white);
 	transition:
 		scale var(--wipe) var(--ease-hover),
 		background-color var(--wipe) var(--ease-hover),
@@ -1642,7 +1647,6 @@ a:has(> .photo) > .photo {
 	.audience:hover .audience-arrow {
 		scale: 1.0833;
 		border-color: var(--bd-brand);
-		color: var(--txt-white);
 		background-color: var(--bg-brand);
 	}
 }
@@ -2428,7 +2432,7 @@ a:has(> .photo) > .photo {
 /* press: a pressable part scales to 0.96 in 150ms (a strong ease-out), at every width (a tap too), never when disabled. Not a
    link in text, a card or a tile (their hover is their feedback) */
 .nav-menu-btn {
-	transition: scale 150ms cubic-bezier(0.23, 1, 0.32, 1);
+	transition: scale 150ms var(--ease-out);
 }
 :is(.btn, .nav-btn, .nav-menu-btn, .lang, .dialog-close, .up-remove):not(:disabled):active {
 	scale: 0.96;
@@ -2486,8 +2490,8 @@ a:has(> .photo) > .photo {
 @media (max-width: 79.99rem) {
 	.nav-menu:popover-open {
 		transition:
-			opacity 250ms cubic-bezier(0.23, 1, 0.32, 1),
-			translate 250ms cubic-bezier(0.23, 1, 0.32, 1);
+			opacity 250ms var(--ease-out),
+			translate 250ms var(--ease-out);
 	}
 	@starting-style {
 		.nav-menu:popover-open {
@@ -2646,7 +2650,7 @@ a:has(> .photo) > .photo {
 	.tm-bar,
 	.doc::before {
 		clip-path: none;
-		opacity: calc(var(--in) * (1 - var(--back)));
+		opacity: var(--in);
 	}
 	:is(.tile, .tm-card, .case-card, a:has(> .photo)):hover .photo,
 	.tile:hover :is(.tile-text, .tile-body > .icon),

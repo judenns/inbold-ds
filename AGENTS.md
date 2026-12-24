@@ -367,7 +367,7 @@ Repair in this order, stop at the first step that works:
 
 - MUST: Durations:
   - press: 100–160ms
-  - hover, colour: 150ms; a fill that crosses its part 260ms (a button) or 360ms (a card), out in 200 or 280
+  - hover, colour: 150ms; a fill that crosses its part 260ms (a button) or 360ms (a card), out in 200 or 280; an underline that crosses once as a card, one that leaves and comes in again 500ms, out in 380 (a photo's zoom too)
   - tooltip: 125–200ms
   - dropdown: 150–250ms
   - menu, modal, drawer: 200–500ms

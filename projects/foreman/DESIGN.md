@@ -439,15 +439,51 @@ Square corners, except Home's audience cards (radius 8, black at 40% with a 3px 
 
 ## Motion
 
-- **How it moves:** every control answers a hover, a press and its opening, each visible on its own and none the only cue (a colour, a fill or an underline stays). Controls move in 100 to 360ms (a photo's zoom 500ms); press and opening on `cubic-bezier(0.23, 1, 0.32, 1)` (a strong ease-out: it answers at once), a fill on `--ease-hover` (`cubic-bezier(0.215, 0.61, 0.355, 1)`: it answers at once and lands softly) and all that changes with it on the fill's timing, a colour on its own on `ease`; never `ease-in`. Transition only the properties that change (`transition: all` never), on transform, clip-path, opacity and colour; states use transitions, never keyframes (they snap when the pointer leaves); a loop only while something works (an upload). An exit is shorter than its enter. A fill, a bar or a size change moves by `transform` or `scale` (a fill by `clip-path`), never by `width`, `height` or padding. A part that turns with a popover (a chevron) takes the popover's curve and durations; a part described as "like" another reuses that part's properties, durations and curves exactly. Each part declares its `transition` once, with every property it animates (press included). Every link and control answers a hover (the footer's contact lines: the icon's circle `--bg-brand-hover`; a website in a value: its underline 2px; a pair's link: underlined; a photo that is a link alone: zooms like a card's). Only a link or a control reacts: a fact card, a value card, a photo without a link have no hover and no pointer cursor.
-- **A hover moves on, never back:** the fill of a button or a card, and a link's underline, comes in from the start and, when the pointer leaves, goes on out at the end, on the same curve. Two times only, by the way to go: a button or a nav link 260ms in and 200ms out, a card, a row or a text link 360ms in and 280ms out; the words' colour, a text that slides and the arrow keep the fill's time, so they read as one move. A pointer that leaves half way takes out what is there, the same way; one that returns before the fill is out closes it from where it is, with no jump. One rule for all (`foreman.css`, "the hover fill"): a new part joins its lists and sets `--fill`; `--wipe` holds the time. What rests in one place goes back to it: a text that slides in, a photo that zooms, a colour.
+The three tables make the design system's Motion page; the rules under them say what each part does.
+
+### Easing
+
+| Token          | Curve                                 | Use                 |
+| -------------- | ------------------------------------- | ------------------- |
+| `--ease-hover` | `cubic-bezier(0.215, 0.61, 0.355, 1)` | Hover               |
+| `--ease-out`   | `cubic-bezier(0.23, 1, 0.32, 1)`      | Press, opening      |
+| `ease`         | `cubic-bezier(0.25, 0.1, 0.25, 1)`    | A colour on its own |
+
+### Duration
+
+| Name      | In    | Out     | Easing         |
+| --------- | ----- | ------- | -------------- |
+| Press     | 150ms | 150ms   | `--ease-out`   |
+| Colour    | 150ms | 150ms   | `ease`         |
+| Button    | 260ms | 200ms   | `--ease-hover` |
+| Card      | 360ms | 280ms   | `--ease-hover` |
+| Nav link  | 360ms | 280ms   | `--ease-hover` |
+| Text link | 500ms | 380ms   | `--ease-hover` |
+| Photo     | 500ms | 380ms   | `--ease-hover` |
+| List      | 150ms | 100ms   | `--ease-out`   |
+| Menu      | 250ms | at once | `--ease-out`   |
+
+### Examples
+
+| Element           | Selector         | Page            | Background      | Duration      |
+| ----------------- | ---------------- | --------------- | --------------- | ------------- |
+| Primary button    | `.btn-primary`   | `/`             |                 | Button, Press |
+| Outline button    | `.btn-outline`   | `/portfolio`    |                 | Button, Press |
+| Text link         | `.link`          | `/`             |                 | Text link     |
+| Hero card         | `.audience`      | `/`             | `--neutral-900` | Card          |
+| Our approach card | `.audience.path` | `/our-approach` | `--neutral-900` | Card          |
+
+### Rules
+
+- **How it moves:** every control answers a hover, a press and its opening, each visible on its own and none the only cue (a colour, a fill or an underline stays). Controls move in 100 to 360ms (a text link and a photo's zoom 500ms); press and opening on `--ease-out`, a fill on `--ease-hover` and all that changes with it on the fill's timing, a colour on its own on `ease`; never `ease-in`. Transition only the properties that change (`transition: all` never), on transform, clip-path, opacity and colour; states use transitions, never keyframes (they snap when the pointer leaves); a loop only while something works (an upload). An exit is shorter than its enter. A fill, a bar or a size change moves by `transform` or `scale` (a fill by `clip-path`), never by `width`, `height` or padding. A part that turns with a popover (a chevron) takes the popover's curve and durations; a part described as "like" another reuses that part's properties, durations and curves exactly. Each part declares its `transition` once, with every property it animates (press included). Every link and control answers a hover (the footer's contact lines: the icon's circle `--bg-brand-hover`; a website in a value: its underline 2px; a pair's link: underlined; a photo that is a link alone: zooms like a card's). Only a link or a control reacts: a fact card, a value card, a photo without a link have no hover and no pointer cursor.
+- **A hover moves on, never back:** the fill of a button or a card, and a link's underline, comes in from the start and, when the pointer leaves, goes on out at the end, on the same curve. Three times only, each 1.4 times the one before, by the way to go: a button 260ms in and 200ms out; a card, a row, or a line that crosses once and is all that moves (a nav link) 360ms in and 280ms out; a line that leaves and comes in again (a text link: two moves) 500ms in and 380ms out, a photo's zoom too; the words' colour, a text that slides and the arrow keep the fill's time, so they read as one move. A pointer that leaves half way takes out what is there, the same way; one that returns before the fill is out closes it from where it is, with no jump. One rule for all (`foreman.css`, "the hover fill"): a new part joins its lists and sets `--fill`; `--wipe` holds the time. What rests in one place goes back to it: a text that slides in, a photo that zooms, a colour.
 - **Button** (and the nav's buttons and the language): the fill crosses, 260ms in and 200ms out. The arrow moves on with it: it leaves to the end and the next one comes in from the start, on hover and again on leaving.
 - **Press:** a button, a nav button, the language and the menu button scale to 0.96 in 150ms on press (`:active`), the dialog's close and the upload's bin too, at every width (a tap too); never a disabled one, a link in text, a card or a tile. A disabled button (Send while sending) runs none of its hover motion (fill, arrow, colour) and no press, and looks disabled without the cursor: a solid button shows its fill at half strength (`opacity: .5`) with its new label (Uploading…, Sending…).
 - **Field and dropdown:** hovered or focused, the edge turns `--bd-brand` in 150ms (`ease`); the file field's button fills `--bg-brand` from the start with white text on hover, and out at the end, like the outline button (`background-size` and `background-position`, the button's times: it has no `::before`).
 - **Language list:** opens from its button, 8px and a fade in 150ms (down in the bar, up in the footer and the menu), closes in 100ms; its chevron turns over while it is open.
 - **Menu** (below desktop): opens with a fade and 8px down from the bar in 250ms; it closes at once.
-- **Text link:** on hover the underline leaves at the end and the next one comes in from the start, 360ms, once; when the pointer leaves, the same again, 280ms. At rest it runs under the text and its arrow. A case card's link does it with the card.
-- **Nav and footer links** (the bar's pages; the footer's pages and legal links) and the languages in their list: a 2px underline comes in from the start on hover, 260ms, and goes on out at the end, 200ms; the current page's stays drawn.
+- **Text link:** on hover the underline leaves at the end and the next one comes in from the start, 500ms, once; when the pointer leaves, the same again, 380ms. A pointer that leaves before the first is over only lets it finish. At rest it runs under the text and its arrow. A case card's link does it with the card.
+- **Nav and footer links** (the bar's pages; the footer's pages and legal links) and the languages in their list: a 2px underline comes in from the start on hover, 360ms, and goes on out at the end, 280ms; the current page's stays drawn.
 - **Linked photo** (a card's, a tile's): zooms to 1.05 in 500ms and back in 380ms on `--ease-hover`: slower than the fill, it is the background of the move.
 - **Tile:** a red bar grows from the start under the text, 360ms in and 280ms out; the text and the arrow turn white, the text slides 12 in and the arrow 16; the photo zooms to 1.075, a linked photo's times.
 - **Audience card:** white (`--bg-default`) fills from the start, 360ms in and 280ms out; the text turns `--txt-brand`, the arrow's circle fills red and grows by a twelfth.
@@ -455,9 +491,9 @@ Square corners, except Home's audience cards (radius 8, black at 40% with a 3px 
 - **Download row:** `--bg-default` grows from the start behind the row, 360ms in and 280ms out, 16 past the list on each side.
 - **Contact line:** its circle fills `--bg-brand` and the glyph turns white in 150ms (`ease`); the value is underlined (1px).
 - **Person card:** a red bar grows from the start under the text, 360ms in and 280ms out, the text turns white and slides 8 in; the photo zooms as a linked photo.
-- **Upload:** the card rises 8px and fades in over 240ms; while it uploads the wash fills it (`clip-path`), a sheen crosses the wash and the status breathes; done, the wash fades out and the check comes in from 0.25 with a fade and a 4px blur (300ms, no bounce). The card, the check and the bin come in on `cubic-bezier(0.23, 1, 0.32, 1)`; no movement under reduced motion.
+- **Upload:** the card rises 8px and fades in over 240ms; while it uploads the wash fills it (`clip-path`), a sheen crosses the wash and the status breathes; done, the wash fades out and the check comes in from 0.25 with a fade and a 4px blur (300ms, no bounce). The card, the check and the bin come in on `--ease-out`; no movement under reduced motion.
 - **Drop zone:** fills `--bg-brand-muted` in 150ms (`ease`); the remove icon turns red.
-- **Nav:** scrolling down, it slides up out of view in 250ms on `cubic-bezier(0.22, 1, 0.36, 1)`; scrolling up, it slides back; past the hero its fill turns solid in 150ms (P-NAV).
+- **Nav:** scrolling down, it slides up out of view in 250ms on `--ease-out`; scrolling up, it slides back; past the hero its fill turns solid in 150ms (P-NAV).
 - Nothing else moves: no scroll animation (but the nav's), no entrance on load, no parallax; the contact dialog opens at once.
 - **Reduced motion** is gentler, not nothing: colours and fades stay (150ms), a fill fades in where it would cross, an underline is there at once; no slide, zoom, scale, press or loop, and the nav hides and shows at once.
 - **Hover is desktop only,** on a device that hovers: `@media (hover: hover) and (min-width: 80rem)`. Whatever hover reveals shows on focus too, and without hover on a phone.
@@ -647,7 +683,7 @@ Before you finish, for every block:
 Choices a rule did not settle, newest first: date · not X, use Y · why · who. An agent follows them like a pattern's own rule.
 
 - **24 Dec 2026 · links move on too, and reduced motion keeps its fades, not on staging yet** (motion review): not an underline redrawn in a loop while a text link is hovered (keyframes: it snapped when the pointer left), nor one that runs back (nav, footer), use the hover rule of the buttons. Not a language list that pops open, use its 8px and fade, lost when it became a dropdown. Not every transition off under `prefers-reduced-motion`, use fades.
-- **24 Dec 2026 · a hover moves on, not on staging yet** (Ludens): not a fill, a bar or an arrow that runs back to where it started when the pointer leaves, use one that goes on out at the end (Motion). Buttons, the nav's buttons, the language, the audience and CTA cards, tiles, person cards and download rows. Not a fill at one speed (`linear`), nor a card at 300, 312 or 520ms by its kind, use `--ease-hover` and two times, a button's and a card's, each shorter on the way out. The times are 260 and 360ms (200 and 280 out), not 200 and 280 (160 and 220): those felt a bit fast.
+- **24 Dec 2026 · a hover moves on, not on staging yet** (Ludens): not a fill, a bar or an arrow that runs back to where it started when the pointer leaves, use one that goes on out at the end (Motion). Buttons, the nav's buttons, the language, the audience and CTA cards, tiles, person cards and download rows. Not a fill at one speed (`linear`), nor a card at 300, 312 or 520ms by its kind, use `--ease-hover` and three times, a button's, a card's and a text link's, each shorter on the way out. The times are 260, 360 and 500ms (200, 280 and 380 out), not 200 and 280 (160 and 220): those felt a bit fast. Not a text link at a card's 360, nor a nav link at a button's 260: a thin line that moves alone felt far too fast beside the fills.
 - **24 Dec 2026 · sizes are variants, not on staging yet** (Ludens): not a button or a field with its own height set by where it sits (`.ct-submit .btn`, `.ct-form .input`), use one component in two sizes: base (no class: 48, 44 at 390) and large (`.btn-lg`, `.input-lg`: exactly 64 from 1280, 56 at 390, the Submit too, not its 44). No small size at any width: Show more, 40 in Figma, is the base. The red button is called primary, not solid (`.btn-primary`). Why: the design system showed them as different components, or missed them. The nav's two buttons (`.nav-btn`, 44) stay apart, a piece of P-NAV.
 - **22 Dec 2026 · the demo matches the staging site** (Ludens): not a grey wireframe of the first Figma round, use staging's own markup, CSS, colours, icons and motion. Photos, the hero's video, logos and the LinkedIn feed stay placeholders for now. The tablet layouts below are on staging (its `site.css`, section 9); where one names an older class or count, staging holds.
 - **22 Dec 2026 · P-PEOPLE on a wide phone (391 to 767), not on staging yet:** not the photo 148 wide at every phone width, use a photo that grows with the page (half of it at 480), then 2 a row as cards from 480; three people beside a head (Investors) go one a row from 480 with the photo on half the columns. Why: at 720 the row's right half was empty. Ludens asked for the photo to scale; the 2 a row is derived from the tablet layout.
