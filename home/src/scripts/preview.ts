@@ -22,6 +22,9 @@ const views = [...document.querySelectorAll<HTMLElement>('.view')].map((box) => 
 	screen: box.querySelector<HTMLElement>('.screen')!,
 	frame: box.querySelector('iframe')!,
 	height: 0,
+	/** A control in its sizes: a caption for each, and how tall the tallest is */
+	sizes: [...box.querySelectorAll<HTMLElement>('.size')],
+	tallest: 0,
 	/** A hero: as tall as the device's window, whatever it holds */
 	first: false,
 	/** It has said what it holds */
@@ -62,6 +65,10 @@ function draw() {
 	windows.style.width = `${width * scale}px`
 	for (const v of views) {
 		if (v.first) v.height = windowHeight()
+		// Side by side, on a phone one under the other (tools/ui-debug/preview.js). Room for a caption under each at any scale
+		const rows = width < 768 ? v.sizes.length : 1
+		if (v.tallest) v.height = (rows * Math.max(132, v.tallest * scale + 88)) / scale
+		v.box.toggleAttribute('data-stacked', rows > 1)
 		v.screen.style.height = `${v.height * scale}px`
 		v.frame.style.width = `${width}px`
 		v.frame.style.height = `${v.height}px`
@@ -210,6 +217,10 @@ addEventListener('message', (e) => {
 	from.missing = Boolean(e.data.missing)
 	from.first = Boolean(e.data.first)
 	if (e.data.height) from.height = e.data.height
+	if (e.data.sizes) {
+		from.tallest = e.data.tallest
+		from.sizes.forEach((size, i) => (size.textContent = `${e.data.sizes[i]}px`))
+	}
 	draw()
 	const all = views.every((v) => v.ready)
 	if (all) clearTimeout(waiting)

@@ -114,21 +114,18 @@ const title = part?.label ?? cap(guide)
 ---
 
 <System title={title} project={project} groups={groups} fontCss={fontCssOf(id)}>
-	{/* A part has no visible title: the sidebar names it, and the preview starts at the top */}
-	{part && <h1 class="sr">{title}</h1>}
-
-	{part && url && <Preview part={part} server={url} colors={tokens} />}
+	{/* Beside the sidebar, which names the part, its title is hidden and the preview starts at the top */}
+	{part && url && <Preview part={part} server={url} colors={tokens}>
+		<h1 class="part-title">{title}</h1>
+	</Preview>}
+	{part && !url && <h1 class="part-title">{title}</h1>}
 	{part && !url && <div class="empty">
 		<p class="empty-title">{project.title} is not running</p>
 		<p>Previews come live from its dev server. Stop this one, then start both:</p>
 		<Copy text={`pnpm dev ${id}`} class="chip">pnpm dev {id}</Copy>
 	</div>}
 
-	{guide && <div
-		class="guide"
-		data-wide={guide === 'typography' ? '' : undefined}
-		data-device={guide === 'typography' ? 'desktop' : undefined}
-	>
+	{guide && <div class="guide" data-device={guide === 'typography' ? 'desktop' : undefined}>
 		<div class="guide-head">
 			<h1>{title}</h1>
 			{guide === 'typography' && <Devices chosen="desktop" />}

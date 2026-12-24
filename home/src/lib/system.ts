@@ -2,11 +2,15 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { projectPath } from '@/lib/projects'
 
 /** One look of a part, where it is used: the page, and which match on it. */
-interface Example {
+export interface Example {
 	page: string
 	nth: number
 	/** The other pages with one that looks the same */
 	also: string[]
+	/** A control's style, from its classes: Primary */
+	variant?: string
+	/** Its sizes, shown side by side: the class each adds to its own */
+	sizes?: { base: string; all: { name: string; class: string }[] }
 }
 export interface Part {
 	kind: 'sections' | 'components'
@@ -18,7 +22,7 @@ export interface Part {
 	/** A small control, shown centred */
 	small: boolean
 	examples: Example[]
-	/** The parts one page shows together, one under the other (the buttons) */
+	/** Parts DESIGN.md lists apart that are one component (an outline button, a primary one) */
 	variants?: Part[]
 }
 
@@ -51,16 +55,16 @@ function sources(id: string) {
 const ESSENTIAL = [
 	/button/i,
 	/link/i,
-	/^(field|input|select|text ?area|checkbox|radio|switch|toggle)/i,
+	/^(field|input|select|dropdown|text ?area|checkbox|radio|switch|toggle)/i,
 	/upload/i,
-	/^(language|tag|badge|tooltip)/i,
+	/^(tag|badge|tooltip)/i,
 	/^P-(NAV|HEADER)$/,
 	/^P-FOOTER$/,
 ]
 /** What a part is commonly called, where DESIGN.md names it by its use. */
 const COMMON: [RegExp, string][] = [
-	[/^language$/i, 'Dropdown'],
 	[/^field$/i, 'Input'],
+	[/^select$/i, 'Dropdown'],
 	[/^text link$/i, 'Link'],
 	[/^P-(NAV|HEADER)$/, 'Navigation'],
 ]
@@ -72,7 +76,7 @@ const rank = (name: string) =>
 /** A part with no P-NAME is found by the classes of its markup: a class that is its name (Field: .field), or the first
  * element in its rule with a class that shares a word with its name (File upload: .upload). */
 function classesOf(name: string, rule: string) {
-	const words = name.toLowerCase().replace('button', 'btn').replace('language', 'lang').split(/\W+/)
+	const words = name.toLowerCase().replace('button', 'btn').split(/\W+/)
 	if (words.length === 1) return words
 	for (const [, value] of rule.matchAll(/<\w+ class="([^"{…]+)"/g)) {
 		const classes = value.split(' ').filter((c) => c && !c.startsWith('text-'))
@@ -135,6 +139,54 @@ function controlShapeOf(html: string, at: number) {
 	].join('\n')
 }
 
+/** The sizes of a control, in the order they are listed: what its class ends in, and its name */
+const SIZES: [string, string][] = [
+	['xs', 'Extra small'],
+	['sm', 'Small'],
+	['', 'Base'],
+	['md', 'Medium'],
+	['lg', 'Large'],
+	['xl', 'Extra large'],
+]
+/** A control's own class, and what the others add to it: .btn, primary, lg. A field's are its input's. */
+function lookOf(shape: string) {
+	const lines = shape.split('\n').map((line) => line.split(' '))
+	const classes = lines.find((l) => /^(input|textarea|select)$/.test(l[0]))?.slice(1) ?? lines[0]
+	const [base] = classes
+	const added = classes.filter((c) => c.startsWith(`${base}-`)).map((c) => c.slice(base.length + 1))
+	const isSize = (c: string) => SIZES.some(([key]) => key === c)
+	return {
+		base,
+		style: added.filter((c) => !isSize(c)).join(' '),
+		size: added.find(isSize) ?? '',
+	}
+}
+/** A control's variants: one for each style it is used in, with every size its CSS has side by side. */
+function variantsOf(id: string, examples: (Example & { shape: string })[]): Example[] {
+	const looks = examples.map((e) => ({ ...e, ...lookOf(e.shape) }))
+	const css = cssOf(id)
+	const sizesOf = (base: string) =>
+		SIZES.filter(([size]) => !size || (base && css.includes(`.${base}-${size} `)))
+	const kinds = new Map<string, Example>()
+	for (const { page, nth, also, shape, base, style } of looks) {
+		const sizes = sizesOf(base)
+		const sized = sizes.length > 1
+		// Without sizes, two shapes of one style are two looks
+		const key = sized ? `${base} ${style}` : shape
+		if (kinds.has(key)) continue
+		kinds.set(key, {
+			page,
+			nth,
+			also,
+			variant: style ? style[0].toUpperCase() + style.slice(1) : undefined,
+			sizes: sized
+				? { base, all: sizes.map(([size, name]) => ({ name, class: size && `${base}-${size}` })) }
+				: undefined,
+		})
+	}
+	return [...kinds.values()]
+}
+
 /** A section's layout: the columns its blocks start on and the patterns inside it. What else a page changes (its own class
  * for a photo's crop or shade, the text's length) is a use of one layout. A section with neither is compared whole. */
 function layoutOf(html: string, at: number) {
@@ -148,13 +200,13 @@ function layoutOf(html: string, at: number) {
 }
 
 /** One use of each shape, with the other pages that have it. */
-function kindsOf(uses: (Omit<Example, 'also'> & { shape: string })[]): Example[] {
-	const kinds = new Map<string, Example>()
+function kindsOf(uses: (Omit<Example, 'also'> & { shape: string })[]) {
+	const kinds = new Map<string, Example & { shape: string }>()
 	for (const { page, nth, shape } of uses) {
 		// Two component files on the same page give the same address: once is enough
 		if ([...kinds.values()].some((k) => k.page === page && k.nth === nth)) continue
 		const kind = kinds.get(shape)
-		if (!kind) kinds.set(shape, { page, nth, also: [] })
+		if (!kind) kinds.set(shape, { page, nth, also: [], shape })
 		else if (page !== kind.page && !kind.also.includes(page)) kind.also.push(page)
 	}
 	return [...kinds.values()]
@@ -214,14 +266,15 @@ export function partsOf(id: string): Part[] {
 				shape: shapeIn(html, m.index),
 			}))
 		})
-		const examples = kindsOf(uses)
+		const kinds = kindsOf(uses)
+		const examples = isPattern ? kinds : variantsOf(id, kinds)
 		if (!examples.length) continue
 
 		const words = isPattern ? name.slice(2).replaceAll('-', ' ').toLowerCase() : name
 		const common =
 			COMMON.find(([test]) => test.test(name))?.[1] ??
 			(words[0].toUpperCase() + words.slice(1)).replace(/\bcta\b/i, 'CTA')
-		// Two parts with one common name (Language and Dropdown): the second keeps DESIGN.md's
+		// Two parts with one common name (Select and Dropdown): the second keeps DESIGN.md's
 		const label = parts.some((p) => p.kind === kind && p.label === common) ? name : common
 		parts.push({
 			kind,
@@ -235,12 +288,12 @@ export function partsOf(id: string): Part[] {
 	}
 	// A select is a field with its own look: DESIGN.md writes it inside Field
 	const selects = files.filter(({ html }) => /class="select[ "]/.test(html))
-	if (selects.length && !parts.some((p) => p.name === 'Select'))
+	if (selects.length && !parts.some((p) => p.label === 'Dropdown'))
 		parts.push({
 			kind: 'components',
 			name: 'Select',
-			label: 'Select',
-			slug: 'select',
+			label: 'Dropdown',
+			slug: 'dropdown',
 			selector: '.field:has(.select)',
 			small: true,
 			examples: kindsOf(
@@ -261,13 +314,10 @@ export function partsOf(id: string): Part[] {
 	)
 	const components = own.filter((p) => p.kind === 'components')
 	components.sort((a, b) => rank(a.name) - rank(b.name))
-	return [
-		...together(components, /button/i, 'Buttons'),
-		...own.filter((p) => p.kind === 'sections'),
-	]
+	return [...together(components, /button/i, 'Button'), ...own.filter((p) => p.kind === 'sections')]
 }
 
-/** The parts of one family as one, where the first of them was. */
+/** The parts of one family as one component, where the first of them was. */
 function together(parts: Part[], family: RegExp, label: string): Part[] {
 	const variants = parts.filter((p) => family.test(p.name))
 	if (variants.length < 2) return parts
@@ -290,13 +340,13 @@ const FAMILIES: [string, RegExp[]][] = [
 		[
 			/^input/i,
 			/^text ?area/i,
-			/^select/i,
+			/^(select|dropdown)/i,
 			/^(checkbox|radio|switch|toggle)/i,
 			/upload/i,
 			/form$/i,
 		],
 	],
-	['Navigation', [/^navigation/i, /^dropdown/i, /^footer/i]],
+	['Navigation', [/^navigation/i, /^footer/i]],
 	['Heroes', [/^hero home/i, /^hero/i]],
 	[
 		'Text and media',

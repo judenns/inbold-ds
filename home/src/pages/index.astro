@@ -13,15 +13,19 @@ const projects = (await getProjects()).map(({ id, title, url }) => ({
 		...(url ? [{ label: 'UI debug', href: `${url}/__ui-debug/` }] : []),
 	],
 }))
+// One column a link on every row: a project without a Demo keeps the others in line
+const columns = ['Demo', 'Design system', 'DESIGN.md', 'UI debug'].filter((label) =>
+	projects.some((p) => p.links.some((l) => l.label === label)),
+)
 ---
 
 <Base title="inbold projects" description="The inbold projects, with their demo and design system.">
 	<h1>Projects</h1>
-	<ul class="projects">
+	<ul class="projects" style={{ '--links': columns.length }}>
 		{projects.map(({ id, title, links }) => <li>
 			<h2 id={id}>{title}</h2>
 			<ul class="links" aria-labelledby={id}>
-				{links.map(({ label, href }) => <li>
+				{links.map(({ label, href }) => <li style={{ '--column': columns.indexOf(label) + 1 }}>
 					<a href={href}>{label}</a>
 				</li>)}
 			</ul>
@@ -61,14 +65,20 @@ const projects = (await getProjects()).map(({ id, title, url }) => ({
 	}
 	@media (min-width: 48rem) {
 		.projects {
-			gap: 8px;
+			grid-template-columns: minmax(0, 1fr) repeat(var(--links), auto);
+			gap: 8px 24px;
 		}
 		.projects > li {
-			grid-template-columns: minmax(0, 1fr) auto;
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
 			align-items: center;
 		}
 		.links {
-			display: flex;
+			grid-column: 2 / -1;
+			grid-template-columns: subgrid;
+		}
+		.links li {
+			grid-column: var(--column);
 		}
 	}
 </style>

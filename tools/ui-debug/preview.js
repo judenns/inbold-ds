@@ -1,7 +1,9 @@
 // One part of a page on its own, for the design system's previews (home/): put in every page's <head> by index.mjs, on the
 // dev server and in pnpm ship. It does nothing unless the page is in a frame and its address has ?ui-only=<selector>.
 // - ui-nth: which match (0 is the first)
-// - ui-centre: a small control (a button, a field), centred with nothing around it
+// - ui-centre: a small control (a button, a field), centred on the page's own background, whatever band it sits on
+// - ui-sizes: a control in each of its sizes, side by side (on a phone one under the other), base:classes (btn:,btn-lg)
+// - ui-text: what each of them says instead of the page's words, in that order (Small primary)
 // - ui-first: a hero, as the first view of its page: the nav over it and what follows, in a frame as tall as a window
 //   (the frame sets that height, so nothing is hidden and 100svh is the real one)
 // - ui-token: a custom property for the page, --name:value, as often as needed. The design system sends DESIGN.md's colours,
@@ -83,11 +85,6 @@
 			// The section the part sits in: a direct child of <main> or <body>
 			let block = part
 			while (block.parentElement !== document.body && block.parentElement.tagName !== 'MAIN') block = block.parentElement
-			// A control made for a dark surface (the footer's language button) keeps that surface behind it
-			let surface = part.parentElement
-			const fill = (el) => getComputedStyle(el).backgroundColor
-			while (surface !== root && /^(transparent|rgba\(.*, 0\))$/.test(fill(surface))) surface = surface.parentElement
-			const ground = fill(surface)
 			for (let el = part; el !== document.body; el = el.parentElement) {
 				for (const other of el.parentElement.children) if (other !== el) set(other, 'display', 'none')
 				if (!centre) continue
@@ -102,7 +99,6 @@
 					'grid-template-columns': 'minmax(0, max-content)',
 					'min-height': '100svh',
 					padding: '24px',
-					'background-color': ground,
 				}))
 					set(document.body, name, value)
 				// A photo is as wide as its column: alone it has none, so it gets one
@@ -110,12 +106,49 @@
 					set(document.body, 'grid-template-columns', 'minmax(0, 30rem)')
 			} else set(block, 'margin-top', '0')
 
+			// A copy for each size, in its place on the page: the first is the part itself
+			const [base, classes] = query.get('ui-sizes')?.split(':') ?? []
+			const copies = base ? classes.split(',').map((_, i) => (i ? part.cloneNode(true) : part)) : [part]
+			const controlOf = (el) => (!base || el.classList.contains(base) ? el : el.querySelector(`.${base}`))
+			if (base) {
+				part.after(...copies.slice(1))
+				copies.forEach((copy, i) => {
+					const control = controlOf(copy)
+					for (const name of ['xs', 'sm', 'md', 'lg', 'xl']) control.classList.remove(`${base}-${name}`)
+					const size = classes.split(',')[i]
+					if (size) control.classList.add(size)
+					const text = query.getAll('ui-text')[i]
+					const label = copy.querySelector('label')
+					if (text && label) label.textContent = text
+					else if (text) {
+						// Its words may be in several parts, one for each width: the icon stays
+						for (const node of [...control.childNodes]) if (!node.querySelector?.('svg, img')) node.remove()
+						control.prepend(text)
+					}
+					// One id on a page
+					if (i) for (const el of [copy, ...copy.querySelectorAll('[id], [for]')]) ['id', 'for'].forEach((name) => el.removeAttribute(name))
+					for (const [name, value] of Object.entries({ 'grid-area': 'auto', 'place-self': 'center', margin: '0' })) set(copy, name, value)
+				})
+				for (const [name, value] of Object.entries({
+					padding: '0',
+					'place-content': 'stretch',
+					'grid-auto-rows': 'minmax(0, 1fr)',
+				}))
+					set(document.body, name, value)
+				document.body.style.removeProperty('grid-template-columns')
+				style.textContent += `body { grid-template-columns: repeat(${copies.length}, minmax(0, 1fr)) !important; } @media (max-width: 767.98px) { body { grid-template-columns: minmax(0, 1fr) !important; } }`
+			}
+
 			report = () => {
 				let height = Math.ceil((centre ? part : block).getBoundingClientRect().height)
 				if (centre) height = Math.max(240, height + 48)
+				const tall = (el) => el.getBoundingClientRect().height
+				// Each size's own height, and the tallest with its label
+				const sizes = base && copies.map((copy) => Math.round(tall(controlOf(copy))))
+				const tallest = Math.max(...copies.map(tall))
 				// An open menu or dialog needs a window around it
 				if (document.querySelector(':popover-open, dialog[open]')) height = Math.max(FOLD, height)
-				parent.postMessage({ type: 'ui-preview', height }, '*')
+				parent.postMessage({ type: 'ui-preview', height, sizes, tallest }, '*')
 			}
 			document.addEventListener('toggle', report, true)
 			new ResizeObserver(() => report()).observe(centre ? part : block)

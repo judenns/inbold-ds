@@ -1,9 +1,9 @@
 ---
 // One part of the project, live from its dev server (or its deployed site), on a canvas (scripts/preview.ts): every look it has, one under the
-// other, each in a window. A family (the buttons) shows each of its parts instead.
+// other, each in a window. A control has a window for each style, with its sizes side by side.
 // Either edge resizes them all from the middle; the blue line measures them, and its number is a field.
 import Devices from '@/components/Devices.astro'
-import type { Part } from '@/lib/system'
+import type { Example, Part } from '@/lib/system'
 
 interface Props {
 	part: Part
@@ -14,9 +14,15 @@ interface Props {
 const { part, server, colors } = Astro.props
 const { DEV } = import.meta.env
 
-const src = (part: Part, page: string, nth: number) => {
+const src = (part: Part, { page, nth, variant, sizes }: Example) => {
 	const query = new URLSearchParams({ 'ui-only': part.selector, 'ui-nth': String(nth) })
 	if (part.small) query.set('ui-centre', '')
+	if (sizes) {
+		query.set('ui-sizes', `${sizes.base}:${sizes.all.map((s) => s.class).join()}`)
+		// What each says instead of its page's words: Small primary, or Small input where there is one style
+		const kind = (variant ?? part.label).toLowerCase()
+		for (const s of sizes.all) query.append('ui-text', `${s.name} ${kind}`)
+	}
 	// A hero is the first thing a visitor sees: shown as that first view, a window tall
 	if (part.name.startsWith('P-HERO')) query.set('ui-first', '')
 	for (const [token, value] of colors) query.append('ui-token', `--${token}:${value}`)
@@ -26,16 +32,23 @@ const pageName = (page: string) => (page === '/' ? 'Home' : page)
 // The second on its page, the third
 const place = (page: string, nth: number) =>
 	nth ? `${pageName(page)} (${nth + 1})` : pageName(page)
+/** The other places it is on. A control shown in its sizes says those instead */
+const noteOf = ({ page, also, sizes }: Example) => {
+	if (sizes) return ''
+	if (part.small) return `On ${[page, ...also].map(pageName).join(', ')}`
+	return also.length ? `Same on ${also.map(pageName).join(', ')}` : ''
+}
 const views = (part.variants ?? [part])
 	.flatMap((p) => p.examples.map((e) => ({ part: p, ...e })))
 	.map((u, i) => ({
 		id: `view-${i}`,
-		// In a family, the part's own name first
-		label: part.variants ? `${u.part.label}, ${place(u.page, u.nth)}` : place(u.page, u.nth),
+		// A control by its style, a section by its page
+		label: part.small ? (u.variant ?? u.part.label) : place(u.page, u.nth),
+		note: noteOf(u),
+		sizes: u.sizes?.all.map((s) => s.name) ?? [],
 		name: u.part.name,
-		also: u.also.map(pageName).join(', '),
 		page: place(u.page, u.nth),
-		src: src(u.part, u.page, u.nth),
+		src: src(u.part, u),
 	}))
 ---
 
@@ -46,8 +59,11 @@ const views = (part.variants ?? [part])
 	aria-label="Preview"
 >
 	<div class="bar">
-		<Devices />
-		<span class="scale" id="scale"></span>
+		<slot />
+		<div class="bar-controls">
+			<Devices />
+			<span class="scale" id="scale"></span>
+		</div>
 	</div>
 
 	<div class="stage" id="stage">
@@ -70,10 +86,15 @@ const views = (part.variants ?? [part])
 				<div class="windows" id="windows">
 					{views.map((v) => <div class="view">
 						<div class="view-head">
-							<h2>{v.label} {v.also && <span>Same on {v.also}</span>}</h2>
+							<h2>{v.label} {v.note && <span>{v.note}</span>}</h2>
 						</div>
 						<div class="screen">
 							<iframe id={v.id} title={`${v.name}, ${v.page}, live from the project`} src={v.src} />
+							{v.sizes.length > 0 && <ul class="sizes">
+								{v.sizes.map((size) => <li>
+									<span class="sr">{size}: </span><span class="size" />
+								</li>)}
+							</ul>}
 						</div>
 					</div>)}
 				</div>
