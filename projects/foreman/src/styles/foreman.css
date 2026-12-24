@@ -79,6 +79,8 @@
 /* fonts: Switzer 400, 500 (load these weights) */
 :root {
 	--font-sans: 'Switzer', ui-sans-serif, system-ui, sans-serif;
+	/* a hover that crosses a part: it answers at once and lands softly */
+	--ease-hover: cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
 /* base text: p, li, td… inherit it */
@@ -782,7 +784,7 @@ a:has(> .photo) {
 	overflow: hidden;
 }
 a:has(> .photo) > .photo {
-	transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+	transition: transform 380ms var(--ease-hover);
 }
 
 /* ---------- card: the page's colour (--bg-default) on a band, its action at the foot ---------- */
@@ -874,6 +876,130 @@ a:has(> .photo) > .photo {
 .nav-link {
 	-webkit-tap-highlight-color: transparent;
 }
+/* the hover fill of every button and card, a button's arrow and a link's underline: they come in from the start and, when the pointer leaves, go
+   on out at the end; they never run back. Four numbers drive them, each moved by a transition, so a change half way goes on
+   from where it is:
+   --in     the front edge: 0 to 1 on hover; home again, unseen, once the back edge has passed (the delay)
+   --gone   the back edge: 0 to 1 when the pointer leaves
+   --undo   the back edge again, for a pointer that returns before it is through: that one closes, it does not jump.
+            --held lets it count only then
+   A part sets --fill (its colour). --wipe is the time, for the fill and for all that changes with it (the words' colour, a
+   text that slides): shorter on the way out, and longer on a card, which is wider */
+@property --in {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 0;
+}
+@property --gone {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 1;
+}
+@property --undo {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 1;
+}
+@property --held {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 0;
+}
+.btn::before,
+.btn .arrow span,
+.nav-btn::before,
+.lang::before,
+.audience::before,
+.tile-body::before,
+.tm-bar,
+.doc::before,
+.link,
+.nav-link,
+.ft-list a,
+.lang-list a {
+	--in: 0;
+	--gone: 1;
+	--undo: 1;
+	--held: 0;
+	--back: max(var(--gone), var(--undo) * var(--held));
+	transition-property: --in, --gone, --undo, --held;
+	transition-duration: 0ms, var(--wipe), var(--wipe), 0ms;
+	transition-delay: var(--wipe), 0ms, 0ms, var(--wipe);
+	transition-timing-function: var(--ease-hover);
+}
+.btn,
+.nav-btn,
+.lang,
+.nav-link,
+.ft-list a,
+.lang-list a {
+	--wipe: 200ms;
+}
+.audience,
+.tile,
+.tm-card,
+.doc,
+.link {
+	--wipe: 280ms;
+}
+@media (hover: hover) and (min-width: 80rem) {
+	:is(.btn, .nav-btn, .lang, .nav-link, .ft-list a, .lang-list a):hover {
+		--wipe: 260ms;
+	}
+	:is(.audience, .tile, .tm-card, .doc, .link):hover,
+	.case-card:hover .link {
+		--wipe: 360ms;
+	}
+	.btn:not(:disabled):hover::before,
+	.btn:not(:disabled):hover .arrow span,
+	.nav-btn:hover::before,
+	.lang:hover::before,
+	.audience:hover::before,
+	.tile:hover .tile-body::before,
+	.tm-card:hover .tm-bar,
+	.doc:hover::before,
+	.link:hover,
+	.case-card:hover .link,
+	.nav-link:hover,
+	.ft-list a:hover,
+	.lang-list a:hover {
+		--in: 1;
+		--gone: 0;
+		--undo: 0;
+		--held: 1;
+		transition-duration: var(--wipe), 0ms, var(--wipe), 0ms;
+		transition-delay: 0ms, 0ms, 0ms, var(--wipe);
+	}
+}
+.btn::before,
+.nav-btn::before,
+.lang::before,
+.audience::before,
+.tile-body::before,
+.tm-bar,
+.doc::before {
+	background-color: var(--fill);
+	/* an edge not on its way sits 1px outside: a clip on a half pixel would let the resting colour through */
+	clip-path: inset(
+		-1px calc((1 - var(--in)) * 100% - var(--in) * 1px) -1px
+			calc(var(--back) * var(--in) * 100% - (1 - var(--back)) * 1px)
+	);
+}
+/* a button's: behind its words, over its border too (no ring of the resting colour around it) */
+.btn,
+.nav-btn,
+.lang {
+	position: relative;
+	isolation: isolate;
+}
+.btn::before,
+.nav-btn::before,
+.lang::before {
+	content: '';
+	position: absolute;
+	inset: -1px;
+	z-index: -1;
+}
 .btn {
 	display: inline-flex;
 	align-items: center;
@@ -881,36 +1007,35 @@ a:has(> .photo) > .photo {
 	min-height: clamp(44px, 42.25px + 0.449vw, 48px);
 	padding: 11px clamp(11px, 9.25px + 0.449vw, 15px);
 	border: 1px solid transparent; /* 44 tall at 390, 48 from 1280; the border shows the edge in Forced Colors */
-	background-repeat: no-repeat;
-	background-position: 0 0;
-	background-size: 0% 100%;
-	background-origin: border-box; /* the hover fill covers the border too: no ring of the resting colour around it */
 	background-color: transparent;
 	font-family: inherit;
 	cursor: pointer; /* a <button> drops the browser's grey: an outline button looks the same as a link or a button */
 	transition:
-		background-size 150ms linear,
-		color 150ms linear,
+		color var(--wipe) var(--ease-hover),
 		scale 150ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-.btn-solid {
+.btn-primary {
+	--fill: var(--bg-brand-hover);
 	color: var(--txt-white);
 	background-color: var(--bg-brand);
-	background-image: linear-gradient(var(--bg-brand-hover), var(--bg-brand-hover));
 }
-/* outline: a secondary action (Show more), no arrow, 40 tall; on hover red fills from the left and the text turns white */
+/* outline: a secondary action (Show more), no arrow; on hover red fills from the left and the text turns white */
 .btn-outline {
-	min-height: 40px;
+	--fill: var(--bg-brand);
 	border-color: var(--bd-brand);
 	color: var(--txt-brand);
-	background-image: linear-gradient(var(--bg-brand), var(--bg-brand));
 }
 @media (hover: hover) and (min-width: 80rem) {
-	.btn-outline:hover {
+	.btn-outline:not(:disabled):hover {
 		color: var(--txt-white);
 	}
 }
-/* the arrow slides in from the left while the button fills */
+/* the sizes, for any style. Base (no class): 48 tall from 1280, 44 at 390. Large: 64 and 56, a form's Submit */
+.btn-lg {
+	min-height: clamp(56px, 52.5px + 0.899vw, 64px);
+}
+/* the arrow: three copies 32 apart. On hover the first leaves to the right and the second comes in from the left; when the
+   pointer leaves, the third does the same, and it looks like the first */
 .btn .arrow {
 	width: 16px;
 	height: 16px;
@@ -920,59 +1045,33 @@ a:has(> .photo) > .photo {
 .btn .arrow span {
 	display: flex;
 	gap: 16px;
-	width: 48px;
-	transform: translateX(-32px);
-	transition: transform 140ms cubic-bezier(0.29, 0.68, 0.58, 0.92);
+	width: 80px;
+	transform: translateX(calc((1 - var(--back)) * (var(--in) * 32px - 64px)));
 }
 .btn .arrow svg {
 	flex-shrink: 0;
 }
-/* a text link: a 2px underline under its text and its arrow */
+/* a text link: a 2px underline under its text and its arrow. It moves on like a button's arrow: on hover it leaves at the end and
+   the next one comes in from the start, and again when the pointer leaves. Three lines, half a line apart; --x is their way */
 .link {
+	--x: calc((var(--in) + var(--back) * (2 - var(--in))) * 150%);
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
 	padding-block: 4px clamp(4px, 2.25px + 0.449vw, 8px);
 	margin-block-start: -4px;
 	color: var(--txt-brand); /* 4 on top, taken back: a target of 24 */
-	background-image: linear-gradient(var(--bd-brand), var(--bd-brand));
+	background-image: linear-gradient(
+		90deg,
+		var(--bd-brand) calc(var(--x) - 200%),
+		transparent 0 calc(var(--x) - 150%),
+		var(--bd-brand) 0 calc(var(--x) - 50%),
+		transparent 0 var(--x),
+		var(--bd-brand) 0
+	);
 	background-repeat: no-repeat;
 	background-position: left 0 bottom 0;
 	background-size: 100% 2px;
-}
-/* the underline motion: while hovered the underline exits right (150ms), is redrawn from the left (625ms), holds, repeats */
-@keyframes link-redraw {
-	0% {
-		background-position: right 0 bottom 0;
-		background-size: 100% 2px;
-		animation-timing-function: ease-in-out;
-	}
-	9.06% {
-		background-position: right 0 bottom 0;
-		background-size: 0% 2px;
-	}
-	10.87% {
-		background-position: left 0 bottom 0;
-		background-size: 0% 2px;
-		animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-	}
-	48.64%,
-	100% {
-		background-position: left 0 bottom 0;
-		background-size: 100% 2px;
-	}
-}
-@media (hover: hover) and (min-width: 80rem) {
-	/* hover from desktop up, on a device that hovers */
-	.btn:hover {
-		background-size: 100% 100%;
-	}
-	.btn:hover .arrow span {
-		transform: translateX(0);
-	}
-	.link:hover {
-		animation: link-redraw 1655ms infinite;
-	}
 }
 
 /* ---------- navigation: sticky, red at 80% over the hero and solid past it (data-solid); it slides up out of view while the
@@ -985,7 +1084,7 @@ a:has(> .photo) > .photo {
 	background-color: rgb(141 25 29 / 0.8);
 	transition:
 		translate 250ms cubic-bezier(0.22, 1, 0.36, 1),
-		background-color 150ms linear;
+		background-color 150ms ease;
 }
 .nav[data-solid] {
 	background-color: var(--bg-brand);
@@ -1011,17 +1110,26 @@ a:has(> .photo) > .photo {
 .nav-link {
 	padding-block: 6px;
 }
-/* a nav link and a footer link (its pages and legal links): a 2px white underline drawn from the start on hover (150ms) */
+/* a nav link, a footer link (its pages and legal links) and a language: on hover a 2px underline comes in from the start, and goes
+   on out at the end. The current page's (its section's too) stays */
 .nav-link,
-.ft-list a {
-	background-image: linear-gradient(var(--bd-white), var(--bd-white));
+.ft-list a,
+.lang-list a {
+	background-image: linear-gradient(
+		90deg,
+		transparent calc(var(--back) * var(--in) * 100%),
+		currentColor 0 calc(var(--in) * 100%),
+		transparent 0
+	);
 	background-repeat: no-repeat;
 	background-position: 0 100%;
-	background-size: 0% 2px;
-	transition: background-size 150ms linear;
-}
-.nav-link[aria-current='page'] {
 	background-size: 100% 2px;
+}
+.nav-link:is([aria-current='page'], .is-section) {
+	--in: 1;
+	--gone: 0;
+	--undo: 0;
+	--held: 1;
 }
 .nav-util {
 	display: flex;
@@ -1033,27 +1141,24 @@ a:has(> .photo) > .photo {
 	align-items: center;
 	min-height: 44px;
 	padding: 12px 16px;
-	background-repeat: no-repeat;
-	background-size: 0% 100%;
-	background-origin: border-box;
 	transition:
-		background-size 150ms linear,
-		color 150ms linear,
+		color var(--wipe) var(--ease-hover),
 		scale 150ms cubic-bezier(0.23, 1, 0.32, 1);
-} /* the fill covers the border: no outline left on hover */
+}
 .nav-btn-line {
+	--fill: var(--bg-default);
 	border: 1px solid var(--bd-white);
-	background-image: linear-gradient(var(--bg-default), var(--bg-default));
 }
 .nav-btn-white {
+	--fill: var(--bg-brand-hover);
 	border: 1px solid transparent;
 	color: var(--txt-brand);
 	background-color: var(--bg-default);
-	background-image: linear-gradient(var(--bg-brand-hover), var(--bg-brand-hover));
 }
 /* the language: a button (the current one and a chevron) opening the others in a popover, red with white links; under the
    button in the bar, over it in the footer (anchor positioning; without it the browser centres the popover) */
 .lang {
+	--fill: var(--bg-default);
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
@@ -1062,15 +1167,10 @@ a:has(> .photo) > .photo {
 	border: 1px solid transparent;
 	color: inherit;
 	background: none;
-	background-image: linear-gradient(var(--bg-default), var(--bg-default));
-	background-repeat: no-repeat;
-	background-size: 0% 100%;
-	background-origin: border-box;
 	font-family: inherit;
 	cursor: pointer;
 	transition:
-		background-size 150ms linear,
-		color 150ms linear,
+		color var(--wipe) var(--ease-hover),
 		scale 150ms cubic-bezier(0.23, 1, 0.32, 1);
 	-webkit-tap-highlight-color: transparent;
 }
@@ -1102,11 +1202,8 @@ a:has(> .photo) > .photo {
 	align-items: center;
 	min-height: 44px;
 	padding: 0 16px;
-	background-image: linear-gradient(currentColor, currentColor);
-	background-repeat: no-repeat;
 	background-position: 16px calc(100% - 10px);
-	background-size: 0 2px;
-	transition: background-size 150ms linear;
+	background-size: 1.45em 2px;
 }
 @supports (position-area: block-end) {
 	.lang-list {
@@ -1127,18 +1224,10 @@ a:has(> .photo) > .photo {
 @media (hover: hover) and (min-width: 80rem) {
 	.lang:hover {
 		color: var(--txt-brand);
-		background-size: 100% 100%;
-	}
-	.lang-list a:hover {
-		background-size: 1.45em 2px;
 	}
 }
 @media (hover: hover) and (min-width: 80rem) {
 	/* hover from desktop up, on a device that hovers */
-	.nav-link:hover,
-	.ft-list a:hover {
-		background-size: 100% 2px;
-	}
 	.ft-contact a:hover .ft-icon {
 		background-color: var(--bg-brand-hover);
 	}
@@ -1151,9 +1240,7 @@ a:has(> .photo) > .photo {
 	}
 	a:has(> .photo):hover > .photo {
 		transform: scale(1.05);
-	}
-	.nav-btn:hover {
-		background-size: 100% 100%;
+		transition-duration: 500ms;
 	}
 	.nav-btn-line:hover {
 		color: var(--txt-brand);
@@ -1245,7 +1332,7 @@ a:has(> .photo) > .photo {
 .input {
 	box-sizing: border-box;
 	width: 100%;
-	min-height: 48px;
+	min-height: clamp(44px, 42.25px + 0.449vw, 48px);
 	padding: 8px 14px;
 	border: 1px solid var(--bd-strong);
 	border-radius: 0;
@@ -1253,6 +1340,23 @@ a:has(> .photo) > .photo {
 	background-color: var(--bg-default);
 	font: inherit;
 	font-size: max(16px, 1em);
+}
+/* the sizes, as tall as the buttons'. Base (no class): 48 tall from 1280, 44 at 390. Large (the deal form): 64 and 56, white with a
+   light edge */
+.input-lg {
+	min-height: clamp(56px, 52.5px + 0.899vw, 64px);
+	padding: 16px;
+	border-color: var(--bd-default);
+	background-color: #fff;
+}
+.input-lg::placeholder {
+	color: var(--txt-light);
+	opacity: 1;
+}
+@media (max-width: 47.99rem) {
+	.input-lg {
+		padding-block: 15px;
+	}
 }
 .input:focus {
 	border-color: var(--bd-brand);
@@ -1277,10 +1381,13 @@ a:has(> .photo) > .photo {
 	background: var(--bg-default);
 	background-image: linear-gradient(var(--bg-brand), var(--bg-brand));
 	background-repeat: no-repeat;
+	background-position: 16em 0;
 	background-size: 0% 100%;
-	transition:
-		background-size 150ms linear,
-		color 150ms linear;
+	transition-property:
+		background-size, background-position, color; /* no ::before here: the fill slides on out of the box */
+	transition-duration: 0ms, 200ms, 200ms;
+	transition-delay: 200ms, 0ms, 0ms;
+	transition-timing-function: var(--ease-hover);
 	font: 500 var(--fs-label) / 1 var(--font-sans);
 	letter-spacing: 0.05em;
 	text-transform: uppercase;
@@ -1469,7 +1576,7 @@ a:has(> .photo) > .photo {
 	);
 } /* .55 from 40% down: white text holds 4.5:1 on the video's brightest frame */
 /* audience cards: 3 of 4 columns, black at 40% with a 3px blur, radius 8 (the one exception to square corners); on hover white
-   fills from the start (300ms), the text turns red and the arrow's circle fills red */
+   fills from the start, the text turns red and the arrow's circle fills red */
 .hero-home .hero-side {
 	text-shadow: 0 4px 2px rgb(0 0 0 / 0.3);
 } /* the intro over the moving video */
@@ -1477,6 +1584,7 @@ a:has(> .photo) > .photo {
 	margin-block-start: clamp(48px, 20px + 2.188vw, 62px);
 }
 .audience {
+	--fill: var(--bg-default);
 	position: relative;
 	isolation: isolate;
 	overflow: hidden;
@@ -1490,7 +1598,7 @@ a:has(> .photo) > .photo {
 	color: var(--txt-white);
 	background-color: rgb(0 0 0 / 0.4);
 	backdrop-filter: blur(3px);
-	transition: color 300ms ease-in-out;
+	transition: color var(--wipe) var(--ease-hover);
 	-webkit-tap-highlight-color: transparent;
 }
 .audience::before {
@@ -1498,9 +1606,6 @@ a:has(> .photo) > .photo {
 	position: absolute;
 	inset: 0;
 	z-index: -1;
-	background-color: var(--bg-default);
-	transform: translateX(-101%);
-	transition: transform 300ms ease-in-out;
 }
 .audience-title {
 	max-width: 381px;
@@ -1522,9 +1627,9 @@ a:has(> .photo) > .photo {
 	border: 1px solid var(--bd-white);
 	border-radius: 50%;
 	transition:
-		scale 300ms ease-in-out,
-		background-color 300ms ease-in-out,
-		border-color 300ms ease-in-out;
+		scale var(--wipe) var(--ease-hover),
+		background-color var(--wipe) var(--ease-hover),
+		border-color var(--wipe) var(--ease-hover);
 }
 .audience-arrow .icon {
 	width: 24px;
@@ -1533,9 +1638,6 @@ a:has(> .photo) > .photo {
 @media (hover: hover) and (min-width: 80rem) {
 	.audience:hover {
 		color: var(--txt-brand);
-	}
-	.audience:hover::before {
-		transform: translateX(0);
 	}
 	.audience:hover .audience-arrow {
 		scale: 1.0833;
@@ -1627,7 +1729,7 @@ a:has(> .photo) > .photo {
 	inset: 0;
 	height: 100%;
 	aspect-ratio: auto;
-	transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+	transition: transform 380ms var(--ease-hover);
 }
 .case-card-media::after {
 	content: '';
@@ -1665,9 +1767,7 @@ a:has(> .photo) > .photo {
 @media (hover: hover) and (min-width: 80rem) {
 	.case-card:hover .photo {
 		transform: scale(1.05);
-	}
-	.case-card:hover .link {
-		animation: link-redraw 1655ms infinite;
+		transition-duration: 500ms;
 	}
 }
 @media (max-width: 79.99rem) {
@@ -1836,6 +1936,7 @@ a:has(> .photo) > .photo {
    red bar grows from 16 above the text to the tile's foot, the text turns white and slides 12 in, the photo zooms. The whole tile
    is the link (L-5) ---------- */
 .tile {
+	--fill: var(--bg-brand);
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
@@ -1847,7 +1948,7 @@ a:has(> .photo) > .photo {
 }
 .tile-media .photo {
 	aspect-ratio: 421 / 240;
-	transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+	transition: transform 380ms var(--ease-hover);
 }
 .tile-body {
 	position: relative;
@@ -1862,10 +1963,6 @@ a:has(> .photo) > .photo {
 	content: '';
 	position: absolute;
 	inset: -16px 0 0;
-	background-color: var(--bg-brand);
-	transform: scaleX(0);
-	transform-origin: left;
-	transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .tile-text {
 	position: relative;
@@ -1873,25 +1970,22 @@ a:has(> .photo) > .photo {
 	gap: 0;
 	min-width: 0;
 	transition:
-		transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
-		color 520ms cubic-bezier(0.22, 1, 0.36, 1);
+		transform var(--wipe) var(--ease-hover),
+		color var(--wipe) var(--ease-hover);
 }
 .tile-name {
 	line-height: 1.3;
 	color: var(--txt-brand);
-	transition: color 520ms cubic-bezier(0.22, 1, 0.36, 1);
+	transition: color var(--wipe) var(--ease-hover);
 }
 .tile-body > .icon {
 	position: relative;
 	width: 24px;
 	height: 24px;
 	color: var(--txt-brand);
-	transition: color 520ms cubic-bezier(0.22, 1, 0.36, 1);
+	transition: color var(--wipe) var(--ease-hover);
 }
 @media (hover: hover) and (min-width: 80rem) {
-	.tile:hover .tile-body::before {
-		transform: scaleX(1);
-	}
 	.tile:hover .tile-text {
 		transform: translateX(12px);
 	}
@@ -1902,6 +1996,7 @@ a:has(> .photo) > .photo {
 	}
 	.tile:hover .photo {
 		transform: scale(1.05);
+		transition-duration: 500ms;
 	}
 }
 @media (max-width: 79.99rem) {
@@ -2335,28 +2430,17 @@ a:has(> .photo) > .photo {
 .nav-menu-btn {
 	transition: scale 150ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-:is(.btn, .nav-btn, .nav-menu-btn, .lang):not(:disabled):active {
+:is(.btn, .nav-btn, .nav-menu-btn, .lang, .dialog-close, .up-remove):not(:disabled):active {
 	scale: 0.96;
 }
 .btn:disabled {
 	cursor: default;
 } /* Send while sending (F-2): no fill, no press */
-.btn-solid:disabled {
+.btn-primary:disabled {
 	color: var(--txt-brand);
 	background-color: transparent;
 	border-color: var(--bd-brand);
 } /* the outline look */
-@media (hover: hover) and (min-width: 80rem) {
-	.btn:disabled:hover {
-		background-size: 0% 100%;
-	}
-	.btn:disabled:hover .arrow span {
-		transform: translateX(-32px);
-	}
-	.btn-outline:disabled:hover {
-		color: var(--txt-brand);
-	}
-}
 /* a field and a dropdown: hovered or focused, the edge turns --bd-brand in 150ms; the file field's button fills like the outline
    button's */
 .input,
@@ -2373,7 +2457,10 @@ a:has(> .photo) > .photo {
 	}
 	.input::file-selector-button:hover {
 		color: var(--txt-white);
+		background-position: 0 0;
 		background-size: 100% 100%;
+		transition-duration: 260ms, 0ms, 260ms;
+		transition-delay: 0ms;
 	}
 }
 /* the language list: in from its button, 8px and a fade in 150ms; out in 100ms (it opens down in the bar, up in the footer and
@@ -2448,9 +2535,6 @@ a:has(> .photo) > .photo {
 	.tile-body {
 		gap: 32px;
 		padding-block-end: 0;
-	}
-	.more .btn-outline {
-		min-height: 44px;
 	}
 	/* the featured case: a 4:3 photo 24 over the text, the eyebrow 8 over the name, the facts as a plain list (label in default,
      the value at base, on one baseline, no rules) */
@@ -2535,20 +2619,43 @@ a:has(> .photo) > .photo {
    as one (a text link, the current nav link) become a text underline; the buttons' transparent borders show their edges ---------- */
 @media (forced-colors: active) {
 	.link,
-	.nav-link[aria-current='page'] {
+	.nav-link:is([aria-current='page'], .is-section) {
 		text-decoration: underline;
 		text-decoration-thickness: 2px;
 		text-underline-offset: 6px;
 	}
 }
 
-/* ---------- motion: none for people who ask for less ---------- */
+/* ---------- motion: gentler for people who ask for less. Colours and fades stay (150ms); a fill fades in where it would cross,
+   an underline is there at once, and nothing slides, zooms, scales or loops ---------- */
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
 	*::after {
-		transition-duration: 0ms !important;
+		transition-property:
+			color, background-color, border-color, text-decoration-color, opacity !important;
+		transition-duration: 150ms !important;
+		transition-delay: 0ms !important;
 		animation: none !important;
+	}
+	.btn::before,
+	.nav-btn::before,
+	.lang::before,
+	.audience::before,
+	.tile-body::before,
+	.tm-bar,
+	.doc::before {
+		clip-path: none;
+		opacity: calc(var(--in) * (1 - var(--back)));
+	}
+	:is(.tile, .tm-card, .case-card, a:has(> .photo)):hover .photo,
+	.tile:hover :is(.tile-text, .tile-body > .icon),
+	.tm-card:hover .tm-info {
+		transform: none !important;
+	}
+	.audience-arrow,
+	:is(.btn, .nav-btn, .nav-menu-btn, .lang, .dialog-close, .up-remove):active {
+		scale: none !important;
 	}
 	.hero-video {
 		display: none;

@@ -55,7 +55,7 @@ const { id } = Astro.props
 			<div class="field">
 				<label class="text-base bold" for={`${id}-name`}>Your Name</label
 				><input
-					class="input text-base"
+					class="input input-lg text-base"
 					id={`${id}-name`}
 					name="name"
 					type="text"
@@ -67,7 +67,7 @@ const { id } = Astro.props
 			<div class="field">
 				<label class="text-base bold" for={`${id}-firm`}>Firm</label
 				><input
-					class="input text-base"
+					class="input input-lg text-base"
 					id={`${id}-firm`}
 					name="firm"
 					type="text"
@@ -79,7 +79,7 @@ const { id } = Astro.props
 			<div class="field ct-wide">
 				<label class="text-base bold" for={`${id}-email`}>Email Address</label
 				><input
-					class="input text-base"
+					class="input input-lg text-base"
 					id={`${id}-email`}
 					name="email"
 					type="email"
@@ -150,10 +150,16 @@ const { id } = Astro.props
 			</div>
 		</div>
 		<div class="ct-submit">
-			<button type="submit" class="btn btn-solid text-label">
+			<button type="submit" class="btn btn-primary btn-lg text-label">
 				<span class="btn-label">Submit</span
 				><span class="arrow" aria-hidden="true"
 					><span
+						><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+							<path
+								d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"
+								stroke="currentColor"
+								stroke-width="1.5"
+							/></svg
 						><svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 							<path
 								d="M9.333 12.667 14 8 9.333 3.333M14 8H1.333"

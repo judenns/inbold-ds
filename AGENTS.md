@@ -361,12 +361,13 @@ Repair in this order, stop at the first step that works:
   - `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)`: moving across the screen
   - `--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)`: drawer, sheet
   - `ease`: a colour on its own
-  - `linear`: a fill, a marquee
+  - `--ease-hover: cubic-bezier(0.215, 0.61, 0.355, 1)`: a hover fill that crosses a button or a card, a link's underline
+  - `linear`: a progress fill, a marquee
   - NEVER `ease-in` on UI
 
 - MUST: Durations:
   - press: 100–160ms
-  - hover, colour: 150ms
+  - hover, colour: 150ms; a fill that crosses its part 260ms (a button) or 360ms (a card), out in 200 or 280
   - tooltip: 125–200ms
   - dropdown: 150–250ms
   - menu, modal, drawer: 200–500ms
@@ -456,7 +457,7 @@ Repair in this order, stop at the first step that works:
 
 - MUST: A button's width comes from its label (`min-width`, never a fixed width). Translations run 30–40% longer.
 
-- MUST: Buttons and inputs match height. More heights are named variants (`sm`, `base`, `lg`), at most 3. A field and a button on one line share one height.
+- MUST: Buttons and inputs match height. More heights are named variants of one component (small, base, large: `.btn-sm`, `.btn`, `.btn-lg`), at most 3: never a new component, nor a height set by its place (`.form .btn`). A field and a button on one line share one height.
 
 - MUST: Navigation uses `<a>` (Cmd/Ctrl/middle-click work). NEVER `<div onClick>` for navigation.
 
