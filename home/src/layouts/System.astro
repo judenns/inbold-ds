@@ -15,6 +15,7 @@ interface Props {
 }
 const { title, project, groups, fontCss } = Astro.props
 const here = Astro.url.pathname.replace(/\/?$/, '/')
+const notes = `/${project.id}/design-system/notes/`
 ---
 
 <Base
@@ -46,6 +47,9 @@ const here = Astro.url.pathname.replace(/\/?$/, '/')
 		<div class="side-group">
 			<h2 id="nav-files">Project</h2>
 			<ul aria-labelledby="nav-files">
+				{import.meta.env.DEV && <li>
+					<a href={notes} aria-current={notes === here ? 'page' : undefined}>Notes</a>
+				</li>}
 				{project.url && <li><a href={`${project.url}/`}>Demo</a></li>}
 				<li><a href={`/${project.id}/DESIGN.md`}>DESIGN.md</a></li>
 				{project.url && <li><a href={`${project.url}/__ui-debug/`}>UI debug</a></li>}

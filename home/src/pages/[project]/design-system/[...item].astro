@@ -5,6 +5,7 @@ import Colors from '@/components/Colors.astro'
 import Copy from '@/components/Copy.astro'
 import Devices from '@/components/Devices.astro'
 import Motion from '@/components/Motion.astro'
+import Notes from '@/components/Notes.astro'
 import Preview from '@/components/Preview.astro'
 import Ramps from '@/components/Ramps.astro'
 import Spec from '@/components/Spec.astro'
@@ -34,6 +35,15 @@ export const getStaticPaths = async () =>
 			params: { project: project.id, item: `${p.kind}/${p.slug}` },
 			props: { project, guide: '', slug: `${p.kind}/${p.slug}` },
 		})),
+		// Written to the project's folder by the dev server (lib/notes.ts): not on the shipped site
+		...(import.meta.env.DEV
+			? [
+					{
+						params: { project: project.id, item: 'notes' },
+						props: { project, guide: 'notes', slug: '' },
+					},
+				]
+			: []),
 	])
 
 const { project, guide, slug } = Astro.props
@@ -133,7 +143,8 @@ const title = part?.label ?? cap(guide)
 
 	{guide && <div class="guide" data-device={guide === 'typography' ? 'laptop' : undefined}>
 		<div class="guide-head">
-			<h1>{title}</h1>
+			<h1 id={`${guide}-title`}>{title}</h1>
+			{guide === 'notes' && <span class="notes-state" id="notes-state" />}
 			{guide === 'typography' && <Devices chosen="laptop" />}
 			{motion && <Copy
 				text={await handoffOf(id)}
@@ -149,5 +160,6 @@ const title = part?.label ?? cap(guide)
 		{guide === 'typography' && <p class="lede">{families.join(', ')}</p>}
 		{guide === 'typography' && type.map((g) => <Spec {...g} />)}
 		{motion && <Motion {...motion} server={url} colors={tokens} />}
+		{guide === 'notes' && <Notes project={id} />}
 	</div>}
 </System>

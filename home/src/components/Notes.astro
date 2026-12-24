@@ -1,0 +1,22 @@
+---
+// A list of what needs updating, written here and kept in the project's NOTES.md (scripts/notes.ts, lib/notes.ts).
+interface Props {
+	project: string
+}
+const { project } = Astro.props
+---
+
+<div class="notes" data-project={project}>
+	<div class="notes-alert">
+		<p role="alert"></p>
+		<div class="notes-actions" hidden>
+			<button type="button" class="chip" data-keep="file">Load the file</button>
+			<button type="button" class="chip" data-keep="page">Keep this page</button>
+		</div>
+	</div>
+	<div class="notes-doc"></div>
+</div>
+
+<script>
+	import '@/scripts/notes'
+</script>

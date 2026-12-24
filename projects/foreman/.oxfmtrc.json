@@ -4,5 +4,6 @@
 	"singleQuote": true,
 	"semi": false,
 	"sortPackageJson": false,
+	"ignorePatterns": ["NOTES.md"],
 	"astro": { "compressHTML": "html" }
 }
