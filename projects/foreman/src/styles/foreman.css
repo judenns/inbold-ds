@@ -879,15 +879,16 @@ a:has(> .photo) > .photo {
 	-webkit-tap-highlight-color: transparent;
 }
 /* the hover fill of every button and card, a button's arrow and a link's underline: they come in from the start and, when the pointer leaves, go
-   on out at the end; they never run back. Three numbers drive them, each moved by a transition, so a change half way goes on
-   from where it is:
+   on out at the end; they never run back. Each way runs to its end before the other starts: a pointer that turns round half way
+   waits for it (site.js holds the part on or off with data-hold; without the script it turns round where it is). Three numbers
+   drive them, each moved by a transition:
    --in     the front edge: 0 to 1 on hover; home again, unseen, once the back edge has passed (the delay)
    --out    1 to 0 on hover, in step with --in, and back to 1 when the pointer leaves
    --lap    1 once the way in is over, until the way out is
    --tail   the back edge, from the first two: they add up to 1 on the way in, so it stays at 0; when the pointer leaves --in waits
-            and it grows up to it. A pointer that returns closes it from where it is
+            and it grows up to it
    --turn   for what leaves and comes in again (the arrow, a text link's line): 1 after the way in, 2 after the way out, and
-            0, 1 and 2 look the same. A pointer that leaves before the first is over only lets it finish
+            0, 1 and 2 look the same
    A part sets --fill (its colour). --wipe is the time, for the fill and for all that changes with it (the words' colour, a
    text that slides): shorter on the way out. Three steps, each 1.4 times the one before, by how far it goes: a button; a card,
    or a line that crosses once and is all that moves; a line that leaves and comes in again (two moves), with a photo's zoom */
@@ -946,29 +947,32 @@ a:has(> .photo) > .photo {
 	--wipe: 380ms;
 }
 @media (hover: hover) and (min-width: 80rem) {
-	:is(.btn, .nav-btn, .lang):hover {
+	:is(.btn, .nav-btn, .lang):is(:hover, [data-hold='on']):where(:not([data-hold='off'])) {
 		--wipe: 260ms;
 	}
-	:is(.audience, .tile, .tm-card, .doc, .nav-link, .ft-list a, .lang-list a):hover {
+	:is(.audience, .tile, .tm-card, .doc, .nav-link, .ft-list a, .lang-list a):is(
+			:hover,
+			[data-hold='on']
+		):where(:not([data-hold='off'])) {
 		--wipe: 360ms;
 	}
-	.link:hover,
-	.case-card:hover .link {
+	a.link:is(:hover, [data-hold='on']):where(:not([data-hold='off'])),
+	.case-card:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) .link {
 		--wipe: 500ms;
 	}
-	.btn:not(:disabled):hover::before,
-	.btn:not(:disabled):hover .arrow span,
-	.nav-btn:hover::before,
-	.lang:hover::before,
-	.audience:hover::before,
-	.tile:hover .tile-body::before,
-	.tm-card:hover .tm-bar,
-	.doc:hover::before,
-	.link:hover,
-	.case-card:hover .link,
-	.nav-link:hover,
-	.ft-list a:hover,
-	.lang-list a:hover {
+	.btn:not(:disabled):is(:hover, [data-hold='on']):where(:not([data-hold='off']))::before,
+	.btn:not(:disabled):is(:hover, [data-hold='on']):where(:not([data-hold='off'])) .arrow span,
+	.nav-btn:is(:hover, [data-hold='on']):where(:not([data-hold='off']))::before,
+	.lang:is(:hover, [data-hold='on']):where(:not([data-hold='off']))::before,
+	.audience:is(:hover, [data-hold='on']):where(:not([data-hold='off']))::before,
+	.tile:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) .tile-body::before,
+	.tm-card:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) .tm-bar,
+	.doc:is(:hover, [data-hold='on']):where(:not([data-hold='off']))::before,
+	a.link:is(:hover, [data-hold='on']):where(:not([data-hold='off'])),
+	.case-card:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) .link,
+	.nav-link:is(:hover, [data-hold='on']):where(:not([data-hold='off'])),
+	.ft-list a:is(:hover, [data-hold='on']):where(:not([data-hold='off'])),
+	.lang-list a:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) {
 		--in: 1;
 		--out: 0;
 		--lap: 1;
@@ -1031,7 +1035,7 @@ a:has(> .photo) > .photo {
 	color: var(--txt-brand);
 }
 @media (hover: hover) and (min-width: 80rem) {
-	.btn-outline:not(:disabled):hover {
+	.btn-outline:not(:disabled):is(:hover, [data-hold='on']):where(:not([data-hold='off'])) {
 		color: var(--txt-white);
 	}
 }
@@ -1225,7 +1229,7 @@ a:has(> .photo) > .photo {
 	background-color: var(--bg-default);
 } /* in the red menu: white, its links red */
 @media (hover: hover) and (min-width: 80rem) {
-	.lang:hover {
+	.lang:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) {
 		color: var(--txt-brand);
 	}
 }
@@ -1245,10 +1249,10 @@ a:has(> .photo) > .photo {
 		transform: scale(1.05);
 		transition-duration: 500ms;
 	}
-	.nav-btn-line:hover {
+	.nav-btn-line:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) {
 		color: var(--txt-brand);
 	}
-	.nav-btn-white:hover {
+	.nav-btn-white:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) {
 		color: var(--txt-white);
 	}
 }
@@ -1641,10 +1645,10 @@ a:has(> .photo) > .photo {
 	height: 24px;
 }
 @media (hover: hover) and (min-width: 80rem) {
-	.audience:hover {
+	.audience:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) {
 		color: var(--txt-brand);
 	}
-	.audience:hover .audience-arrow {
+	.audience:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) .audience-arrow {
 		scale: 1.0833;
 		border-color: var(--bd-brand);
 		background-color: var(--bg-brand);
@@ -1769,7 +1773,7 @@ a:has(> .photo) > .photo {
 	row-gap: var(--subsection-gap);
 }
 @media (hover: hover) and (min-width: 80rem) {
-	.case-card:hover .photo {
+	.case-card:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) .photo {
 		transform: scale(1.05);
 		transition-duration: 500ms;
 	}
@@ -1990,15 +1994,15 @@ a:has(> .photo) > .photo {
 	transition: color var(--wipe) var(--ease-hover);
 }
 @media (hover: hover) and (min-width: 80rem) {
-	.tile:hover .tile-text {
+	.tile:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) .tile-text {
 		transform: translateX(12px);
 	}
-	.tile:hover .tile-text,
-	.tile:hover .tile-name,
-	.tile:hover .tile-body > .icon {
+	.tile:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) .tile-text,
+	.tile:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) .tile-name,
+	.tile:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) .tile-body > .icon {
 		color: var(--txt-white);
 	}
-	.tile:hover .photo {
+	.tile:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) .photo {
 		transform: scale(1.05);
 		transition-duration: 500ms;
 	}
@@ -2652,9 +2656,12 @@ a:has(> .photo) > .photo {
 		clip-path: none;
 		opacity: var(--in);
 	}
-	:is(.tile, .tm-card, .case-card, a:has(> .photo)):hover .photo,
-	.tile:hover :is(.tile-text, .tile-body > .icon),
-	.tm-card:hover .tm-info {
+	:is(.tile, .tm-card, .case-card):is(:hover, [data-hold='on']):where(:not([data-hold='off']))
+		.photo,
+	a:has(> .photo):hover .photo,
+	.tile:is(:hover, [data-hold='on']):where(:not([data-hold='off']))
+		:is(.tile-text, .tile-body > .icon),
+	.tm-card:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) .tm-info {
 		transform: none !important;
 	}
 	.audience-arrow,

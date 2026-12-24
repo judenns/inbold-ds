@@ -19,6 +19,37 @@
 	update()
 }
 
+// ---------- the hovers that move on (foreman.css, "the hover fill"): each way runs to its end before the other starts ----------
+// The pointer may come and go faster than a fill crosses; turned round half way, the fill would run back or start in the
+// middle. data-hold keeps the part on or off from the start of its fill to the end, then it follows the pointer again. It is
+// set at the start, not when the pointer turns round: by then the browser may have turned the fill already
+{
+	const PARTS =
+		'.btn, .nav-btn, .lang, .audience, .tile, .tm-card, .doc, .case-card, .nav-link, a.link, .ft-list a, .lang-list a'
+	const NUMBERS = ['--in', '--out', '--lap']
+	const busy = new WeakSet()
+	const run = (part, on) => {
+		busy.add(part)
+		part.setAttribute('data-hold', on ? 'on' : 'off')
+		// None under reduced motion: it is over at once
+		const fills = part
+			.getAnimations({ subtree: true })
+			.filter((a) => NUMBERS.includes(a.transitionProperty))
+		Promise.allSettled(fills.map((a) => a.finished)).then(() => {
+			const over = part.matches(':hover')
+			if (over !== on) return run(part, over)
+			busy.delete(part)
+			part.removeAttribute('data-hold')
+		})
+	}
+	const onPointer = (e) => {
+		if (e.pointerType === 'touch' || !(e.target instanceof Element)) return
+		if (e.target.matches(PARTS) && !busy.has(e.target)) run(e.target, e.type === 'pointerenter')
+	}
+	document.addEventListener('pointerenter', onPointer, true)
+	document.addEventListener('pointerleave', onPointer, true)
+}
+
 // ---------- the contact dialog: opened by every [data-open-contact], and by #contact in the address ----------
 {
 	const dialog = document.getElementById('contact')

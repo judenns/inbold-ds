@@ -388,7 +388,7 @@ Repair in this order, stop at the first step that works:
 
 - MUST: `transform-origin` where the motion physically starts (a popover from its trigger). SVG transforms on a `<g>` with `transform-box: fill-box`.
 
-- MUST: States use transitions (they interrupt and reverse); keyframes only for one-time entrances.
+- MUST: States use transitions (they interrupt and reverse); keyframes only for one-time entrances. Exception: a hover fill that moves on (in from the start, out at the end) cannot reverse; it finishes its way, then follows the pointer. Test it with the pointer going in and out fast.
 
 - MUST: State changes on the click, never when an animation ends. An overlay gets `pointer-events: none` as soon as it starts closing.
 

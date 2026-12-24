@@ -142,15 +142,15 @@
 	color: var(--txt-brand);
 }
 @media (hover: hover) and (min-width: 80rem) {
-	.tm-card:hover .tm-text > :not(.tm-bar),
-	.tm-card:hover .tm-role,
-	.tm-card:hover .ct-links {
+	.tm-card:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) .tm-text > :not(.tm-bar),
+	.tm-card:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) .tm-role,
+	.tm-card:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) .ct-links {
 		color: var(--txt-white);
 	}
-	.tm-card:hover .tm-info {
+	.tm-card:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) .tm-info {
 		transform: translateX(8px);
 	}
-	.tm-card:hover .photo {
+	.tm-card:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) .photo {
 		transform: scale(1.05);
 		transition-duration: 500ms;
 	}
@@ -1689,10 +1689,10 @@
 	}
 }
 @media (hover: hover) and (min-width: 80rem) {
-	.tile:hover .tile-body > .icon {
+	.tile:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) .tile-body > .icon {
 		transform: translateX(16px);
 	}
-	.tile:hover .photo {
+	.tile:is(:hover, [data-hold='on']):where(:not([data-hold='off'])) .photo {
 		transform: scale(1.075);
 	}
 }
