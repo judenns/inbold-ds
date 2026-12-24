@@ -508,7 +508,7 @@ Flat: no shadows on a surface (the one shadow is under Home's hero intro, over t
 
 ## Motion
 
-The four tables make the design system's Motion page, and its “Copy for agent” buttons: an element's props, its rule (By part), its code, and what the staging site needs (`handoff/motion.md`). The rules take their times from the tables: “Card” is 360ms in and 280ms out.
+The four tables make the design system's Motion page, and what its “Copy for agent” button copies: each element's props, its rule (By part), its code, and what the staging site needs (`handoff/motion.md`). The rules take their times from the tables: “Card” is 360ms in and 280ms out.
 
 ### Easing
 

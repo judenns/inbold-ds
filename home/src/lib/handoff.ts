@@ -1,17 +1,9 @@
-// The prompt a motion's "Copy for agent" button copies: what moves, its props, markup, CSS and script, for an agent that works
-// in the site's own repository. All of it is read from the project; what that site has of its own is in the project's
-// handoff/motion.md: a start for every prompt, then a "## <Element>" section for each.
+// The prompt the Motion page's "Copy for agent" button copies: what moves, its props, markup, CSS and script, for an agent that
+// works in the site's own repository. All of it is read from the project; what that site has of its own is in the project's
+// handoff/motion.md: how to work there, then a "## <Element>" section for each.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { getProjects, projectPath } from './projects'
-import {
-	cssOf,
-	cssVars,
-	firstMarkup,
-	linesUnder,
-	motionOf,
-	type Moving,
-	type Scrolling,
-} from './system'
+import { cssOf, cssVars, firstMarkup, linesUnder, motionOf } from './system'
 
 interface Rule {
 	/** The queries around it */
@@ -72,16 +64,17 @@ function narrow(selector: string, classes: Set<string>) {
 		.join(',\n')
 }
 
-/** The CSS that moves these classes, with the @property and @keyframes it uses. All of it, for classes that are only about it */
-function motionCss(css: string, classes: Set<string>, all = false) {
+/** The CSS that moves these classes, with the @property and @keyframes it uses. `whole`: those that are only about it, whose
+ * rules are kept as they are */
+function motionCss(css: string, classes: Set<string>, whole: Set<string>) {
 	const rules = rulesOf(css)
 	const kept = rules.flatMap((rule) => {
 		if (rule.selector.startsWith('@') || rule.at.some((a) => a.startsWith('@keyframes'))) return []
 		const selector = narrow(rule.selector, classes)
 		if (!selector) return []
-		const whole = all || WHOLE.test(selector)
-		if (!whole && !rule.declarations.some((d) => MOVES.test(d))) return []
-		const declarations = rule.declarations.filter((d) => whole || MOVES.test(d) || WITH.test(d))
+		const all = WHOLE.test(selector) || classesIn(selector).some((c) => whole.has(c))
+		if (!all && !rule.declarations.some((d) => MOVES.test(d))) return []
+		const declarations = rule.declarations.filter((d) => all || MOVES.test(d) || WITH.test(d))
 		return [{ ...rule, selector, declarations }]
 	})
 	const text = kept.flatMap((r) => r.declarations).join('\n')
@@ -134,68 +127,66 @@ function ruleOf(lines: string[], name: string) {
 	return [lines[from], ...rest.slice(0, end < 0 ? undefined : end)]
 }
 
-/** handoff/motion.md: its start, and the section whose heading names this element */
-function notesOf(id: string, element: string) {
-	const file = projectPath(id, 'handoff', 'motion.md')
-	if (!existsSync(file)) return { start: '', own: '' }
-	const [start, ...sections] = readFileSync(file, 'utf8').split(/^## /m)
-	const own = sections.find((s) => s.split('\n')[0].split(', ').includes(element))
-	return { start: start.trim(), own: own?.slice(own.indexOf('\n')).trim() ?? '' }
-}
-
 const fence = (lang: string, code: string) => `\`\`\`${lang}\n${code}\n\`\`\``
+const table = (head: string[], rows: string[][]) =>
+	[head, head.map(() => '---'), ...rows].map((r) => `| ${r.join(' | ')} |`).join('\n')
+const classesIn = (selector: string) => [...selector.matchAll(/\.([\w-]+)/g)].map((m) => m[1])
 
-export async function handoffOf(id: string, motion: Moving | Scrolling) {
+export async function handoffOf(id: string) {
 	const project = (await getProjects()).find((p) => p.id === id)!
+	const { curves, durations, examples, scrolling } = motionOf(id)
 	const lines = linesUnder(id, 'Motion')
 	const css = cssOf(id)
 	const vars = cssVars(id)
-	const { curves, durations } = motionOf(id)
-	const hovers = 'durations' in motion
 
-	const markup = firstMarkup(id, motion.page, motion.selector)
-	const classes = new Set([...motion.selector.matchAll(/\.([\w-]+)/g)].map((m) => m[1]))
+	const markup = [...examples, ...scrolling].map((m) => ({
+		name: m.name,
+		html: firstMarkup(id, m.page, m.selector),
+	}))
 	// A page's section is moved by its own class; a control by those of its parts too
-	if (hovers)
-		for (const [, value] of markup.matchAll(/\sclass="([^"]*)"/g))
-			for (const name of value.split(/\s+/)) if (!/^(text-|icon$|$)/.test(name)) classes.add(name)
-
-	const code = motionCss(css, classes, !hovers)
+	const sections = new Set(scrolling.flatMap((m) => classesIn(m.selector)))
+	const controls = markup
+		.slice(0, examples.length)
+		.flatMap(({ html }) => [...html.matchAll(/\sclass="([^"]*)"/g)])
+		.flatMap(([, value]) => value.split(/\s+/))
+		.filter((name) => !/^(text-|icon$|$)/.test(name))
+	const code = motionCss(css, new Set([...controls, ...sections]), sections)
 	const script = scriptFor(id, code)
 	const tokens = [...new Set([...code.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]))].filter((t) =>
 		vars.has(t),
 	)
 
-	const props = hovers
-		? durations
-				.filter((d) => motion.durations.includes(d.name))
-				.map((d) => {
-					const value = curves.find((c) => c.name === d.easing)?.value
-					return [d.name, `${d.in} in, ${d.out} out, ${d.easing}${value ? ` = ${value}` : ''}`]
-				})
-		: motion.props
-	const rules = [
-		...ruleOf(lines, motion.rule),
-		...(hovers
-			? [...motion.durations, 'A hover moves on', 'Hover is desktop only', 'Reduced motion']
-					.filter((name) => name !== motion.rule)
-					.flatMap((name) => ruleOf(lines, name))
-			: []),
-	]
+	const names = new Set([
+		...examples.flatMap((e) => [e.rule, ...e.durations]),
+		...(examples.length ? ['A hover moves on', 'Hover is desktop only', 'Reduced motion'] : []),
+		...scrolling.map((s) => s.name),
+	])
+	const props = examples.flatMap((e) =>
+		durations
+			.filter((d) => e.durations.includes(d.name))
+			.map((d) => {
+				const curve = curves.find((c) => c.name === d.easing)?.value
+				return [e.name, d.name, d.in, d.out, d.easing + (curve ? ` = ${curve}` : '')]
+			}),
+	)
 	// A colour points at a step of its ramp: its value
 	const valueOf = (value: string): string =>
 		value.replaceAll(/var\((--[\w-]+)\)/g, (all, name) =>
 			vars.has(name) ? valueOf(vars.get(name)!) : all,
 		)
-	const { start, own } = notesOf(id, motion.name)
+	const file = projectPath(id, 'handoff', 'motion.md')
+	const [start, ...notes] = existsSync(file) ? readFileSync(file, 'utf8').split(/^## /m) : ['']
 
 	return [
-		`# ${project.title}: ${motion.name}, a motion to bring to the site`,
-		start,
-		`## What it does\n\n${rules.join('\n')}`,
-		`## Props\n\n| Prop | Value |\n| --- | --- |\n${props.map((row) => `| ${row.join(' | ')} |`).join('\n')}`,
-		own && `## On the site\n\n${own}`,
-		`## Markup, as in the design system\n\n${fence('html', markup)}`,
+		`# ${project.title}: its motion, to bring to the site`,
+		start.trim(),
+		`## What it does\n\n${[...names].flatMap((name) => ruleOf(lines, name)).join('\n')}`,
+		'## Props',
+		props.length && table(['Element', 'Motion', 'In', 'Out', 'Easing'], props),
+		...scrolling.map((s) => table([s.name, 'Value'], s.props)),
+		notes.length && `## On the site\n\n${notes.map((n) => `### ${n.trim()}`).join('\n\n')}`,
+		'## Markup, as in the design system',
+		...markup.map(({ name, html }) => `### ${name}\n\n${fence('html', html)}`),
 		`## CSS\n\n${fence('css', code)}`,
 		tokens.length &&
 			`Tokens it reads. Add to \`:root\` those the site does not have:\n\n${fence(

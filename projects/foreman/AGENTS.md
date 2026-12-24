@@ -24,7 +24,7 @@
 - UI debug: `pnpm ui-debug foreman [mobile|tablet|desktop]`, then `/__ui-debug`: every page at the popular viewports of each device, side by side, as layout alone (greys, no motion, no hover: `tools/ui-debug/plain.js`), for finding layout bugs. Colours, motion and hover are on the demo's own pages and in the design system. A layout change asked for in review goes into `src/styles/patterns.css` and `DESIGN.md` (skill `inbold-derive-responsive`); staging takes it later, by hand.
 
 - Handoff prompts, `handoff/*.md`: for another person's agent, working on the staging site, whose markup differs from this demo's. Their selectors are staging's, measured there.
-  - `motion.md`: what staging needs for each motion. The design system's Motion page adds it to the prompt its “Copy for agent” buttons copy (`home/src/lib/handoff.ts`): a start for all, then a section named as in `DESIGN.md`'s Examples and On scroll tables. A new row there gets a section here
+  - `motion.md`: what staging needs for each motion. The design system's Motion page adds it to the prompt its “Copy for agent” button copies (`home/src/lib/handoff.ts`): how to work there, then a section for each element in `DESIGN.md`'s Examples and On scroll tables. A new row there gets a section here
   - `tablet-staging.md`: `patterns.css`'s tablet layouts. Staging has them (its `site.css`, section 9): kept as a record
 
 - Shipped for review: https://inbold-ds.pages.dev/foreman/demo/, UI debug at https://inbold-ds.pages.dev/foreman/demo/__ui-debug/, with the design system on one site (Cloudflare Pages `inbold-ds`). After a change, ship again: `pnpm ship`.

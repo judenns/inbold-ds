@@ -189,6 +189,10 @@ code {
 	justify-content: space-between;
 	gap: 12px;
 }
+/* Beside the title, not across from it */
+.guide-head .copy {
+	margin-inline-end: auto;
+}
 /* A name to copy: quiet until it is pointed at */
 .token {
 	min-height: 28px;
@@ -495,12 +499,10 @@ code {
 .example-head {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: center;
-	gap: 4px 12px;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0 16px;
 	margin-bottom: 8px;
-}
-.example-head .copy {
-	margin-inline-start: auto;
 }
 .example-head h3 {
 	margin: 0;

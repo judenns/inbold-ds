@@ -9,6 +9,7 @@ import Preview from '@/components/Preview.astro'
 import Ramps from '@/components/Ramps.astro'
 import Spec from '@/components/Spec.astro'
 import System from '@/layouts/System.astro'
+import { handoffOf } from '@/lib/handoff'
 import { fontCssOf, getProjects } from '@/lib/projects'
 import {
 	caseOf,
@@ -134,11 +135,19 @@ const title = part?.label ?? cap(guide)
 		<div class="guide-head">
 			<h1>{title}</h1>
 			{guide === 'typography' && <Devices chosen="laptop" />}
+			{motion && <Copy
+				text={await handoffOf(id)}
+				class="chip"
+				label="Copy the motion for an agent"
+				says="the motion for an agent"
+			>
+				Copy for agent
+			</Copy>}
 		</div>
 		{guide === 'colors' && <Ramps ramps={rampsOf(names)} />}
 		{guide === 'colors' && colors.map((g) => <Colors {...g} />)}
 		{guide === 'typography' && <p class="lede">{families.join(', ')}</p>}
 		{guide === 'typography' && type.map((g) => <Spec {...g} />)}
-		{motion && <Motion id={id} {...motion} server={url} colors={tokens} />}
+		{motion && <Motion {...motion} server={url} colors={tokens} />}
 	</div>}
 </System>

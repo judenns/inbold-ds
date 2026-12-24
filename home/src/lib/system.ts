@@ -470,7 +470,6 @@ export interface Scrolling {
 	name: string
 	selector: string
 	page: string
-	rule: string
 	/** How fast, against the page */
 	speed: string
 	/** The table's other columns: name and value */
@@ -502,7 +501,7 @@ export function motionOf(id: string) {
 	}))
 	const scrolling = rows(['Element', 'Selector', 'Speed']).map((r): Scrolling => {
 		const { Element: name, Selector: selector, Page: page, ...props } = r
-		return { name, selector, page, rule: name, speed: r.Speed, props: Object.entries(props) }
+		return { name, selector, page, speed: r.Speed, props: Object.entries(props) }
 	})
 	return { curves, durations, examples, scrolling }
 }

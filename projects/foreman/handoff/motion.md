@@ -1,7 +1,7 @@
-Paste this whole file into your coding agent, working in the staging site's repository (the site at https://inbold-a-s.github.io/foreman-staging/). See it move first: https://inbold-ds.pages.dev/foreman/design-system/styleguide/motion/
+Paste all of this into your coding agent, working in the staging site's repository (the site at https://inbold-a-s.github.io/foreman-staging/). See it move first: https://inbold-ds.pages.dev/foreman/design-system/styleguide/motion/
 
 - `assets/css/base.css` is the designer's stylesheet: never edit it. `assets/css/site.css` is generated from `src/site.css` by `tools/build_css.py`: add the CSS at the end of `src/site.css`, then run the build.
-- The script, where there is one, goes at the end of `assets/js/foreman-ui.js`, once, whichever motions you bring.
+- The script goes at the end of `assets/js/foreman-ui.js`.
 - The markup below is the design system's. Keep the site's own text, links and class names; change only what "On the site" says.
 - Check at 1440 and 390: in and out, slowly and fast, with the keyboard, and with `prefers-reduced-motion: reduce`. No sideways scroll, nothing else on the page changed.
 
@@ -32,7 +32,6 @@ Paste this whole file into your coding agent, working in the staging site's repo
 
 ## Hero card, Our approach card
 
-- The two are one part, `.audience`: bring it once.
 - The old fill slides in from outside the card. Put it in its place, after the CSS below:
 
 ```css
