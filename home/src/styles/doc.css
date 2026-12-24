@@ -2,7 +2,7 @@
  * groups it, no lines; the levels and the step numbers hang in the margin where there is one. */
 .doc-page {
 	display: grid;
-	gap: 0 168px;
+	gap: 0 152px;
 }
 
 /* ---------- contents ---------- */
@@ -217,11 +217,9 @@
 	.level,
 	.doc > ol > li > p:first-child::before {
 		display: inline-block;
-		width: 88px;
-		margin-inline: -88px 0;
-	}
-	.doc > ol > li > p:first-child::before {
-		padding-inline-end: 16px;
+		width: 80px;
+		margin-inline: -80px 0;
+		padding-inline-end: 12px;
 		text-align: end;
 	}
 }
