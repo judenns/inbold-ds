@@ -423,9 +423,11 @@ Mobile lines are `Designed` (Figma's Mobile frames). A Tablet line marked **Appr
 - **P-HERO-PAGE**
   - Tablet: title and side text stacked; side by side (4 and 4) from 64rem.
   - Mobile: a photo at least 2:3 under the bar, every text inside it at its foot, over the darker shade: the title, then 32 under it the eyebrow and the intro (at `base`). With `.hero-fade` the photo fades into a black block: the title over its foot, the intro on the black.
+  - Mobile, from 480: as on tablet, 564 tall with the text at its foot, on the phone's type and shade (a case: the tablet's shade).
 - **P-HERO-HOME**
   - Tablet: the title, then the intro (side by side from 64rem); the audience cards as rows, one a row: the title (`h5`) and a small arrow. Below 64rem the three are one block at the video's foot: the side text 32 under the title, its line 8 over the intro, the rows 32 under it, 40 under the rows. **Approved**
   - Mobile: the video 4:5 under the bar, the title at its top and the intro at its foot; the audience rows under it, on black.
+  - Mobile, from 480: as on tablet, the window's height (`100svh`), the title, the intro and the rows one block at its foot.
 - **P-SPLIT, P-SPLIT-HEAD, P-NEXT-STEPS**
   - Tablet, below 64rem: stacked in their HTML order; the photo keeps its ratio (but 1:1 and 16:15, which go 3:2); a P-SPLIT's paragraph across the whole content width, like the photo over it; the paragraph and the documents 40 under what is over them. **Approved**
   - Tablet, from 64rem: side by side (4 and 4). A P-SPLIT's photo is square and its text a column as tall: the paragraph 32 under the head, documents 64 under the paragraph, figures (P-NUMBERS) at the column's foot, level with the photo's bottom and at least 32 under the head. **Approved**
@@ -765,6 +767,7 @@ The last check, for every block; the full rule is in the section named, or in `A
 
 Choices a rule did not settle, newest first: date · not X, use Y · why · who. An agent follows them like a pattern's own rule.
 
+- **24 Dec 2026 · a hero from 480 to 767, not on staging yet** (found by Ludens at 735; the layout derived from tablet): not a height that grows with the width (125vw on Home, 150 to 174vw on the other pages), use the tablet hero from 480: `100svh` on Home, 564 elsewhere. Why: at 735 the photo ran 919 tall in a window of 844, and Home's intro and audience rows, or a page's title, fell under the fold. An iPad mini held upright is 744 wide: a tablet, below the tablet breakpoint. A height in `vw` holds only on a phone, below 480.
 - **24 Dec 2026 · footer links at a button's time, not on staging yet** (Ludens): not a nav link's 360 (280 out), use 260 (200 out). Why: the links are stacked 10 apart, so a pointer going down the list lights them all, and at 360 they lagged behind it. The nav keeps 360.
 - **24 Dec 2026 · a hero's parallax is an example, not on staging** (Ludens): not on every page's hero, use one example on the design system's Motion page, with a photo from staging (Investment criteria's Munttoren). UI debug and the design system's parts leave it out.
 - **24 Dec 2026 · a colour points at a step, not on staging yet** (Ludens): not a token with a hex of its own (`--txt-muted: #717178`), use a step of the ramp (neutral 500, #717179); not brand 50 at #F8EEEE, use Figma's #FDF4F3; not the brand red at #8D1B1D, as Figma's Text, BG and Border Brand have it, use brand 700, #8D191D. Why: Figma's Colors page has the two full ramps, and the CSS had only six of the brand's steps.

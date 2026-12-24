@@ -47,6 +47,62 @@
 	}
 }
 
+/* ---------- a hero from 480 to 767 (a wide phone, an iPad mini upright at 744): as on tablet. The phone's hero is as tall as the
+   page is wide (125 to 174vw), so from 480 its foot, with the title or the intro, left the window ---------- */
+@media (min-width: 30rem) and (max-width: 47.99rem) {
+	.hero {
+		min-height: 564px; /* 480 under the bar's 84, as at 768 */
+		margin-block-start: -64px;
+		padding-block: 204px 60px;
+	}
+	.hero .hero-img,
+	.hero::after {
+		inset: 0;
+		height: 100%;
+	}
+	/* Home: the window's height, the title, the intro and the audience rows one block at its foot */
+	.hero.hero-home {
+		justify-content: flex-end;
+		min-height: 100svh;
+		padding-block-end: 40px;
+	}
+	.hero-home .site-grid {
+		row-gap: 32px;
+		min-height: 0;
+	}
+	.hero-home .audiences {
+		margin-block-start: 32px;
+	}
+	/* the phone's shades hold under a text at the foot, but these two: Home's text starts higher, a case's title too */
+	.hero-home::after {
+		background-image: linear-gradient(
+			180deg,
+			rgb(0 0 0 / 0.1) 0%,
+			rgb(0 0 0 / 0.55) 40%,
+			rgb(0 0 0 / 0.55) 100%
+		);
+	}
+	.hero-case::after {
+		background-image: linear-gradient(180deg, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0.8) 100%);
+	}
+	/* the crops of the wide photo, not the phone's upright one */
+	.hero-ap .hero-img {
+		object-position: 50% 17.45%;
+	}
+	.hero-ic .hero-img {
+		object-position: 50% 39.4%;
+	}
+	.hero-inv .hero-img {
+		object-position: 50% 23.7%;
+	}
+	.hero-team:not(.hero-inv) .hero-img {
+		object-position: 50% 53.4%;
+	}
+	.hero-case .hero-img {
+		object-position: 50% 50%;
+	}
+}
+
 /* ---------- .hero-parallax (DESIGN.md: Motion, On scroll): the photo leaves the window slower than its hero. An example, on no
    page of the site. .hero-img is the frame, with the page's crop, and the photo moves in it ---------- */
 .hero-parallax > .hero-img {
