@@ -12,6 +12,10 @@ import { DEVICES } from './lib/devices.mjs'
 import { pagesOf } from './lib/project.mjs'
 
 const ROUTE = '/__ui-debug'
+/** The dev server restarts when one of these changes: the board's own server code, and what goes into every page's <head> */
+const WATCHED = ['./index.mjs', './lib/project.mjs', './preview.js', './plain.js'].map((file) =>
+	fileURLToPath(new URL(file, import.meta.url)),
+)
 
 const send = (res, status, data) => {
 	res.statusCode = status
@@ -36,6 +40,8 @@ function api(getRoot) {
 	return {
 		name: 'inbold-ui-debug-api',
 		configureServer(server) {
+			// These files are outside the project, where Vite does not look: without this a change waits for the next start
+			server.watcher.add(WATCHED)
 			server.middlewares.use(`${ROUTE}/api`, async (req, res) => {
 				const root = getRoot()
 				try {
@@ -71,14 +77,10 @@ export default function uiDebug() {
 				}
 				if (command !== 'dev') return
 				root = fileURLToPath(config.root)
-				// The dev server restarts when the board's own server code changes
-				addWatchFile(new URL('./index.mjs', import.meta.url))
-				addWatchFile(new URL('./lib/project.mjs', import.meta.url))
+				for (const file of WATCHED) addWatchFile(file)
 				injectRoute({ pattern: ROUTE, entrypoint: '@inbold/ui-debug/board.astro' })
 				// ?ui-only: one part of a page on its own, for the design system's previews (home/)
-				addWatchFile(new URL('./preview.js', import.meta.url))
-				// The board's frames: layout alone
-				addWatchFile(new URL('./plain.js', import.meta.url))
+				// (preview.js), and the board's frames: layout alone (plain.js)
 				inject()
 				updateConfig({ vite: { plugins: [api(() => root)] } })
 			},
