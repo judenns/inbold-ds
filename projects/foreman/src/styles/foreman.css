@@ -243,7 +243,12 @@ h6,
 
 :root {
 	/* primitives: use the semantic colors below */
-	--brand-50: #f8eeee; /* Background/Brand Muted (Figma 2026-12-18 round 2) */
+	--brand-50: #fdf4f3;
+	--brand-100: #fce0dd;
+	--brand-200: #fbc9c4;
+	--brand-300: #f8a39b;
+	--brand-400: #f6716a;
+	--brand-500: #e5383b;
 	--brand-600: #b82429;
 	--brand-700: #8d191d;
 	--brand-800: #7e1b23;
@@ -263,9 +268,9 @@ h6,
 	--neutral-950: #000000;
 
 	/* text */
-	--txt-strong: #000;
+	--txt-strong: var(--neutral-950);
 	--txt-default: var(--neutral-700);
-	--txt-light: #717178; /* Text Light (Figma colour usage, 2026-12-18) */
+	--txt-muted: var(--neutral-500);
 	--txt-success: #387c42; /* the upload's done check (Contact / Done Upload, 2026-12-18) */
 	--txt-brand: var(--brand-700);
 	--txt-white: #fff;
@@ -414,9 +419,6 @@ a {
 .bold {
 	font-weight: 500;
 } /* the bold variants of Body Large, Default and Small (Regular + Medium): .text-lg.bold etc. */
-.light {
-	color: var(--txt-light);
-}
 .icon {
 	flex-shrink: 0;
 	width: 16px;
@@ -1344,20 +1346,19 @@ a:has(> .photo) > .photo {
 	border: 1px solid var(--bd-strong);
 	border-radius: 0;
 	color: var(--txt-strong);
-	background-color: var(--bg-default);
+	background-color: #fff;
 	font: inherit;
 	font-size: max(16px, 1em);
 }
-/* the sizes, as tall as the buttons'. Base (no class): 48 tall from 1280, 44 at 390. Large (the deal form): 64 and 56, white with a
-   light edge */
+/* the sizes, as tall as the buttons'. Base (no class): 48 tall from 1280, 44 at 390. Large (the deal form): 64 and 56, with a light
+   edge. Both white */
 .input-lg {
 	min-height: clamp(56px, 52.5px + 0.899vw, 64px);
 	padding: 16px;
 	border-color: var(--bd-default);
-	background-color: #fff;
 }
-.input-lg::placeholder {
-	color: var(--txt-light);
+.input::placeholder {
+	color: var(--txt-muted);
 	opacity: 1;
 }
 @media (max-width: 47.99rem) {

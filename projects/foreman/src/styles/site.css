@@ -46,7 +46,7 @@
 }
 
 /* team grid (Team, Figma 2026-12-18): 4:5 photos, four a row on desktop (20 apart, rows 100 apart), one on a phone (60 apart);
-   16 under the photo the text row: the name (h5) over the role line (Text Light, its words 9 apart), 16 under them Email and
+   16 under the photo the text row: the name (h5) over the role line (--txt-muted, its words 9 apart), 16 under them Email and
    LinkedIn (underlined), a 24 arrow 40 in from the right. On hover (kept from before, Figma has none) a red bar under the text */
 .tm-grid {
 	display: grid;
@@ -119,7 +119,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0 9px;
-	color: var(--txt-light);
+	color: var(--txt-muted);
 	text-transform: uppercase;
 }
 .tm-text .ct-links {
@@ -1016,7 +1016,7 @@
 	margin-inline-start: auto;
 	padding: 0;
 	border: 0;
-	color: var(--txt-light);
+	color: var(--txt-muted);
 	background: none;
 	cursor: pointer;
 	transition:
@@ -1300,7 +1300,7 @@
 	gap: clamp(8px, 10.6px - 0.16vw, 10px);
 }
 .fund-fact dt {
-	color: var(--txt-light);
+	color: var(--txt-muted);
 }
 .fund-fact dd {
 	color: var(--txt-strong);

@@ -15,8 +15,8 @@ colors:
   'bd-white': '#ffffff'
   'bg-brand-hover': '#b82429'
   'bg-highlight': '#edeee1'
-  'txt-light': '#717178'
-  'bg-brand-muted': '#f8eeee'
+  'txt-muted': '#717179'
+  'bg-brand-muted': '#fdf4f3'
   'bg-white': '#ffffff'
   'bg-brand-light': '#b82429'
   'txt-success': '#387c42'
@@ -147,7 +147,7 @@ components:
     textColor: '{colors.txt-brand}'
     typography: '{typography.label}'
   'field':
-    backgroundColor: '{colors.bg-default}'
+    backgroundColor: '{colors.bg-white}'
     textColor: '{colors.txt-strong}'
     typography: '{typography.sm}'
     rounded: '{rounded.none}'
@@ -176,7 +176,7 @@ components:
     height: 64px
     padding: 16px
   'field-example':
-    textColor: '{colors.txt-light}'
+    textColor: '{colors.txt-muted}'
   'upload':
     backgroundColor: '{colors.bg-white}'
     textColor: '{colors.txt-brand}'
@@ -199,7 +199,7 @@ components:
     rounded: '{rounded.none}'
     padding: 20px
   'person-role':
-    textColor: '{colors.txt-light}'
+    textColor: '{colors.txt-muted}'
     typography: '{typography.sm}'
   'download-row':
     textColor: '{colors.txt-brand}'
@@ -241,26 +241,42 @@ When two rules disagree, the stronger wins: an approved page beats a spacing exc
 
 Seventeen colours and one hover fill. Use the tokens only: never a hex, an rgb or a ramp step (`--brand-700`). Figma's variables have the same names in words (Text Strong is `--txt-strong`, Border is `--bd-`); the front matter calls `--bg-brand` `primary`.
 
-| Token               | Value   | Use                                                                                 |
-| ------------------- | ------- | ----------------------------------------------------------------------------------- |
-| `--txt-strong`      | #000000 | titles, eyebrows, a fact's value                                                    |
-| `--txt-default`     | #3F3F45 | running text, labels                                                                |
-| `--txt-light`       | #717178 | a person's role, a fund's labels, a field's example text, the remove icon           |
-| `--txt-brand`       | #8D191D | links, numbers, buttons on light                                                    |
-| `--txt-white`       | #FFFFFF | every text on red, on a photo or in the footer                                      |
-| `--txt-success`     | #387C42 | the upload's done check, the one green on the site                                  |
-| `--bg-default`      | #FAFAFA | the page, on every page; cards and fields; a missing photo on a band                |
-| `--bg-highlight`    | #EDEEE1 | a band; a filter's dropdown; a fact card on the page; a missing photo on the page   |
-| `--bg-white`        | #FFFFFF | the large form's fields and drop zone, a fund card, a fact card on a photo          |
-| `--bg-brand`        | #8D191D | a red button, the nav                                                               |
-| `--bg-brand-hover`  | #B82429 | the fill of a hovered red button                                                    |
-| `--bg-brand-strong` | #611C27 | the footer                                                                          |
-| `--bg-brand-muted`  | #F8EEEE | the drop zone's tile and its hover, an upload's progress, a fund card's icon circle |
-| `--bg-brand-light`  | #B82429 | an upload's file glyph                                                              |
-| `--bd-default`      | #DBDBDB | a divider, a fact's rule, a card's edge                                             |
-| `--bd-strong`       | #9F9FA7 | a field's edge                                                                      |
-| `--bd-brand`        | #8D191D | focus on light, an error, a field's edge on hover and focus, a link's underline     |
-| `--bd-white`        | #FFFFFF | lines and focus on red or a photo                                                   |
+| Token               | Primitive   | Value   | Use                                                                                 |
+| ------------------- | ----------- | ------- | ----------------------------------------------------------------------------------- |
+| `--txt-strong`      | neutral-950 | #000000 | titles, eyebrows, a fact's value                                                    |
+| `--txt-default`     | neutral-700 | #3F3F45 | running text, labels                                                                |
+| `--txt-muted`       | neutral-500 | #717179 | a person's role, a fund's labels, a field's example text, the remove icon           |
+| `--txt-brand`       | brand-700   | #8D191D | links, numbers, buttons on light                                                    |
+| `--txt-white`       | white       | #FFFFFF | every text on red, on a photo or in the footer                                      |
+| `--txt-success`     | –           | #387C42 | the upload's done check, the one green on the site                                  |
+| `--bg-default`      | neutral-50  | #FAFAFA | the page, on every page; cards; a missing photo on a band                           |
+| `--bg-highlight`    | neutral-100 | #EDEEE1 | a band; a filter's dropdown; a fact card on the page; a missing photo on the page   |
+| `--bg-white`        | white       | #FFFFFF | a field, whatever its size, and the drop zone, a fund card, a fact card on a photo  |
+| `--bg-brand`        | brand-700   | #8D191D | a red button, the nav                                                               |
+| `--bg-brand-hover`  | brand-600   | #B82429 | the fill of a hovered red button                                                    |
+| `--bg-brand-strong` | brand-950   | #611C27 | the footer                                                                          |
+| `--bg-brand-muted`  | brand-50    | #FDF4F3 | the drop zone's tile and its hover, an upload's progress, a fund card's icon circle |
+| `--bg-brand-light`  | brand-600   | #B82429 | an upload's file glyph                                                              |
+| `--bd-default`      | neutral-300 | #DBDBDB | a divider, a fact's rule, a card's edge                                             |
+| `--bd-strong`       | neutral-400 | #9F9FA7 | a field's edge                                                                      |
+| `--bd-brand`        | brand-700   | #8D191D | focus on light, an error, a field's edge on hover and focus, a link's underline     |
+| `--bd-white`        | white       | #FFFFFF | lines and focus on red or a photo                                                   |
+
+**Primitives:** two ramps of 11 steps (`--brand-50` to `--brand-950`, `--neutral-50` to `--neutral-950`), only for a token to point at. A new token points at a step; white and `--txt-success` have none.
+
+| Step | Brand   | Neutral |
+| ---- | ------- | ------- |
+| 50   | #FDF4F3 | #FAFAFA |
+| 100  | #FCE0DD | #EDEEE1 |
+| 200  | #FBC9C4 | #E4E4E6 |
+| 300  | #F8A39B | #DBDBDB |
+| 400  | #F6716A | #9F9FA7 |
+| 500  | #E5383B | #717179 |
+| 600  | #B82429 | #52525A |
+| 700  | #8D191D | #3F3F45 |
+| 800  | #7E1B23 | #27272A |
+| 900  | #6F1C26 | #18181A |
+| 950  | #611C27 | #000000 |
 
 - **Filled red is for a call to action only** (Send, a next step). Everywhere else red is text: links and numbers.
 - **A hover or a state adds no colour of its own.** A red button fills with `--bg-brand-hover`; an outline button fills with `--bg-brand` and its text turns `--txt-white`; on a card or tile that turns red every line is `--txt-white`; a link keeps its colour.
@@ -289,12 +305,12 @@ Seventeen colours and one hover fill. Use the tokens only: never a hex, an rgb o
 | ----------------------------- | ------------------------------------------------------------------------------------------ |
 | `--txt-strong`                | `--bg-default` 20.1:1                                                                      |
 | `--txt-default`               | `--bg-default` 10.0:1, `--bg-highlight` 8.9:1                                              |
-| `--txt-light`                 | `--bg-default` 4.6:1, `--bg-white` 4.8:1                                                   |
-| `--txt-brand`                 | `--bg-default` 8.8:1, `--bg-highlight` 7.8:1, `--bg-brand-muted` 8.1:1, `--bg-white` 9.2:1 |
+| `--txt-muted`                 | `--bg-default` 4.6:1, `--bg-white` 4.8:1                                                   |
+| `--txt-brand`                 | `--bg-default` 8.8:1, `--bg-highlight` 7.8:1, `--bg-brand-muted` 8.5:1, `--bg-white` 9.2:1 |
 | `--txt-white`                 | `--bg-brand` 9.2:1, `--bg-brand-hover` 6.3:1, `--bg-brand-strong` 12.3:1                   |
 | `--bd-brand`, focus           | `--bg-default` 8.8:1                                                                       |
 | `--bd-white`, focus           | `--bg-brand` 9.2:1                                                                         |
-| `--bd-strong`, a field's edge | `--bg-default` 2.5:1 (under 3:1)                                                           |
+| `--bd-strong`, a field's edge | `--bg-white` 2.6:1 (under 3:1)                                                             |
 
 A field is never known by its edge alone: its label sits above it, and its edge turns `--bd-brand` on focus. Never red text on red, or white on a light background.
 
@@ -634,11 +650,11 @@ Every pattern comes from an approved page and looks the same on every page: reus
   **Fact cards:** four facts or more that make a section's or sub-section's whole body (not inside P-NARROW, P-FEATURE or a case's overview) are cards, never bare text under rules: each fact a card padded 48 60 (60 all round on a photo band, 32 on a phone), at least 320 tall from tablet, `--bg-highlight` on the page, `--bg-default` on a band and `--bg-white` on a photo band, 16 apart, square and flat, its 64 content icon on top, 40 over the label (32 on a phone), the label (`label`, black) 16 over the value (8 on a phone). They keep their cards on a phone (one a row) and never become the compact list. `<div class="fact boxed"><dt class="text-label">` + the content icon + `Label</dt><dd class="text-lg">Value</dd></div>`; every fact of the set has its icon, one for what it says (the same label, the same icon on every page).
 - **P-NUMBERS.** A `display` number in `--txt-brand` over its `sm` label (at most 182 wide), 4 apart, no rule, 2 to 4 a row, 60 between rows; real figures only.
   `<div class="row" data-per-row="4">` of `<div class="stat"><p class="text-display">26</p><p class="text-sm">Label</p></div>`.
-- **P-PEOPLE** (Team, Investors). Person cards of 3 columns, 20 apart, rows 100 apart: a 4:5 photo, 16 under it the name (`h5`), 8 the role line (`sm`, `--txt-light`, uppercase), 16 Email and LinkedIn (`label`, underlined), and at the end a 24 arrow, 40 in from the card's edge. The whole card is the link to the person's page (hover: Motion). Four a row on a page of their own (Team); three a row on 5–12 beside a head with its text and button on 1–3 (Investors: Who to call). On a phone each person is a row (Responsive).
+- **P-PEOPLE** (Team, Investors). Person cards of 3 columns, 20 apart, rows 100 apart: a 4:5 photo, 16 under it the name (`h5`), 8 the role line (`sm`, `--txt-muted`, uppercase), 16 Email and LinkedIn (`label`, underlined), and at the end a 24 arrow, 40 in from the card's edge. The whole card is the link to the person's page (hover: Motion). Four a row on a page of their own (Team); three a row on 5–12 beside a head with its text and button on 1–3 (Investors: Who to call). On a phone each person is a row (Responsive).
   `<div class="tm-grid">` (or `<div class="inv-cards" data-col="5-12">`, its cards also `.inv-card`) of `<a class="tm-card" href="…">`: `<span class="media"><img class="photo"></span>`, `<span class="tm-text">` (`<span class="tm-bar">`, `<span class="tm-info">` with `<span class="tm-id">` (`<span class="text-h5">Name</span><span class="text-sm tm-role"><span>Role</span>…</span>`) and `<span class="ct-links text-label"><span>Email</span><span>LinkedIn</span></span>`, then `<svg class="icon tm-arrow">`).
 - **P-PERSON** (a team member's page). No hero: a back link on 1–3, on 4–9 the 4:5 portrait on half the columns, 64 to the name (`h3`) 8 over the office line and 32 over Email and LinkedIn, centred on the portrait; then, a rule with 80 on each side, Background (`h4`, 20 to the text) and Deals they lead (rows padded 16, a hairline between them).
   `<section class="section member">`: `<a class="link link-back text-label">`, `<div class="tmd-body">` (`.tmd-profile` with `.tmd-photo` and `.tmd-info`, `<hr class="tmd-rule">`, `.tmd-sec.tmd-bg`, `.tmd-sec.tmd-deals` with `.tmd-deal` links).
-- **P-FUND** (Investors). Fund cards of 3 columns, 4 a row under a centred head on a band, a gutter apart: white, a 1px `--bd-default` edge, square, padded 20 (16 on a phone); a 44 `--bg-brand-muted` circle with its 24 glyph, 12 to the name (`h6`); 24 under them the facts (`sm` Medium label in `--txt-light` over a `base` value in `--txt-strong`), the first on a row of its own, then two a row, 24 apart.
+- **P-FUND** (Investors). Fund cards of 3 columns, 4 a row under a centred head on a band, a gutter apart: white, a 1px `--bd-default` edge, square, padded 20 (16 on a phone); a 44 `--bg-brand-muted` circle with its 24 glyph, 12 to the name (`h6`); 24 under them the facts (`sm` Medium label in `--txt-muted` over a `base` value in `--txt-strong`), the first on a row of its own, then two a row, 24 apart.
   `<div class="row after-head" data-per-row="4">` of `<div class="fund-card">`: `<div class="fund-head"><span class="fund-ic">` + the glyph `</span><h3 class="text-h6">Fund name</h3></div>`, `<dl class="fund-facts">` of `<div class="fund-fact"><dt class="text-sm bold">Size</dt><dd class="text-base">…</dd></div>` (the first also `.fund-wide`).
 - **Value card with a case** (Our approach). P-VALUE-CARDS whose case has a photo: 40 under the text a rule (none on a phone), 40 under it a 96 square photo, 20 to its line and 12 to the text link. `<div class="value-case ap-case"><img class="ap-thumb" alt="" width="96" height="96"><div class="ap-case-text"><p>…</p><a class="link text-label">View Xomnia</a></div></div>`.
 - **P-QUOTE.** The words in `h3`, the speaker 32 under them (48 in a story's last band, 24 on a phone): an 80 square photo (60 on a phone) beside the name (`--txt-strong`) and role in `sm`.
@@ -659,13 +675,13 @@ Every pattern comes from an approved page and looks the same on every page: reus
 - One call to action per section.
 - **P-FORM.** A head, the fields 2 a row (24 between columns, 20 between rows, never the row's own gaps; every input of the base size and the inputs of a row on one line, whatever their labels wrap to; a file field on a row of its own, so its file name stays readable, and a field left alone before it on a full row too), the note (`sm`) and Send; in a page, beside a photo on a band (P-SPLIT), or in the contact dialog.
   `<div class="row" data-per-row="2">` of `<div class="field"><label class="text-sm" for="…">Name <span class="req">*</span></label><input class="input text-sm" id="…" name="…" required></div>`, then `<div class="form-foot after-eyebrow">` with the note `<p class="text-sm">` and the button.
-- **Large form** (the deal form, P-CONTACT): the same parts at the large size (`.input-lg`, `.btn-lg`). Fields on white with a 1px `--bd-default` edge, padded 16, their text at `base`; the label `base` Medium in `--txt-strong`, 4 over its field; 16 between columns, 40 between rows (24 on a phone); Submit the primary button across the form, with the arrow, the note (`sm`) centred 16 under it. An example in a field (`placeholder`, `--txt-light`) shows what to enter; the label stays above.
+- **Large form** (the deal form, P-CONTACT): the same parts at the large size (`.input-lg`, `.btn-lg`). Fields on white with a 1px `--bd-default` edge, padded 16, their text at `base`; the label `base` Medium in `--txt-strong`, 4 over its field; 16 between columns, 40 between rows (24 on a phone); Submit the primary button across the form, with the arrow, the note (`sm`) centred 16 under it. An example in a field (`placeholder`, `--txt-muted`) shows what to enter; the label stays above.
   `<form class="ct-form">`: `<div class="ct-fields">` of `<div class="field"><label class="text-base bold" for="…">Your Name</label><input class="input input-lg text-base" …></div>` (`.ct-wide` across both columns), then `<div class="ct-submit">` with `<button class="btn btn-primary btn-lg text-label">` and `<p class="text-sm">`.
 - **File upload** (the large form): a drop zone 80 tall (72 on a phone), a dashed 1px `--bd-brand` edge on white: a 56 `--bg-brand-muted` tile with the add glyph (48 on a phone), 16 to "Upload new file" (`base` Medium, `--txt-brand`) over its hint (`sm`: the types and the size it takes). The file input covers the zone (a click or a drop). Once a file is chosen a card takes its place: a `--bd-default` edge, radius 8, padded 16, the file's glyph 12 before its name (`sm` Medium, `--txt-brand`, cut with … when long) over its size and status. `data-state="uploading"`: a 5% red fill grows across it, the status says "Uploading..." and Submit is disabled; `done`: a `--txt-success` check after the size and a remove button (32) at the end. Not a PDF or DOCX, or over 10 MB: a message under the zone.
   `<div class="field ct-wide upload" data-upload>`: the `<label>`, `<div class="up-zone">` (`<input class="up-input" type="file">`, `<span class="up-plus">`, `<span class="up-text">`), `<div class="up-card" hidden>` (`.up-fill`, `.up-doc`, `.up-meta`, `.up-remove`), `<p class="text-sm field-error up-error" hidden>`.
 - **Field and button on one line** (a search, a sign-up): one height, so both in one size (never a base button beside a large field); 8 apart, the field taking the room left.
   `<div class="inline">` of the `.input` (or the `.select`) and the `.btn`; its label above, as for any field.
-- **Field:** `.input`, the base size (**large**, `.input-lg`: Large form), `--bg-default`, a 1px `--bd-strong` edge, `--bd-brand` on focus (and the focus ring from the keyboard, none on a click), its text at least 16px. The `sm` Medium label sits 8 above, joined by `for`; never a placeholder as a label. A required field has `required` and a `--txt-brand` \*; personal fields take `autocomplete` (`name`, `email`, `tel`, `organization`). An error: the edge `--bd-brand` and, 8 under the field, an `sm` `--txt-brand` message saying what to enter (`<p class="text-sm field-error" id="…">`, joined by `aria-describedby`), styled with `:user-invalid`, never `:invalid`.
+- **Field:** `.input`, the base size (**large**, `.input-lg`: Large form), `--bg-white` in both, a 1px `--bd-strong` edge, `--bd-brand` on focus (and the focus ring from the keyboard, none on a click), its text at least 16px. The `sm` Medium label sits 8 above, joined by `for`; never a placeholder as a label. A required field has `required` and a `--txt-brand` \*; personal fields take `autocomplete` (`name`, `email`, `tel`, `organization`). An error: the edge `--bd-brand` and, 8 under the field, an `sm` `--txt-brand` message saying what to enter (`<p class="text-sm field-error" id="…">`, joined by `aria-describedby`), styled with `:user-invalid`, never `:invalid`.
 - **States:** every control has a hover, a press and a keyboard focus, each visible on its own. Focus is `:focus-visible`, a 2px outline 3px off the control, in the line colour of the surface it is drawn on, not the section around it: `--bd-brand` on light (the white language list inside the red menu too), `--bd-white` on red or a photo (the parts set it); inset inside a popover; never `:focus` for a ring, never `outline: none` without it. The ring shows from the keyboard only (Tab, Escape, arrows): a control clicked or tapped has none, a field and a dropdown (`select`) included. Browsers count a click into a field or a select as `:focus-visible`, so the site script marks a pointer press (`data-pointer` on `<html>`, cleared by a key that moves focus, not by typing) and the parts drop the ring then; a field clicked shows its focus by its `--bd-brand` edge alone. A button keeps a transparent border, so its edge shows in a high contrast mode, and its hover fill covers that border (`inset: -1px`), so no ring of the resting colour stays around it.
 
 ## From a wireframe to a page
@@ -754,6 +770,7 @@ The last check, for every block; the full rule is in the section named.
 
 Choices a rule did not settle, newest first: date · not X, use Y · why · who. An agent follows them like a pattern's own rule.
 
+- **24 Dec 2026 · a colour points at a step, not on staging yet** (Ludens): not a token with a hex of its own (`--txt-muted: #717178`), use a step of the ramp (neutral 500, #717179); not brand 50 at #F8EEEE, use Figma's #FDF4F3. Why: Figma's Colors page has the two full ramps, and the CSS had only six of the brand's steps.
 - **24 Dec 2026 · links move on too, and reduced motion keeps its fades, not on staging yet** (motion review): not an underline redrawn in a loop while a text link is hovered (keyframes: it snapped when the pointer left), nor one that runs back (nav, footer), use the hover rule of the buttons. Not a language list that pops open, use its 8px and fade, lost when it became a dropdown. Not every transition off under `prefers-reduced-motion`, use fades.
 - **24 Dec 2026 · a hover moves on, not on staging yet** (Ludens), on buttons, the nav's buttons, the language, the audience and CTA cards, tiles, person cards and download rows:
   - Not a fill, a bar or an arrow that runs back to where it started when the pointer leaves, use one that goes on out at the end.
@@ -761,7 +778,7 @@ Choices a rule did not settle, newest first: date · not X, use Y · why · who.
   - Not a fill at one speed (`linear`), nor a card at 300, 312 or 520ms by its kind, use `--ease-hover` and three times, a button's, a card's and a text link's, each shorter on the way out.
   - Not 200 and 280ms (160 and 220 out) for a button and a card, use 260 and 360 (200 and 280 out). Why: they felt a bit fast.
   - Not a text link at a card's 360, use 500 (380 out), nor a nav link at a button's 260, use a card's. Why: a thin line that moves alone felt far too fast beside the fills.
-- **24 Dec 2026 · sizes are variants, not on staging yet** (Ludens): not a button or a field with its own height set by where it sits (`.ct-submit .btn`, `.ct-form .input`), use one component in two sizes, base and large (the Submit too: 56 at 390, not its 44). No small size at any width: Show more, 40 in Figma, is the base. The red button is called primary, not solid (`.btn-primary`). Why: the design system showed them as different components, or missed them. The nav's two buttons (`.nav-btn`, 44) stay apart, a piece of P-NAV.
+- **24 Dec 2026 · sizes are variants, not on staging yet** (Ludens): not a button or a field with its own height set by where it sits (`.ct-submit .btn`, `.ct-form .input`), use one component in two sizes, base and large (the Submit too: 56 at 390, not its 44). No small size at any width: Show more, 40 in Figma, is the base. Not a base field on `--bg-default` beside a large one on white, use `--bg-white` for both. The red button is called primary, not solid (`.btn-primary`). Why: the design system showed them as different components, or missed them. The nav's two buttons (`.nav-btn`, 44) stay apart, a piece of P-NAV.
 - **22 Dec 2026 · the demo matches the staging site** (Ludens): not a grey wireframe of the first Figma round, use staging's own markup, CSS, colours, icons and motion. Photos, the hero's video, logos and the LinkedIn feed stay placeholders for now. The tablet layouts below are on staging (its `site.css`, section 9); where one names an older class or count, staging holds.
 - **22 Dec 2026 · P-PEOPLE on a wide phone (391 to 767), not on staging yet:** not the photo 148 wide at every phone width, use a photo that grows with the page, then cards or half the columns from 480 (Responsive). Why: at 720 the row's right half was empty. Ludens asked for the photo to scale; the 2 a row is derived from the tablet layout.
 - **21 Dec 2026 · tablet layouts decided in review** (Ludens; waiting for foreman-ds). What to use is each pattern's Tablet line in Responsive; here is what it replaced, and why:
