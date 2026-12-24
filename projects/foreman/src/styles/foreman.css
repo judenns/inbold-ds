@@ -892,7 +892,7 @@ a:has(> .photo) > .photo {
    --turn   for what leaves and comes in again (the arrow, a text link's line): 1 after the way in, 2 after the way out, and
             0, 1 and 2 look the same
    A part sets --fill (its colour). --wipe is the time, for the fill and for all that changes with it (the words' colour, a
-   text that slides): shorter on the way out. Three steps, each 1.4 times the one before, by how far it goes: a button; a card,
+   text that slides): shorter on the way out. Three steps, each 1.4 times the one before, by how far it goes: a button, and a footer link; a card,
    or a line that crosses once and is all that moves; a line that leaves and comes in again (two moves), with a photo's zoom */
 @property --in {
 	syntax: '<number>';
@@ -933,7 +933,8 @@ a:has(> .photo) > .photo {
 }
 .btn,
 .nav-btn,
-.lang {
+.lang,
+.ft-list a {
 	--wipe: 200ms;
 }
 .audience,
@@ -941,7 +942,6 @@ a:has(> .photo) > .photo {
 .tm-card,
 .doc,
 .nav-link,
-.ft-list a,
 .lang-list a {
 	--wipe: 280ms;
 }
@@ -949,13 +949,14 @@ a:has(> .photo) > .photo {
 	--wipe: 380ms;
 }
 @media (hover: hover) and (min-width: 80rem) {
-	:is(.btn, .nav-btn, .lang):is(:hover, [data-hold='on']):where(:not([data-hold='off'])) {
+	:is(.btn, .nav-btn, .lang, .ft-list a):is(:hover, [data-hold='on']):where(
+			:not([data-hold='off'])
+		) {
 		--wipe: 260ms;
 	}
-	:is(.audience, .tile, .tm-card, .doc, .nav-link, .ft-list a, .lang-list a):is(
-			:hover,
-			[data-hold='on']
-		):where(:not([data-hold='off'])) {
+	:is(.audience, .tile, .tm-card, .doc, .nav-link, .lang-list a):is(:hover, [data-hold='on']):where(
+			:not([data-hold='off'])
+		) {
 		--wipe: 360ms;
 	}
 	a.link:is(:hover, [data-hold='on']):where(:not([data-hold='off'])),
