@@ -44,13 +44,13 @@ function comment(text: string) {
 	return `<div class="note"><p>${escape(lines[0].trim())}</p><ul>${items.join('')}</ul></div>`
 }
 
-/** cubic-bezier(0.23, 1, 0.32, 1), drawn before its name in a 16 by 16 box, y up */
+/** --ease-out: cubic-bezier(0.23, 1, 0.32, 1), its curve drawn before it in a 16 by 16 box, y up */
 function curve(code: string) {
-	const [, name, value] = code.match(/^(--[\w-]+): (cubic-bezier\(.+\))$/) ?? []
+	const [, value] = code.match(/^--[\w-]+: cubic-bezier\((.+)\)$/) ?? []
 	// A short name stays on one line, a long one may break
-	if (!name) return `<code${code.length <= 24 ? ' class="whole"' : ''}>${code}</code>`
-	const [a, b, c, d] = value.match(/-?[\d.]+/g)!.map((n) => Number(n) * 16)
-	return `<span class="curve"><svg viewBox="-1 -1 18 18" width="18" height="18" aria-hidden="true"><path d="M0 16C${a} ${16 - b} ${c} ${16 - d} 16 0"/></svg><code>${name}<i>: </i><span>${value}</span></code></span>`
+	if (!value) return `<code${code.length <= 24 ? ' class="whole"' : ''}>${code}</code>`
+	const [a, b, c, d] = value.split(',').map((n) => Number(n) * 16)
+	return `<svg class="curve" viewBox="-1 -1 18 18" width="18" height="18" aria-hidden="true"><path d="M0 16C${a} ${16 - b} ${c} ${16 - d} 16 0"/></svg><code>${code}</code>`
 }
 
 const isTag = <N extends string>(node: Node, ...names: N[]): node is ElementNode & { name: N } =>
@@ -94,7 +94,7 @@ function itemOf(li: ElementNode) {
 	}
 }
 
-/** A file's HTML for a person: rules led by their level, lists of values as tables, blanks and comments shown. The words and
+/** A file's HTML for a person: each rule's level apart from its words, names in bold, blanks and comments shown. The words and
  * their order stay the file's own; the page brings the h1. */
 export function readable(html: string) {
 	const root = parse(html) as ElementNode
@@ -111,22 +111,13 @@ export function readable(html: string) {
 
 	function list(node: ElementNode) {
 		const items = node.children.filter((n) => isTag(n, 'li')).map((li) => itemOf(li as ElementNode))
-		const names = items.filter((i) => i.name).length
-		// Most of its items are a name and a value: a table of them
-		const terms =
-			node.name === 'ul' && names > 1 && names / items.length > 0.6 && !items.some((i) => i.level)
 		const rows = items.map(({ level, name, mark, line, blocks }) => {
 			const rest = all(line).trim()
-			if (terms && name)
-				return `<li><span class="term">${all(name)}</span><span class="mark">${mark}</span> <div class="body">${rest && `<p>${rest}</p>`}${all(blocks)}</div></li>`
-			const words = `${name ? `<strong>${all(name)}${mark}</strong> ` : ''}${rest}`
-			const kind = level ? 'rule' : rest.startsWith('Done when') ? 'done' : ''
-			return `<li${kind && ` class="${kind}"`}${level ? ` data-level="${level.toLowerCase()}"` : ''}>${level ? `<span class="level">${level}</span> ` : ''}<div class="body">${words && `<p>${words}</p>`}${all(blocks)}</div></li>`
+			const words = `${level ? `<span class="level" data-level="${level}">${level} </span>` : ''}${name ? `<strong>${all(name)}${mark}</strong> ` : ''}${rest}`
+			const kind = rest.startsWith('Done when') ? ' class="done"' : ''
+			return `<li${kind}>${words && `<p>${words}</p>`}${all(blocks)}</li>`
 		})
-		const kind = terms ? 'terms' : items.some((i) => i.level) ? 'rules' : 'plain'
-		return node.name === 'ol'
-			? `<ol class="steps">${rows.join('')}</ol>`
-			: `<ul class="${kind}">${rows.join('')}</ul>`
+		return `<${node.name}>${rows.join('')}</${node.name}>`
 	}
 
 	function print(node: Node): string {
