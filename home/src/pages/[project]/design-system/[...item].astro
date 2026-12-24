@@ -4,6 +4,7 @@
 import Colors from '@/components/Colors.astro'
 import Copy from '@/components/Copy.astro'
 import Devices from '@/components/Devices.astro'
+import Motion from '@/components/Motion.astro'
 import Preview from '@/components/Preview.astro'
 import Spec from '@/components/Spec.astro'
 import System from '@/layouts/System.astro'
@@ -11,18 +12,18 @@ import { fontCssOf, getProjects } from '@/lib/projects'
 import {
 	caseOf,
 	cssVars,
-	familiesOf,
+	groupsOf,
+	guidesOf,
+	motionOf,
 	paragraphOf,
 	partsOf,
 	primitiveOf,
 	typeOn,
 } from '@/lib/system'
 
-const STYLEGUIDE = ['colors', 'typography'] as const
-
 export const getStaticPaths = async () =>
 	(await getProjects()).flatMap((project) => [
-		...['colors', 'typography'].map((name) => ({
+		...guidesOf(project.id).map((name) => ({
 			params: { project: project.id, item: name === 'colors' ? undefined : `styleguide/${name}` },
 			props: { project, guide: name, slug: '' },
 		})),
@@ -42,14 +43,14 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 const groups = [
 	{
 		label: 'Styleguide',
-		items: STYLEGUIDE.map((s) => ({
+		items: guidesOf(id).map((s) => ({
 			label: cap(s),
 			href: s === 'colors' ? base : `${base}styleguide/${s}/`,
 		})),
 	},
-	...familiesOf(parts).map((f) => ({
-		label: f.label,
-		items: f.parts.map((p) => ({ label: p.label, href: `${base}${p.kind}/${p.slug}/` })),
+	...groupsOf(parts).map((g) => ({
+		label: g.label,
+		items: g.parts.map((p) => ({ label: p.label, href: `${base}${p.kind}/${p.slug}/` })),
 	})),
 ]
 
@@ -110,6 +111,8 @@ const families = [
 	),
 ]
 
+const motion = guide === 'motion' ? motionOf(id) : undefined
+
 const title = part?.label ?? cap(guide)
 ---
 
@@ -133,5 +136,6 @@ const title = part?.label ?? cap(guide)
 		{guide === 'colors' && colors.map((g) => <Colors {...g} />)}
 		{guide === 'typography' && <p class="lede">{families.join(', ')}</p>}
 		{guide === 'typography' && type.map((g) => <Spec {...g} />)}
+		{motion && <Motion {...motion} server={url} colors={tokens} />}
 	</div>}
 </System>

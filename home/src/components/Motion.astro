@@ -1,0 +1,79 @@
+---
+// What moves, from DESIGN.md: the curves, the durations, then every element that moves, live from the project's own page: it
+// answers the pointer here as it does there (scripts/motion.ts sizes the frames).
+import Copy from '@/components/Copy.astro'
+import type { Curve, motionOf, Moving } from '@/lib/system'
+
+type Props = ReturnType<typeof motionOf> & {
+	/** Where the project runs; none while its dev server is off */
+	server?: string
+	/** DESIGN.md's colours, by token: the elements show in them */
+	colors: [string, string][]
+}
+const { curves, durations, examples, server, colors } = Astro.props
+
+/** A curve in a 32 by 32 box, y up */
+const path = ({ points: [a, b, c, d] }: Curve) =>
+	`M0 32C${a * 32} ${32 - b * 32} ${c * 32} ${32 - d * 32} 32 0`
+const timeOf = (d: { in: string; out: string }) =>
+	d.in === d.out ? d.in : `${d.in} in, ${d.out} out`.replace('at once out', 'out at once')
+const isCard = ({ name }: Moving) => /card/i.test(name)
+/** Cards are two a row, controls three */
+const groups = [examples.filter((e) => !isCard(e)), examples.filter(isCard)].filter((g) => g.length)
+const src = ({ selector, page, background }: Moving) => {
+	const query = new URLSearchParams({ 'ui-only': selector, 'ui-centre': '', 'ui-fit': '' })
+	if (background) query.set('ui-back', `var(${background})`)
+	for (const [token, value] of colors) query.append('ui-token', `--${token}:${value}`)
+	return `${server}${page}?${query}`
+}
+---
+
+<section class="motion">
+	<h2>Easing</h2>
+	<ul>
+		{curves.map((curve) => <li class="curve">
+			<svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+				<path d={path(curve)} />
+			</svg>
+			<p class="name">{curve.name}</p>
+			<Copy text={curve.value} class="token" label={`${curve.name}, copy ${curve.value}`}>
+				{curve.value}
+			</Copy>
+			<p class="quiet use">{curve.use}</p>
+		</li>)}
+	</ul>
+</section>
+
+<section class="motion">
+	<h2>Duration</h2>
+	<ul>
+		{durations.map((d) => <li class="duration">
+			<p class="name">{d.name}</p>
+			<p>{timeOf(d)}</p>
+			<p class="quiet ease">{d.easing}</p>
+		</li>)}
+	</ul>
+</section>
+
+{server && examples.length > 0 && <section class="motion">
+	<h2>Examples</h2>
+	{groups.map((group) => <ul class="examples" style={{ '--n': isCard(group[0]) ? 2 : 3 }}>
+		{group.map((example) => <li>
+			<div class="example-head">
+				<h3 class="name">{example.name}</h3>
+				<p class="quiet">{example.durations.join(', ')}</p>
+			</div>
+			<div class="example-screen">
+				<iframe
+					title={`${example.name}, live from the project`}
+					src={src(example)}
+					loading="lazy"
+				/>
+			</div>
+		</li>)}
+	</ul>)}
+</section>}
+
+<script>
+	import '@/scripts/motion'
+</script>

@@ -385,6 +385,134 @@ code {
 	}
 }
 
+/* What moves (Motion.astro): the curves, the durations, then the elements themselves */
+.motion {
+	container-type: inline-size;
+	margin-top: 40px;
+	font-size: 0.8125rem;
+	font-variant-numeric: tabular-nums;
+}
+.motion h2 {
+	margin-bottom: 12px;
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+.motion :is(.curve, .duration) {
+	padding-block: 12px;
+	border-top: 1px solid var(--bd-default);
+}
+.motion .name {
+	font-weight: 500;
+	color: var(--txt-strong);
+}
+.motion .quiet {
+	color: var(--txt-muted);
+}
+.curve {
+	display: grid;
+	grid-template-columns: 32px minmax(0, 1fr);
+	align-items: center;
+	gap: 4px 16px;
+}
+.curve svg {
+	overflow: visible;
+	stroke: var(--txt-strong);
+	stroke-width: 1.5;
+	stroke-linecap: round;
+}
+.curve > :not(svg, .name) {
+	grid-column: 2;
+}
+.curve .token {
+	max-width: 100%;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	text-align: start;
+	white-space: normal;
+}
+.duration {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 4px 16px;
+}
+.duration .ease {
+	grid-column: 1 / -1;
+}
+.examples {
+	display: grid;
+	gap: 24px;
+}
+.examples + .examples {
+	margin-top: 24px;
+}
+.examples li {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+.example-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0 16px;
+	margin-bottom: 8px;
+}
+.example-head h3 {
+	margin: 0;
+	font-size: inherit;
+}
+.example-screen {
+	position: relative;
+	flex-grow: 1;
+	min-height: 200px;
+	overflow: hidden;
+	border-radius: 12px;
+	background: var(--bg-muted);
+}
+.example-screen::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+	pointer-events: none;
+}
+/* The page behind the cell, its middle in the cell's (scripts/motion.ts) */
+.example-screen iframe {
+	position: absolute;
+	inset-block-start: 0;
+	left: 50%;
+	width: 1440px;
+	height: 800px;
+	border: 0;
+	transform-origin: 0 0;
+	visibility: hidden;
+}
+.example-screen[data-ready] iframe {
+	visibility: visible;
+}
+@container (min-width: 44rem) {
+	.curve {
+		grid-template-columns: 32px 12rem minmax(0, 1fr) minmax(0, 1fr);
+	}
+	.curve > :not(svg, .name) {
+		grid-column: auto;
+	}
+	.duration {
+		grid-template-columns: 32px 12rem minmax(0, 1fr) minmax(0, 1fr);
+	}
+	.duration .name {
+		grid-column: 1 / 3;
+	}
+	.duration .ease {
+		grid-column: auto;
+	}
+	.examples {
+		grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+	}
+}
+
 /* The spacing (Spacing.astro). Blue is the space, grey what it separates */
 .spacing {
 	--space: rgb(37 99 235 / 0.16);

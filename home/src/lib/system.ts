@@ -331,30 +331,37 @@ function together(parts: Part[], family: RegExp, label: string): Part[] {
 	return parts.flatMap((p) => (p === variants[0] ? [one] : variants.includes(p) ? [] : [p]))
 }
 
-/** What belongs together in the sidebar, by the parts' labels: small controls first, then a page from its top to its end.
- * Inside a family, parts are in the order of its patterns. */
-const FAMILIES: [string, RegExp[]][] = [
-	['Actions', [/^button/i, /^link$/i]],
+/** The sidebar's two groups: the small controls and what frames every page, then a page's sections from its top to its end.
+ * Inside a group, parts are in the order of its patterns; one that no pattern knows goes last. */
+const GROUPS: [string, RegExp[]][] = [
 	[
-		'Forms',
+		'Components',
 		[
+			/^button/i,
+			/^link$/i,
 			/^input/i,
 			/^text ?area/i,
 			/^(select|dropdown)/i,
 			/^(checkbox|radio|switch|toggle)/i,
 			/upload/i,
 			/form$/i,
+			/^(tag|badge|tooltip)/i,
+			/^navigation/i,
+			/^footer/i,
 		],
 	],
-	['Navigation', [/^navigation/i, /^footer/i]],
-	['Heroes', [/^hero home/i, /^hero/i]],
 	[
-		'Text and media',
-		[/^centred head/i, /^split head/i, /^split/i, /^narrow/i, /^story/i, /^quote/i, /^photo/i],
-	],
-	[
-		'Lists',
+		'Sections',
 		[
+			/^hero home/i,
+			/^hero/i,
+			/^centred head/i,
+			/^split head/i,
+			/^split/i,
+			/^narrow/i,
+			/^story/i,
+			/^quote/i,
+			/^photo/i,
 			/^feature/i,
 			/^listing/i,
 			/^tiles/i,
@@ -362,50 +369,115 @@ const FAMILIES: [string, RegExp[]][] = [
 			/^people/i,
 			/^person/i,
 			/^(fund|facts|numbers|downloads|row)/i,
+			/^cta/i,
+			/^next steps/i,
+			/^contact/i,
 		],
 	],
-	['Next step', [/^cta/i, /^next steps/i, /^contact/i]],
 ]
-export function familiesOf(parts: Part[]) {
-	const place = ({ label }: Part) => {
-		for (const [family, tests] of FAMILIES) {
+export function groupsOf(parts: Part[]) {
+	const place = ({ label, small }: Part) => {
+		for (const [group, tests] of GROUPS) {
 			const at = tests.findIndex((t) => t.test(label))
-			if (at >= 0) return { family, at }
+			if (at >= 0) return { group, at }
 		}
+		return { group: small ? 'Components' : 'Sections', at: Infinity }
 	}
-	const known = FAMILIES.map(([label]) => ({
+	return GROUPS.map(([label]) => ({
 		label,
 		parts: parts
-			.filter((p) => place(p)?.family === label)
-			.sort((a, b) => place(a)!.at - place(b)!.at),
-	}))
-	const rest = parts.filter((p) => !place(p))
-	return [...known, { label: 'Other', parts: rest }].filter((f) => f.parts.length)
+			.map((part) => ({ part, ...place(part) }))
+			.filter((p) => p.group === label)
+			.sort((a, b) => (a.at === b.at ? 0 : a.at - b.at))
+			.map((p) => p.part),
+	})).filter((g) => g.parts.length)
 }
 
-/** The first table with these columns under a heading of DESIGN.md, a record per row. */
-function tableOf(id: string, heading: string, needs: string[]) {
-	const cells = (line: string) =>
-		line
-			.split('|')
-			.slice(1, -1)
-			.map((c) => c.trim().replaceAll('`', ''))
+/** The lines under a heading of DESIGN.md, up to the next one. */
+function linesUnder(id: string, heading: string) {
 	const lines = read(projectPath(id, 'DESIGN.md')).split('\n')
 	const from = lines.indexOf(`## ${heading}`)
-	if (from < 0) return
+	if (from < 0) return []
 	const length = lines.slice(from + 1).findIndex((l) => l.startsWith('## '))
-	const body = lines.slice(from + 1, length < 0 ? undefined : from + 1 + length)
-	const start = body.findIndex((l) => l.startsWith('|') && needs.every((n) => cells(l).includes(n)))
+	return lines.slice(from + 1, length < 0 ? undefined : from + 1 + length)
+}
+const cellsOf = (line: string) =>
+	line
+		.split('|')
+		.slice(1, -1)
+		.map((c) => c.trim().replaceAll('`', ''))
+
+/** The first table with these columns, a record per row. */
+function tableOf(lines: string[], needs: string[]) {
+	const start = lines.findIndex(
+		(l) => l.startsWith('|') && needs.every((n) => cellsOf(l).includes(n)),
+	)
 	if (start < 0) return
-	const head = cells(body[start])
+	const head = cellsOf(lines[start])
 	const rows: Record<string, string>[] = []
-	for (const line of body.slice(start + 2)) {
+	for (const line of lines.slice(start + 2)) {
 		if (!line.startsWith('|')) break
-		const row = cells(line)
+		const row = cellsOf(line)
 		rows.push(Object.fromEntries(head.map((h, i) => [h, row[i] ?? ''])))
 	}
 	return { head, rows }
 }
+
+export interface Curve {
+	name: string
+	/** cubic-bezier's four numbers */
+	points: number[]
+	value: string
+	use: string
+}
+export interface Duration {
+	name: string
+	in: string
+	out: string
+	easing: string
+}
+/** An element that moves, live from a page of the project */
+export interface Moving {
+	name: string
+	selector: string
+	page: string
+	/** What it is shown on, where the page's own background is not enough: a custom property */
+	background: string
+	/** Durations by name */
+	durations: string[]
+}
+/** What moves, from the tables under Motion in DESIGN.md: Easing, Duration, Examples. */
+export function motionOf(id: string) {
+	const lines = linesUnder(id, 'Motion')
+	const rows = (needs: string[]) => tableOf(lines, needs)?.rows ?? []
+	const curves = rows(['Token', 'Curve']).map((r): Curve => ({
+		name: r.Token,
+		value: r.Curve,
+		points: [...r.Curve.matchAll(/-?[\d.]+/g)].map(Number),
+		use: r.Use ?? '',
+	}))
+	const durations = rows(['Name', 'In', 'Out']).map((r): Duration => ({
+		name: r.Name,
+		in: r.In,
+		out: r.Out,
+		easing: r.Easing ?? '',
+	}))
+	const examples = rows(['Element', 'Selector', 'Page']).map((r): Moving => ({
+		name: r.Element,
+		selector: r.Selector,
+		page: r.Page,
+		background: r.Background ?? '',
+		durations: (r.Duration ?? '').split(', ').filter(Boolean),
+	}))
+	return { curves, durations, examples }
+}
+
+/** The styleguide's pages: Motion only where DESIGN.md has its tables. */
+export const guidesOf = (id: string) => [
+	'colors',
+	'typography',
+	...(motionOf(id).durations.length ? ['motion'] : []),
+]
 
 /** A short paragraph from the project's own pages, to set the text roles in: a few lines, plain text. */
 export function paragraphOf(id: string) {
@@ -535,7 +607,9 @@ export function typeOn(
 			.filter((b) => b.min <= width && width <= b.max)
 			.flatMap((b) => b.vars)
 			.findLast(([n]) => n === `--${key}-${name}`)?.[1]
-	const written = tableOf(id, 'Typography', ['Role', 'Desktop'])?.rows.find((r) => r.Role === name)
+	const written = tableOf(linesUnder(id, 'Typography'), ['Role', 'Desktop'])?.rows.find(
+		(r) => r.Role === name,
+	)
 	const on = (device: Device): TypeRole => {
 		const [from, to] = RANGE[device]
 		const column = { mobile: 'Mobile', tablet: 'Tablet', desktop: 'Desktop' }[device]
