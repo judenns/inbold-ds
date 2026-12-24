@@ -6,13 +6,14 @@ document.addEventListener('click', async (e) => {
 	const button = (e.target as Element).closest<HTMLElement>('[data-copy]')
 	if (!button) return
 	const text = button.dataset.copy!
+	const { says } = button.dataset
 	try {
 		await navigator.clipboard.writeText(text)
 	} catch {
-		live.textContent = `Unable to copy. Select the text instead: ${text}`
+		live.textContent = `Unable to copy${says ? ` ${says}` : `. Select the text instead: ${text}`}`
 		return
 	}
-	live.textContent = `Copied ${text}`
+	live.textContent = `Copied ${says ?? text}`
 	button.setAttribute('data-copied', '')
 	clearTimeout(timers.get(button))
 	timers.set(

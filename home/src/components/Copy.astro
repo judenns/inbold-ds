@@ -4,11 +4,19 @@ interface Props {
 	text: string
 	class?: string
 	label?: string
+	/** What was copied, for a text too long to be read out */
+	says?: string
 }
-const { text, class: className, label } = Astro.props
+const { text, class: className, label, says } = Astro.props
 ---
 
-<button type="button" class:list={['copy', className]} data-copy={text} aria-label={label}>
+<button
+	type="button"
+	class:list={['copy', className]}
+	data-copy={text}
+	data-says={says}
+	aria-label={label}
+>
 	<span class="copy-label"><slot /></span>
 	<span class="copy-done" aria-hidden="true">Copied</span>
 </button>

@@ -542,19 +542,19 @@ The four tables make the design system's Motion page. The rules name their times
 
 ### Examples
 
-| Element           | Selector         | Page            | Background      | Duration      |
-| ----------------- | ---------------- | --------------- | --------------- | ------------- |
-| Primary button    | `.btn-primary`   | `/`             |                 | Button, Press |
-| Outline button    | `.btn-outline`   | `/portfolio`    |                 | Button, Press |
-| Text link         | `.link`          | `/`             |                 | Text link     |
-| Hero card         | `.audience`      | `/`             | `--neutral-900` | Card          |
-| Our approach card | `.audience.path` | `/our-approach` | `--neutral-900` | Card          |
+| Element           | Selector         | Page            | Background      | Duration      | Rule          |
+| ----------------- | ---------------- | --------------- | --------------- | ------------- | ------------- |
+| Primary button    | `.btn-primary`   | `/`             |                 | Button, Press | Button        |
+| Outline button    | `.btn-outline`   | `/portfolio`    |                 | Button, Press | Button        |
+| Text link         | `.link`          | `/`             |                 | Text link     | Text link     |
+| Hero card         | `.audience`      | `/`             | `--neutral-900` | Card          | Audience card |
+| Our approach card | `.audience.path` | `/our-approach` | `--neutral-900` | Card          | Audience card |
 
 ### On scroll
 
-| Element       | Page                 | Speed                                |
-| ------------- | -------------------- | ------------------------------------ |
-| Hero parallax | `/examples/parallax` | The photo at 70% of the page's speed |
+| Element       | Selector         | Page                 | Speed                                | Travel                  | Fade   | Range                                                 | Easing                       |
+| ------------- | ---------------- | -------------------- | ------------------------------------ | ----------------------- | ------ | ----------------------------------------------------- | ---------------------------- |
+| Hero parallax | `.hero-parallax` | `/examples/parallax` | The photo at 70% of the page's speed | 30% of its height, down | To 60% | The hero's top at the window's top, to its foot there | `linear`, tied to the scroll |
 
 ### Rules
 

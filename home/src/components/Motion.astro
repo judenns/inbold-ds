@@ -2,15 +2,17 @@
 // What moves, from DESIGN.md: the curves, the durations, then every element that moves, live from the project's own page: it
 // answers the pointer here as it does there (scripts/motion.ts sizes the cells).
 import Copy from '@/components/Copy.astro'
+import { handoffOf } from '@/lib/handoff'
 import type { Curve, motionOf, Moving, Scrolling } from '@/lib/system'
 
 type Props = ReturnType<typeof motionOf> & {
+	id: string
 	/** Where the project runs; none while its dev server is off */
 	server?: string
 	/** DESIGN.md's colours, by token: the elements show in them */
 	colors: [string, string][]
 }
-const { curves, durations, examples, scrolling, server, colors } = Astro.props
+const { id, curves, durations, examples, scrolling, server, colors } = Astro.props
 
 /** A curve in a 32 by 32 box, y up */
 const path = ({ points: [a, b, c, d] }: Curve) =>
@@ -31,6 +33,18 @@ const src = ({ selector, page, background }: Moving) => {
 }
 const scrollSrc = ({ page }: Scrolling) =>
 	addressOf(page, new URLSearchParams({ 'ui-only': 'main', 'ui-first': '', 'ui-scroll': '' }))
+/** What an agent needs to bring each to the site (lib/handoff.ts) */
+const prompts = new Map(
+	await Promise.all(
+		[...examples, ...scrolling].map(async (m) => [m.name, await handoffOf(id, m)] as const),
+	),
+)
+const forAgent = ({ name }: Moving | Scrolling) => ({
+	text: prompts.get(name)!,
+	class: 'chip',
+	label: `Copy ${name} for an agent`,
+	says: `${name} for an agent`,
+})
 ---
 
 <section class="motion">
@@ -67,6 +81,7 @@ const scrollSrc = ({ page }: Scrolling) =>
 			<div class="example-head">
 				<h3 class="name">{example.name}</h3>
 				<p class="quiet">{example.durations.join(', ')}</p>
+				<Copy {...forAgent(example)}>Copy for agent</Copy>
 			</div>
 			<div class="example-screen">
 				<iframe
@@ -86,6 +101,7 @@ const scrollSrc = ({ page }: Scrolling) =>
 			<div class="example-head">
 				<h3 class="name">{example.name}</h3>
 				<p class="quiet">{example.speed}. Scroll inside the frame.</p>
+				<Copy {...forAgent(example)}>Copy for agent</Copy>
 			</div>
 			<div class="example-screen" data-scroll>
 				<iframe

@@ -139,6 +139,6 @@ const title = part?.label ?? cap(guide)
 		{guide === 'colors' && colors.map((g) => <Colors {...g} />)}
 		{guide === 'typography' && <p class="lede">{families.join(', ')}</p>}
 		{guide === 'typography' && type.map((g) => <Spec {...g} />)}
-		{motion && <Motion {...motion} server={url} colors={tokens} />}
+		{motion && <Motion id={id} {...motion} server={url} colors={tokens} />}
 	</div>}
 </System>

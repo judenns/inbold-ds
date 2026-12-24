@@ -28,6 +28,10 @@ export interface Part {
 
 const read = (path: string) => (existsSync(path) ? readFileSync(path, 'utf8') : '')
 
+/** A page of src/pages/examples/, which sources() leaves out */
+const example = (id: string, page: string) =>
+	read(projectPath(id, 'src', 'pages', `.${page}.astro`))
+
 function sources(id: string) {
 	const list = (dir: string) => {
 		const root = projectPath(id, 'src', dir)
@@ -101,6 +105,19 @@ function markupOf(html: string, at: number) {
 		if (depth <= 0) return html.slice(at, at + m.index + m[0].length)
 	}
 	return html.slice(at)
+}
+
+/** The markup of the first element on a page with these classes (.btn-primary, .audience.path), its indent taken off */
+export function firstMarkup(id: string, page: string, selector: string) {
+	const html = sources(id).find((s) => s.page === page && !s.shared)?.html ?? example(id, page)
+	const classes = [...selector.matchAll(/\.([\w-]+)/g)].map((m) => m[1])
+	for (const m of html.matchAll(/<\w+\b[^>]*?\sclass="([^"]*)"/g)) {
+		const own = m[1].split(/\s+/)
+		if (!classes.every((c) => own.includes(c))) continue
+		const indent = html.slice(html.lastIndexOf('\n', m.index) + 1, m.index).match(/^\s*/)![0]
+		return markupOf(html, m.index).replaceAll(`\n${indent}`, '\n')
+	}
+	return ''
 }
 
 /** What an element is made of: its tags with what changes their look, in order, without the text. Two with one shape look
@@ -394,7 +411,7 @@ export function groupsOf(parts: Part[]) {
 }
 
 /** The lines under a heading of DESIGN.md, up to the next one. */
-function linesUnder(id: string, heading: string) {
+export function linesUnder(id: string, heading: string) {
 	const lines = read(projectPath(id, 'DESIGN.md')).split('\n')
 	const from = lines.indexOf(`## ${heading}`)
 	if (from < 0) return []
@@ -445,13 +462,19 @@ export interface Moving {
 	background: string
 	/** Durations by name */
 	durations: string[]
+	/** Its rule under Motion, by how its name starts */
+	rule: string
 }
 /** What moves as the page scrolls: a page of the project to scroll in its frame */
 export interface Scrolling {
 	name: string
+	selector: string
 	page: string
+	rule: string
 	/** How fast, against the page */
 	speed: string
+	/** The table's other columns: name and value */
+	props: [string, string][]
 }
 /** What moves, from the tables under Motion in DESIGN.md: Easing, Duration, Examples, On scroll. */
 export function motionOf(id: string) {
@@ -475,12 +498,12 @@ export function motionOf(id: string) {
 		page: r.Page,
 		background: r.Background ?? '',
 		durations: (r.Duration ?? '').split(', ').filter(Boolean),
+		rule: r.Rule ?? r.Element,
 	}))
-	const scrolling = rows(['Element', 'Page', 'Speed']).map((r): Scrolling => ({
-		name: r.Element,
-		page: r.Page,
-		speed: r.Speed,
-	}))
+	const scrolling = rows(['Element', 'Selector', 'Speed']).map((r): Scrolling => {
+		const { Element: name, Selector: selector, Page: page, ...props } = r
+		return { name, selector, page, rule: name, speed: r.Speed, props: Object.entries(props) }
+	})
 	return { curves, durations, examples, scrolling }
 }
 
@@ -512,7 +535,7 @@ interface RootBlock {
 	vars: [string, string][]
 }
 /** The project's CSS without its comments, in the order index.css imports the files. */
-function cssOf(id: string) {
+export function cssOf(id: string) {
 	const dir = projectPath(id, 'src', 'styles')
 	if (!existsSync(dir)) return ''
 	const files = readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((f) =>

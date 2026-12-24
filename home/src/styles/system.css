@@ -495,10 +495,12 @@ code {
 .example-head {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: 0 16px;
+	align-items: center;
+	gap: 4px 12px;
 	margin-bottom: 8px;
+}
+.example-head .copy {
+	margin-inline-start: auto;
 }
 .example-head h3 {
 	margin: 0;
