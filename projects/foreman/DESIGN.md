@@ -770,7 +770,7 @@ The last check, for every block; the full rule is in the section named.
 
 Choices a rule did not settle, newest first: date · not X, use Y · why · who. An agent follows them like a pattern's own rule.
 
-- **24 Dec 2026 · a colour points at a step, not on staging yet** (Ludens): not a token with a hex of its own (`--txt-muted: #717178`), use a step of the ramp (neutral 500, #717179); not brand 50 at #F8EEEE, use Figma's #FDF4F3. Why: Figma's Colors page has the two full ramps, and the CSS had only six of the brand's steps.
+- **24 Dec 2026 · a colour points at a step, not on staging yet** (Ludens): not a token with a hex of its own (`--txt-muted: #717178`), use a step of the ramp (neutral 500, #717179); not brand 50 at #F8EEEE, use Figma's #FDF4F3; not the brand red at #8D1B1D, as Figma's Text, BG and Border Brand have it, use brand 700, #8D191D. Why: Figma's Colors page has the two full ramps, and the CSS had only six of the brand's steps.
 - **24 Dec 2026 · links move on too, and reduced motion keeps its fades, not on staging yet** (motion review): not an underline redrawn in a loop while a text link is hovered (keyframes: it snapped when the pointer left), nor one that runs back (nav, footer), use the hover rule of the buttons. Not a language list that pops open, use its 8px and fade, lost when it became a dropdown. Not every transition off under `prefers-reduced-motion`, use fades.
 - **24 Dec 2026 · a hover moves on, not on staging yet** (Ludens), on buttons, the nav's buttons, the language, the audience and CTA cards, tiles, person cards and download rows:
   - Not a fill, a bar or an arrow that runs back to where it started when the pointer leaves, use one that goes on out at the end.
