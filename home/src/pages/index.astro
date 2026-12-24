@@ -1,84 +1,160 @@
 ---
-import Base from '@/layouts/Base.astro'
-import { getProjects } from '@/lib/projects'
+import Home from '@/layouts/Home.astro'
+import { getProjects, logoOf } from '@/lib/projects'
 
-const projects = (await getProjects()).map(({ id, title, url }) => ({
-	id,
-	title,
-	links: [
-		// Demo and UI debug: only while the project's dev server runs, or where it is deployed
-		...(url ? [{ label: 'Demo', href: `${url}/` }] : []),
-		{ label: 'Design system', href: `/${id}/design-system/` },
-		{ label: 'DESIGN.md', href: `/${id}/DESIGN.md` },
-		...(url ? [{ label: 'UI debug', href: `${url}/__ui-debug/` }] : []),
-	],
-}))
-// One column a link on every row: a project without a Demo keeps the others in line
-const columns = ['Demo', 'Design system', 'DESIGN.md', 'UI debug'].filter((label) =>
-	projects.some((p) => p.links.some((l) => l.label === label)),
-)
+const projects = (await getProjects()).map(({ id, title, url, data }) => {
+	const { colors } = data
+	const logo = logoOf(id)
+	return {
+		id,
+		title,
+		// The project at a glance: its logo on its brand colour
+		logo: logo && `/${id}/${logo}`,
+		look: {
+			color: colors['txt-on-brand'] ?? colors['txt-white'],
+			background: colors.primary ?? colors['bg-brand'],
+		},
+		links: [
+			// Demo and UI debug: only while the project's dev server runs, or where it is deployed
+			...(url ? [{ label: 'Demo', href: `${url}/` }] : []),
+			{ label: 'DESIGN.md', href: `/${id}/DESIGN.md` },
+			...(url ? [{ label: 'UI debug', href: `${url}/__ui-debug/` }] : []),
+		],
+	}
+})
 ---
 
-<Base title="inbold projects" description="The inbold projects, with their demo and design system.">
+<Home title="inbold projects" description="The inbold projects, with their demo and design system.">
 	<h1>Projects</h1>
-	<ul class="projects" style={{ '--links': columns.length }}>
-		{projects.map(({ id, title, links }) => <li>
-			<h2 id={id}>{title}</h2>
+	<ul class="projects">
+		{projects.map(({ id, title, logo, look, links }) => <li class="card">
+			<a class="card-main" href={`/${id}/design-system/`}>
+				<span class="look" style={look} aria-hidden="true">
+					{logo ? <img src={logo} alt="" width="184" height="64" /> : title}
+				</span>
+				<h2 id={id}>{title}</h2>
+				<svg
+					width="16"
+					height="16"
+					viewBox="0 0 16 16"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.5"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M3 8h10M9 4l4 4-4 4" />
+				</svg>
+			</a>
 			<ul class="links" aria-labelledby={id}>
-				{links.map(({ label, href }) => <li style={{ '--column': columns.indexOf(label) + 1 }}>
-					<a href={href}>{label}</a>
-				</li>)}
+				{links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
 			</ul>
 		</li>)}
 	</ul>
 	{projects.length === 0 && <p class="empty">No projects yet: run pnpm new &lt;name&gt;.</p>}
-</Base>
+</Home>
 
 <style>
 	.projects {
 		display: grid;
-		gap: 32px;
-		margin-top: 40px;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+		gap: 20px;
+		margin-top: 20px;
 	}
-	.projects > li {
+	.card {
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--bd-default);
+		border-radius: 14px;
+		font-size: 0.8125rem;
+	}
+	.card a {
+		text-decoration: none;
+		-webkit-tap-highlight-color: transparent;
+	}
+	/* The look sits 6 inside the card: its corners follow the card's */
+	.card-main {
 		display: grid;
-		gap: 0 24px;
+		grid-template-columns: minmax(0, 1fr) auto;
+		flex: 1;
+		align-items: center;
+		column-gap: 12px;
+		padding: 6px;
+		border-radius: 13px;
 	}
-	h2 {
-		min-width: 0;
+	.look {
+		display: grid;
+		grid-column: 1 / -1;
+		place-items: center;
+		height: 128px;
+		padding: 16px;
+		border-radius: 7px;
+		font-size: 1.25rem;
+		font-weight: 500;
+	}
+	.look img {
+		max-width: 100%;
+		object-fit: contain;
+	}
+	.card h2 {
+		padding: 14px 0 12px 8px;
+		font-size: 0.875rem;
+		font-weight: 600;
+		line-height: 1.4;
 		overflow-wrap: break-word;
 	}
+	.card svg {
+		flex-shrink: 0;
+		margin-inline-end: 8px;
+		color: var(--txt-muted);
+		transition: transform 150ms var(--ease-out);
+	}
 	.links {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		column-gap: 24px;
+		display: flex;
+		border-top: 1px solid var(--bd-default);
+	}
+	.links li {
+		flex: 1 1 auto;
+	}
+	.links li + li {
+		border-inline-start: 1px solid var(--bd-default);
 	}
 	.links a {
-		display: inline-flex;
+		display: flex;
 		align-items: center;
+		justify-content: center;
 		min-height: 44px;
+		padding-inline: 8px;
+		color: var(--txt-body);
 		white-space: nowrap;
+		transition: background-color 150ms ease;
+	}
+	.links li:first-child a {
+		border-end-start-radius: 13px;
+	}
+	.links li:last-child a {
+		border-end-end-radius: 13px;
 	}
 	.empty {
-		margin-top: 40px;
+		margin-top: 20px;
 		color: var(--txt-muted);
 	}
-	@media (min-width: 48rem) {
-		.projects {
-			grid-template-columns: minmax(0, 1fr) repeat(var(--links), auto);
-			gap: 8px 24px;
+	@media (hover: hover) and (pointer: fine) {
+		.links a {
+			min-height: 36px;
 		}
-		.projects > li {
-			grid-column: 1 / -1;
-			grid-template-columns: subgrid;
-			align-items: center;
+		.links a:hover {
+			color: var(--txt-strong);
+			background: var(--bg-muted);
 		}
-		.links {
-			grid-column: 2 / -1;
-			grid-template-columns: subgrid;
+		.card-main:hover svg {
+			color: var(--txt-strong);
 		}
-		.links li {
-			grid-column: var(--column);
+	}
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		.card-main:hover svg {
+			transform: translateX(3px);
 		}
 	}
 </style>

@@ -26,6 +26,10 @@ export function fontsOf(id: string) {
 	return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.woff2')) : []
 }
 
+/** The project's logo, made for its brand colour (public/logo.svg or logo.png). */
+export const logoOf = (id: string) =>
+	['logo.svg', 'logo.png'].find((file) => existsSync(projectPath(id, 'public', file)))
+
 /** The project's @font-face rules, pointing at the copies this site serves. */
 export function fontCssOf(id: string) {
 	const file = join(projectPath(id), 'src', 'styles', 'fonts.css')

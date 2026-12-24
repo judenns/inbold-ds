@@ -1,5 +1,5 @@
 // pnpm ship [--dry-run]: everything on one site, Cloudflare Pages' inbold-ds (https://inbold-ds.pages.dev).
-// - /, /<name>/design-system/, /<name>/DESIGN.md: the homepage (home/)
+// - /, /agents/, /design/, /<name>/design-system/, /<name>/DESIGN.md: the homepage (home/)
 // - /<name>/demo/: each project's pages, and its UI debug at /<name>/demo/__ui-debug/ (INBOLD_EXPORT=ui-debug)
 // --dry-run builds home/dist and stops there. Other arguments go to wrangler.
 import { spawnSync } from 'node:child_process'
@@ -48,10 +48,13 @@ for (const name of projects) {
 	await cp(join(dir, 'dist-ui-debug'), demo, { recursive: true, filter: (file) => !file.endsWith('_headers') })
 	await moveAddresses(demo, demoOf(name))
 }
-// For review, never for search engines. DESIGN.md opens in the browser instead of downloading
+// For review, never for search engines. The .md files open in the browser instead of downloading
 await writeFile(
 	join(dist, '_headers'),
-	'/*\n  X-Robots-Tag: noindex\n/:project/DESIGN.md\n  Content-Type: text/plain; charset=utf-8\n',
+	'/*\n  X-Robots-Tag: noindex\n' +
+		['/AGENTS.md', '/DESIGN.md', '/:project/DESIGN.md']
+			.map((path) => `${path}\n  Content-Type: text/plain; charset=utf-8\n`)
+			.join(''),
 )
 console.log(`Built the homepage with ${projects.join(', ') || 'no projects'}`)
 

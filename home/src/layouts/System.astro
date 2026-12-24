@@ -6,7 +6,6 @@ import '@/styles/system.css'
 interface Item {
 	href: string
 	label: string
-	/** In DESIGN.md, on no page yet */
 }
 interface Props {
 	title: string
@@ -21,7 +20,6 @@ const here = Astro.url.pathname.replace(/\/?$/, '/')
 <Base
 	title={`${title} · ${project.title}`}
 	description={`${title} in the ${project.title} design system.`}
-	bare
 >
 	{fontCss && <style is:inline slot="head" set:html={fontCss} />}
 	<div class="top">
@@ -65,7 +63,7 @@ const here = Astro.url.pathname.replace(/\/?$/, '/')
 			addEventListener('pagehide', () => sessionStorage.setItem('sidebar', side.scrollTop))
 		}
 	</script>
-	<main class="page" id="content" tabindex="-1"><slot /></main>
+	<main class="page" id="main" tabindex="-1"><slot /></main>
 	<p class="sr" id="status" role="status"></p>
 </Base>
 

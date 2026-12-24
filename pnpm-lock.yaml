@@ -17,6 +17,9 @@ importers:
       astro:
         specifier: ^7.5.2
         version: 7.5.2(@types/node@22.20.8)(yaml@2.9.1)
+      ultrahtml:
+        specifier: ^1.7.0
+        version: 1.7.0
     devDependencies:
       '@astrojs/check':
         specifier: ^0.9.12

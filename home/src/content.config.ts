@@ -18,4 +18,19 @@ const projects = defineCollection({
 	}),
 })
 
-export const collections = { projects }
+/** The files every project works from: AGENTS.md, the rules, and DESIGN.md, the template of a project's own. */
+const docs = defineCollection({
+	loader: glob({
+		pattern: ['AGENTS.md', 'DESIGN.md'],
+		base: '..',
+		generateId: ({ entry }) => entry,
+	}),
+	schema: z.object({
+		colors: z.record(z.string(), z.string()).optional(),
+		typography: z.record(z.string(), z.record(z.string(), value)).optional(),
+		rounded: z.record(z.string(), value).optional(),
+		spacing: z.record(z.string(), value).optional(),
+	}),
+})
+
+export const collections = { projects, docs }

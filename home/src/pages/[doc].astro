@@ -1,0 +1,133 @@
+---
+// A file every project works from (AGENTS.md, DESIGN.md), set to be read. The words are the file's own.
+import { getEntry, render } from 'astro:content'
+import Home from '@/layouts/Home.astro'
+import { blanks, DOCS, readable } from '@/lib/docs'
+import '@/styles/doc.css'
+
+export const getStaticPaths = () =>
+	Object.entries(DOCS).map(([doc, props]) => ({ params: { doc }, props }))
+
+const { file, lede } = Astro.props
+const entry = (await getEntry('docs', file))!
+const { headings } = await render(entry)
+const html = readable(entry.rendered!.html)
+// What comes before the first section leads the page; on a phone the contents follow it
+const start = html.indexOf('<h2')
+const { colors, typography, rounded, spacing } = entry.data
+const values = [
+	{ label: 'Colors', rows: colors },
+	{ label: 'Rounded', rows: rounded },
+	{ label: 'Spacing', rows: spacing },
+]
+// Each section, and the parts inside it
+const contents = headings
+	.filter((h) => h.depth === 2)
+	.map((h) => ({ slug: h.slug, text: h.text, parts: [] as typeof headings }))
+let section = -1
+for (const h of headings) {
+	if (h.depth === 2) section++
+	else if (h.depth === 3) contents[section]?.parts.push(h)
+}
+if (colors) contents.push({ slug: 'front-matter', text: 'Front matter', parts: [] })
+---
+
+<Home
+	title={`${file} · inbold`}
+	description={lede || 'The guideline for building websites at inbold.'}
+>
+	<div class="doc-page">
+		<nav class="contents" aria-label="On this page">
+			<ul>
+				{contents.map(({ slug, text, parts }) => <li>
+					<a href={`#${slug}`}>{text}</a>
+					{parts.length > 0 && <ul>
+						{parts.map((p) => <li><a href={`#${p.slug}`}>{p.text}</a></li>)}
+					</ul>}
+				</li>)}
+			</ul>
+		</nav>
+		<article class="doc">
+			<div class="doc-head">
+				<h1>{file}</h1>
+				<a href={`/${file}`}>Open the file</a>
+			</div>
+			{lede && <p>{lede}</p>}
+			<Fragment set:html={html.slice(0, start)} />
+			<details class="contents-small">
+				<summary>On this page</summary>
+				<ul>
+					{contents.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+				</ul>
+			</details>
+			<Fragment set:html={html.slice(start)} />
+			{colors && <Fragment>
+				<h2 id="front-matter"><a href="#front-matter">Front matter</a></h2>
+				{values.map(
+					({ label, rows }) =>
+						rows && <Fragment>
+							<h3>{label}</h3>
+							<dl>
+								{Object.entries(rows).map(([name, v]) => <div>
+									<dt><code set:html={blanks(name)} /></dt>
+									<dd set:html={blanks(String(v))} />
+								</div>)}
+							</dl>
+						</Fragment>,
+				)}
+				{typography && <Fragment>
+					<h3>Typography</h3>
+					<div class="scroll" role="region" aria-label="Typography" tabindex="0">
+						<table>
+							<thead>
+								<tr>
+									<th>Role</th>
+									<th>Size</th>
+									<th>Weight</th>
+									<th>Line</th>
+									<th>Tracking</th>
+								</tr>
+							</thead>
+							<tbody>
+								{Object.entries(typography).map(([role, t]) => <tr>
+									<th scope="row"><code>{role}</code></th>
+									{[t.fontSize, t.fontWeight, t.lineHeight, t.letterSpacing].map((v) => <td
+										set:html={blanks(String(v))}
+									/>)}
+								</tr>)}
+							</tbody>
+						</table>
+					</div>
+				</Fragment>}
+			</Fragment>}
+		</article>
+	</div>
+</Home>
+
+<script>
+	// The contents mark the section being read: the last heading that has passed under the header
+	const links = [...document.querySelectorAll<HTMLAnchorElement>('.contents a')]
+	const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))!)
+	const mark = () => {
+		const at = Math.max(
+			0,
+			heads.findLastIndex((h) => h.getBoundingClientRect().top < 120),
+		)
+		const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 2
+		const current = links[end ? links.length - 1 : at]
+		if (current.hasAttribute('aria-current')) return
+		for (const a of links) a.removeAttribute('aria-current')
+		current.setAttribute('aria-current', 'true')
+		const list = current.closest('nav')!
+		const { offsetTop, offsetHeight } = current
+		if (offsetTop < list.scrollTop || offsetTop + offsetHeight > list.scrollTop + list.clientHeight)
+			list.scrollTop = offsetTop - list.clientHeight / 2
+	}
+	addEventListener('scroll', mark, { passive: true })
+	mark()
+
+	const small = document.querySelector<HTMLDetailsElement>('.contents-small')!
+	small.addEventListener('click', (e) => {
+		if ((e.target as Element).closest('a')) small.open = false
+	})
+</script>

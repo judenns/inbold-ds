@@ -1,13 +1,12 @@
 ---
+// Every page's document. The layouts bring their own <main id="main">.
 import '@/styles/home.css'
 
 interface Props {
 	title: string
 	description: string
-	/** The page brings its own <main id="content"> */
-	bare?: boolean
 }
-const { title, description, bare } = Astro.props
+const { title, description } = Astro.props
 ---
 
 <!doctype html>
@@ -23,7 +22,7 @@ const { title, description, bare } = Astro.props
 		<slot name="head" />
 	</head>
 	<body>
-		<a class="skip" href="#content">Skip to content</a>
-		{bare ? <slot /> : <main id="content"><slot /></main>}
+		<a class="skip" href="#main">Skip to content</a>
+		<slot />
 	</body>
 </html>
