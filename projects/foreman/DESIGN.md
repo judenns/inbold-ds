@@ -516,7 +516,7 @@ Flat: no shadows on a surface (the one shadow is under Home's hero intro, over t
 
 ## Motion
 
-The three tables make the design system's Motion page. The rules name their times from them: "Card" is 360ms in and 280ms out.
+The four tables make the design system's Motion page. The rules name their times from them: "Card" is 360ms in and 280ms out.
 
 ### Easing
 
@@ -550,9 +550,15 @@ The three tables make the design system's Motion page. The rules name their time
 | Hero card         | `.audience`      | `/`             | `--neutral-900` | Card          |
 | Our approach card | `.audience.path` | `/our-approach` | `--neutral-900` | Card          |
 
+### On scroll
+
+| Element       | Page                 | Speed                                |
+| ------------- | -------------------- | ------------------------------------ |
+| Hero parallax | `/examples/parallax` | The photo at 70% of the page's speed |
+
 ### Rules
 
-- **What moves:** every link and control answers a hover, a press and its opening, each visible on its own and none the only cue (a colour, a fill or an underline stays). Only a link or a control reacts: a fact card, a value card, a photo without a link have no hover and no pointer cursor. Nothing else moves: no scroll animation (but the nav's), no entrance on load, no parallax; the contact dialog opens at once.
+- **What moves:** every link and control answers a hover, a press and its opening, each visible on its own and none the only cue (a colour, a fill or an underline stays). Only a link or a control reacts: a fact card, a value card, a photo without a link have no hover and no pointer cursor. Nothing else moves: no scroll animation (but the nav's), no entrance on load, no parallax (Hero parallax is an example, on no page yet); the contact dialog opens at once.
 - **A hover moves on, never back:** the fill of a button or a card, and a link's underline, comes in from the start and, when the pointer leaves, goes on out at the end, on the same curve. Each way runs to its end before the other starts: a pointer that turns round half way waits for the rest of it (at most the times above), and one that comes and goes faster than that adds no moves. The part's text, arrow and photo wait with it, so they always match the fill. What rests in one place goes back to it: a text that slides in, a photo that zooms, a colour.
 - **Three hover times**, each 1.4 times the one before, by the way to go: Button, for a footer link too; Card, for a card, a row or a line that crosses once and is all that moves (a nav link); Text link, for a line that leaves and comes in again (two moves), and a photo's zoom. An exit is shorter than its enter. The words' colour, a text that slides and the arrow keep the fill's time, so they read as one move.
 - **Easing:** press and opening on `--ease-out`; a fill, and all that changes with it, on `--ease-hover`; a colour on its own on `ease`; never `ease-in`.
@@ -584,6 +590,9 @@ The three tables make the design system's Motion page. The rules name their time
 - **Upload:** the card rises 8 and fades in over 240ms; while it uploads the wash fills it (`clip-path`), a sheen crosses the wash and the status breathes; done, the wash fades out and the check comes in from 0.25 with a fade and a 4px blur (300ms, no bounce). The card, the check and the bin come in on `--ease-out`; no movement under reduced motion.
 - **Language list**, at List: opens from its button, 8px and a fade (down in the bar, up in the footer and the menu); its chevron turns over while it is open.
 - **Menu** (below desktop), at Menu: opens with a fade and 8px down from the bar.
+- **Hero parallax** (`.hero-parallax`; an example, not approved for a page: **Needs decision**): as the hero leaves the window, its photo follows at 70% of the page's speed (30% of its height by the time the hero is gone) and darkens to 60%, so its bright top stays readable behind the title; the title, the shade and the next section move with the page. At rest the photo is at its page's crop.
+  - tied to the scroll itself (`animation-timeline`, `linear`): no duration, it stops and turns with the page. No script; a browser without it, and reduced motion, show the photo moving with the page
+  - the photo is an `<img>` in a `<picture class="hero-img">`, the frame that cuts it
 - **Nav:** scrolling down, it slides up out of view in 250ms on `--ease-out`; scrolling up, it slides back; past the hero its fill turns solid in 150ms (P-NAV).
 
 ## Components
@@ -771,6 +780,7 @@ The last check, for every block; the full rule is in the section named.
 Choices a rule did not settle, newest first: date · not X, use Y · why · who. An agent follows them like a pattern's own rule.
 
 - **24 Dec 2026 · footer links at a button's time, not on staging yet** (Ludens): not a nav link's 360 (280 out), use 260 (200 out). Why: the links are stacked 10 apart, so a pointer going down the list lights them all, and at 360 they lagged behind it. The nav keeps 360.
+- **24 Dec 2026 · a hero's parallax is an example, not on staging** (Ludens): not on every page's hero, use one example on the design system's Motion page, with a photo from staging (Investment criteria's Munttoren). It lives in `src/pages/examples/`, which UI debug and the design system's parts leave out.
 - **24 Dec 2026 · a colour points at a step, not on staging yet** (Ludens): not a token with a hex of its own (`--txt-muted: #717178`), use a step of the ramp (neutral 500, #717179); not brand 50 at #F8EEEE, use Figma's #FDF4F3; not the brand red at #8D1B1D, as Figma's Text, BG and Border Brand have it, use brand 700, #8D191D. Why: Figma's Colors page has the two full ramps, and the CSS had only six of the brand's steps.
 - **24 Dec 2026 · links move on too, and reduced motion keeps its fades, not on staging yet** (motion review): not an underline redrawn in a loop while a text link is hovered (keyframes: it snapped when the pointer left), nor one that runs back (nav, footer), use the hover rule of the buttons. Not a language list that pops open, use its 8px and fade, lost when it became a dropdown. Not every transition off under `prefers-reduced-motion`, use fades.
 - **24 Dec 2026 · a hover moves on, not on staging yet** (Ludens), on buttons, the nav's buttons, the language, the audience and CTA cards, tiles, person cards and download rows:

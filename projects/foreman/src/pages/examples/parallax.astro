@@ -1,0 +1,42 @@
+---
+// The design system's example of a hero's parallax (DESIGN.md: Motion, On scroll), shown on its Motion page. Not a page of the
+// site: UI debug and the design system's parts leave src/pages/examples/ out.
+import Page from '@/layouts/Page.astro'
+---
+
+<Page title="Parallax, an example | Foreman Capital">
+	<!-- P-HERO-PAGE, the title alone (Investment criteria), with .hero-parallax. The <picture> is the frame, the photo moves in it -->
+	<section class="hero hero-ic hero-parallax" data-pattern="P-HERO-PAGE">
+		<picture class="hero-img">
+			<source
+				media="(max-width: 47.99rem)"
+				srcset="/images/examples/parallax-mobile.webp"
+				width="780"
+				height="1200"
+			/>
+			<img
+				src="/images/examples/parallax.webp"
+				width="2560"
+				height="1440"
+				alt=""
+				fetchpriority="high"
+			/>
+		</picture>
+		<div class="site-container site-grid">
+			<h1 data-col="1-6" class="end">What we buy</h1>
+		</div>
+	</section>
+
+	<!-- What we buy: a centred statement (cols 3–10), as on Investment criteria -->
+	<section class="section" data-pattern="P-CENTRED-HEAD">
+		<div class="site-container site-grid">
+			<div class="head centred" data-col="3-10">
+				<p class="text-label eyebrow">What we buy</p>
+				<h2>
+					EBITDA of EUR 2.5 to 25m, across Western and Northern Europe. If that fits, the full
+					criteria are below. If it does not, we have saved you a minute.
+				</h2>
+			</div>
+		</div>
+	</section>
+</Page>

@@ -534,6 +534,16 @@ code {
 .example-screen[data-ready] iframe {
 	visibility: visible;
 }
+/* A page to scroll in its frame, scaled to the cell: a phone's in a narrow one, short enough to scroll past it */
+.example-screen[data-scroll] {
+	--page: 390;
+	aspect-ratio: 390 / 600;
+}
+.example-screen[data-scroll] iframe {
+	left: 0;
+	transform: none;
+	transform-origin: 0 0;
+}
 @container (min-width: 44rem) {
 	.curve {
 		grid-template-columns: 32px 12rem minmax(0, 1fr) minmax(0, 1fr);
@@ -553,10 +563,14 @@ code {
 	.examples[data-cards] {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
+	.example-screen[data-scroll] {
+		--page: 1440;
+		aspect-ratio: 1440 / 800;
+	}
 }
 /* Three controls a row where each fits at its real size */
 @container (min-width: 56rem) {
-	.examples:not([data-cards]) {
+	.examples:not([data-cards], [data-scrolling]) {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 }

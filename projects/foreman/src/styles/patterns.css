@@ -46,3 +46,39 @@
 		padding: 0;
 	}
 }
+
+/* ---------- .hero-parallax (DESIGN.md: Motion, On scroll): the photo leaves the window slower than its hero. An example, on no
+   page of the site. The <picture> is the frame, with the page's crop ---------- */
+.hero-parallax > picture.hero-img {
+	overflow: clip;
+
+	> img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: inherit;
+	}
+}
+@media (--motion) {
+	@supports ((animation-timeline: view()) and (animation-range: entry)) {
+		.hero-parallax {
+			view-timeline: --hero block;
+			view-timeline-inset: 0px; /* auto takes html's scroll-padding: the photo would move before any scroll */
+		}
+		.hero-parallax > picture.hero-img > img {
+			/* Never the shorthand: Lightning CSS folds the timeline into it, which browsers refuse */
+			animation-name: hero-parallax;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: --hero;
+			animation-range: exit-crossing;
+		}
+	}
+}
+/* It darkens on its way: its bright top comes down behind the title */
+@keyframes hero-parallax {
+	to {
+		transform: translateY(30%);
+		opacity: 0.6;
+	}
+}

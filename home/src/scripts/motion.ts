@@ -2,7 +2,9 @@
 // element in its middle (tools/ui-debug/preview.js). The cell shows that middle at its real size, and tells
 // the page how much of it is seen: a card wider than its cell takes the cell's width.
 
-const examples = [...document.querySelectorAll<HTMLElement>('.example-screen')].map((box) => ({
+const examples = [
+	...document.querySelectorAll<HTMLElement>('.example-screen:not([data-scroll])'),
+].map((box) => ({
 	box,
 	frame: box.querySelector('iframe')!,
 	/** How much of its width the page thinks is seen */
@@ -38,3 +40,23 @@ addEventListener('message', (e) => {
 // It may have reported before this script ran
 for (const x of examples) x.frame.contentWindow?.postMessage({ type: 'ui-report' }, '*')
 for (const x of examples) new ResizeObserver(() => fit(x)).observe(x.box)
+
+// What moves on scroll: a whole page of the project, scrolled in its frame. The page keeps a real window's width (--page, the
+// phone's in a narrow cell) and is scaled to the cell.
+for (const box of document.querySelectorAll<HTMLElement>('.example-screen[data-scroll]')) {
+	const frame = box.querySelector('iframe')!
+	const scale = () => {
+		const page = Number(getComputedStyle(box).getPropertyValue('--page'))
+		const by = box.clientWidth / page
+		frame.style.width = `${page}px`
+		frame.style.height = `${box.clientHeight / by}px`
+		frame.style.transform = `scale(${by})`
+	}
+	new ResizeObserver(scale).observe(box)
+	addEventListener('message', (e) => {
+		if (e.source !== frame.contentWindow || e.data?.type !== 'ui-preview') return
+		if (e.data.missing) return box.closest('li')!.remove()
+		box.dataset.ready = ''
+	})
+	frame.contentWindow?.postMessage({ type: 'ui-report' }, '*')
+}

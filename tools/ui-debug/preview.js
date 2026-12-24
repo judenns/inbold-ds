@@ -8,6 +8,7 @@
 // - ui-text: what each of them says instead of the page's words, in that order (Small primary)
 // - ui-first: a hero, as the first view of its page: the nav over it and what follows, in a frame as tall as a window
 //   (the frame sets that height, so nothing is hidden and 100svh is the real one)
+// - ui-scroll: with ui-first, the page scrolls in its frame (what moves on scroll)
 // - ui-token: a custom property for the page, --name:value, as often as needed. The design system sends DESIGN.md's colours,
 //   so a part looks as documented even where the project shows itself in others
 // With ui-centre, the message ui-room says how much of the page's middle is seen: the part keeps to that width, its sizes one
@@ -67,7 +68,8 @@
 
 			if (query.has('ui-first')) {
 				const style = document.createElement('style')
-				style.textContent = 'astro-dev-toolbar { display: none !important; } html { overflow: hidden !important; scrollbar-gutter: auto !important; }'
+				const still = query.has('ui-scroll') ? '' : 'overflow: hidden !important;'
+				style.textContent = `astro-dev-toolbar { display: none !important; } html { ${still} scrollbar-gutter: auto !important; }`
 				document.head.append(style)
 				report = () => parent.postMessage({ type: 'ui-preview', first: true }, '*')
 				report()

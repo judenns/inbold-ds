@@ -15,6 +15,7 @@
   - nav, footer, contact dialog and form: `Nav`, `Footer`, `ContactDialog` and `ContactForm` in `src/components/`
   - layout: `src/layouts/Page.astro` (nav, footer) on `src/layouts/Base.astro` (head, skip link, landmarks, focus script)
   - pages: `src/pages/`, one per staging page. Each section starts with a comment naming its pattern.
+  - `src/pages/examples/`: not pages of the site, what the design system's Motion page shows on scroll (`DESIGN.md`: Motion, On scroll)
 
 - Pages: Home `/`, Portfolio `/portfolio`, Case `/case`, Our approach `/our-approach`, Investment criteria `/investment-criteria`, Investors `/investors`, Team `/team`, Team member `/team-member`, ESG `/esg`, each from its staging page.
 

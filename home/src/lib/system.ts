@@ -33,7 +33,7 @@ function sources(id: string) {
 		const root = projectPath(id, 'src', dir)
 		if (!existsSync(root)) return []
 		return readdirSync(root, { recursive: true, encoding: 'utf8' })
-			.filter((f) => f.endsWith('.astro') && !f.includes('['))
+			.filter((f) => f.endsWith('.astro') && !f.includes('[') && !/^examples[\\/]/.test(f))
 			.map((f) => ({ file: f, html: read(`${root}/${f}`) }))
 	}
 	const pages = list('pages').map(({ file, html }) => ({
@@ -446,7 +446,14 @@ export interface Moving {
 	/** Durations by name */
 	durations: string[]
 }
-/** What moves, from the tables under Motion in DESIGN.md: Easing, Duration, Examples. */
+/** What moves as the page scrolls: a page of the project to scroll in its frame */
+export interface Scrolling {
+	name: string
+	page: string
+	/** How fast, against the page */
+	speed: string
+}
+/** What moves, from the tables under Motion in DESIGN.md: Easing, Duration, Examples, On scroll. */
 export function motionOf(id: string) {
 	const lines = linesUnder(id, 'Motion')
 	const rows = (needs: string[]) => tableOf(lines, needs)?.rows ?? []
@@ -469,7 +476,12 @@ export function motionOf(id: string) {
 		background: r.Background ?? '',
 		durations: (r.Duration ?? '').split(', ').filter(Boolean),
 	}))
-	return { curves, durations, examples }
+	const scrolling = rows(['Element', 'Page', 'Speed']).map((r): Scrolling => ({
+		name: r.Element,
+		page: r.Page,
+		speed: r.Speed,
+	}))
+	return { curves, durations, examples, scrolling }
 }
 
 /** The styleguide's pages: Motion only where DESIGN.md has its tables. */
