@@ -1,8 +1,8 @@
 /* A markdown file set to be read ([doc].astro, lib/docs.ts): its contents, then one column of text with one left edge. Space
- * groups it, no lines; the levels and the step numbers hang in the margin where there is one. */
+ * groups it, no lines; a rule's level sits over it. */
 .doc-page {
 	display: grid;
-	gap: 0 152px;
+	gap: 0 96px;
 }
 
 /* ---------- contents ---------- */
@@ -170,20 +170,22 @@
 .doc > :is(ul, ol) {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	gap: 12px;
-	margin-top: 12px;
+	gap: 20px;
+	margin-top: 16px;
 }
-.level,
-.doc ol > li > p:first-child::before {
-	color: var(--txt-muted);
+/* A list after a list: one more item */
+.doc > :is(ul, ol) + :is(ul, ol) {
+	margin-top: 20px;
+}
+/* Green, orange, red: how strict it is. The words are a darker step than their dot, for 4.5:1 */
+.level {
+	display: block;
+	margin-bottom: 2px;
+	color: #15803d;
 	font-size: 0.6875rem;
-	font-weight: 500;
+	font-weight: 700;
 	letter-spacing: 0.05em;
 }
-.level {
-	margin-inline-end: 4px;
-}
-/* Green, orange, red: a glance at how strict it is, the word says it */
 .level::before {
 	content: '';
 	display: inline-block;
@@ -194,8 +196,14 @@
 	background: #16a34a;
 	vertical-align: 0.1em;
 }
+.level[data-level='SHOULD'] {
+	color: #b45309;
+}
 .level[data-level='SHOULD']::before {
 	background: #f97316;
+}
+.level[data-level='NEVER'] {
+	color: #b91c1c;
 }
 .level[data-level='NEVER']::before {
 	background: #dc2626;
@@ -204,24 +212,16 @@
 	counter-reset: step;
 }
 .doc ol > li {
+	position: relative;
+	padding-inline-start: 28px;
 	counter-increment: step;
 }
-.doc ol > li > p:first-child::before {
-	content: counter(step) '. ';
-	font-size: 0.875rem;
+.doc ol > li::before {
+	content: counter(step) '.';
+	position: absolute;
+	inset-inline-start: 0;
+	color: var(--txt-muted);
 	font-variant-numeric: tabular-nums;
-	letter-spacing: 0;
-}
-/* In the margin: the words keep their left edge */
-@media (min-width: 64rem) {
-	.level,
-	.doc > ol > li > p:first-child::before {
-		display: inline-block;
-		width: 80px;
-		margin-inline: -80px 0;
-		padding-inline-end: 12px;
-		text-align: end;
-	}
 }
 
 /* What an item lists */
